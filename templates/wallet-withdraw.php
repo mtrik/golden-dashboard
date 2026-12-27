@@ -23,29 +23,29 @@ if (!defined('ABSPATH')) {
     <?php if ($settings['show_balance'] === 'yes') : ?>
         <div class="gdb-withdraw-balance-wrap">
             <span class="gdb-withdraw-balance-label"><?php echo esc_html($settings['balance_label']); ?></span>
-            <span class="gdb-withdraw-balance-value"><?php echo wp_kses_post(GDB_Wallet::balance_html($user_id)); ?></span>
+            <span class="gdb-withdraw-balance-value"><?php echo wp_kses_post(Goldash_Wallet::balance_html($user_id)); ?></span>
         </div>
     <?php endif; ?>
 
     <?php if ($has_pending) : ?>
         <div class="gdb-withdraw-pending-notice">
-            <p><?php esc_html_e('شما درخواست‌های برداشت در حال بررسی دارید. پس از تأیید مدیر، مبلغ از کیف پول کسر خواهد شد.', 'golden-dashboard'); ?></p>
-            <?php foreach ($pending_requests as $req) : ?>
+            <p><?php esc_html_e('You have withdrawal requests under review. The amount will be deducted from your wallet once approved by the admin.', 'golden-dashboard'); ?></p>
+            <?php foreach ($pending_requests as $goldash_req) : ?>
                 <p><small><?php
                 /* translators: 1: tracking code, 2: formatted amount */
-                echo wp_kses_post(sprintf(__('کد پیگیری: %1$s - مبلغ: %2$s', 'golden-dashboard'), esc_html($req->tracking_code), gdb_price($req->amount)));
+                echo wp_kses_post(sprintf(__('Tracking code: %1$s - Amount: %2$s', 'golden-dashboard'), esc_html($goldash_req->tracking_code), goldash_price($goldash_req->amount)));
                 ?></small></p>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
 
-    <form method="post" class="gdb-withdraw-form" data-ajax="1" data-min-amount="<?php echo esc_attr($min_amount); ?>" data-max-amount="<?php echo esc_attr($max_amount); ?>">
-        <?php wp_nonce_field('gdb_withdraw_nonce', 'gdb_withdraw_nonce'); ?>
-        <input type="hidden" name="action" value="gdb_process_withdraw">
+    <form method="post" class="gdb-withdraw-form" data-ajax="1" data-min-amount="<?php echo esc_attr($min_amount); ?>" data-limits-sig="<?php echo esc_attr(goldash_limits_signature('withdraw', $min_amount, $max_amount)); ?>" data-max-amount="<?php echo esc_attr($max_amount); ?>">
+        <?php wp_nonce_field('goldash_withdraw_nonce', 'goldash_withdraw_nonce'); ?>
+        <input type="hidden" name="action" value="goldash_process_withdraw">
 
         <div class="gdb-input-group">
-            <label for="gdb_withdraw_amount" class="gdb-input-label">
-                <?php esc_html_e('مبلغ برداشت:', 'golden-dashboard'); ?>
+            <label for="goldash_withdraw_amount" class="gdb-input-label">
+                <?php esc_html_e('Withdrawal amount:', 'golden-dashboard'); ?>
             </label>
             <input type="number"
                    name="amount"
@@ -63,12 +63,12 @@ if (!defined('ABSPATH')) {
                 <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px;">
                     <span><?php
                     /* translators: %.2f: withdrawal fee percentage */
-                    echo esc_html(sprintf(__('کارمزد (%.2f%%):', 'golden-dashboard'), $fee_percent));
+                    echo esc_html(sprintf(__('Fee (%.2f%%):', 'golden-dashboard'), $fee_percent));
                     ?></span>
                     <span class="gdb-withdraw-fee-amount" style="font-weight: 600; color: #dc2626;">0</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700;">
-                    <span><?php esc_html_e('مبلغ قابل واریز:', 'golden-dashboard'); ?></span>
+                    <span><?php esc_html_e('Amount to be deposited:', 'golden-dashboard'); ?></span>
                     <span class="gdb-withdraw-net-amount" style="color: #16a34a;">0</span>
                 </div>
             </div>
@@ -76,7 +76,7 @@ if (!defined('ABSPATH')) {
 
         <div class="gdb-withdraw-submit-wrap">
             <button type="submit" class="gdb-withdraw-submit" <?php echo $has_pending ? 'disabled' : ''; ?>>
-                <?php echo $has_pending ? esc_html__('در انتظار بررسی', 'golden-dashboard') : esc_html($settings['button_text']); ?>
+                <?php echo $has_pending ? esc_html__('Awaiting review', 'golden-dashboard') : esc_html($settings['button_text']); ?>
             </button>
         </div>
 
@@ -94,9 +94,9 @@ if (!defined('ABSPATH')) {
         var $feeInfo = $('.gdb-withdraw-fee-info');
         var $feeAmount = $('.gdb-withdraw-fee-amount');
         var $netAmount = $('.gdb-withdraw-net-amount');
-        var currencySymbol = (typeof gdb_withdraw !== 'undefined' && gdb_withdraw.currency_symbol) ? gdb_withdraw.currency_symbol : 'تومان';
-        var thousandSep = (typeof gdb_withdraw !== 'undefined' && gdb_withdraw.thousand_separator) ? gdb_withdraw.thousand_separator : ',';
-        var decimalSep = (typeof gdb_withdraw !== 'undefined' && gdb_withdraw.decimal_separator) ? gdb_withdraw.decimal_separator : '.';
+        var currencySymbol = (typeof goldash_withdraw !== 'undefined' && goldash_withdraw.currency_symbol) ? goldash_withdraw.currency_symbol : '<?php echo esc_js(__('Toman', 'golden-dashboard')); ?>';
+        var thousandSep = (typeof goldash_withdraw !== 'undefined' && goldash_withdraw.thousand_separator) ? goldash_withdraw.thousand_separator : ',';
+        var decimalSep = (typeof goldash_withdraw !== 'undefined' && goldash_withdraw.decimal_separator) ? goldash_withdraw.decimal_separator : '.';
 
         function formatNumber(num) {
             if (isNaN(num)) return '0';
