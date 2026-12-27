@@ -41,8 +41,8 @@ golden-dashboard/
 
 ## Authors
 
-- **Mt Omidi** — [mtomidi.com](https://www.mtomidi.com)
-- **Ali Badri** — [alibadrix.com](https://www.alibadrix.com/)
+- **Seyedhossein Razavinasab** — [razavinasab.com](https://www.razavinasab.com)
+- **Simin Yousefi** — [siminyousefi.com](https://www.siminyousefi.com)
 
 ## License
 
