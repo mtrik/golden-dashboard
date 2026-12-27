@@ -41,8 +41,8 @@ golden-dashboard/
 
 ## Authors
 
-- **Seyedhossein Razavinasab** — [razavinasab.com](https://www.razavinasab.com/)
-- **Simin Yousefi** — [siminyousefi.com](https://www.siminyousefi.com/)
+- **Mt Omidi** — [mtomidi.com](https://www.mtomidi.com)
+- **Ali Badri** — [alibadrix.com](https://www.alibadrix.com/)
 
 ## License
 
@@ -51,3 +51,13 @@ This project is licensed under the GNU General Public License v2.0 (or later) �
 ## Citation
 
 If you reference this software in academic or research work, please see [CITATION.cff](CITATION.cff) for citation metadata.
+
+## Developer notes
+
+Filters:
+
+* `goldash_client_ip` - filter the visitor IP address used for rate limiting, the IP block list and transaction logs.
+* `goldash_translated_payment_title` - filter the translated payment method title shown in order summaries.
+
+Upgrading from a pre-release build: back up your database first. On first load the plugin renames its tables
+(`gd_*` to `goldash_*`), options, transients and meta keys (`gdb_*` to `goldash_*`).

@@ -1,5 +1,5 @@
 === Golden Dashboard ===
-Contributors: mtrik
+Contributors: yourwporgusername
 Tags: elementor, wallet, ecommerce, woocommerce, gold
 Requires at least: 6.5
 Tested up to: 7.1
@@ -25,16 +25,20 @@ Golden Dashboard extends Elementor with a set of widgets for building a front-en
 
 **Requirements**
 
-* [Elementor](https://wordpress.org/plugins/elementor/) must be installed and active
-* WooCommerce is required for the top-up and gold-purchase checkout flow
+* [WooCommerce](https://wordpress.org/plugins/woocommerce/) must be installed and active (top-up, gold purchase and cashback run on WooCommerce orders)
+* [Elementor](https://wordpress.org/plugins/elementor/) is required to use the front-end widgets
+
+**Privacy**
+
+For every wallet transaction and security event the plugin stores the user's IP address and browser information (user agent) together with the transaction details. This is used to keep wallets secure and to keep accounting records. The plugin registers WordPress personal-data export and erase tools; financial records are retained for accounting purposes and only the IP address and browser information are erased.
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/golden-dashboard` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
-3. Make sure Elementor (and WooCommerce, if you plan to use top-up/gold purchase) is installed and active.
+3. Make sure WooCommerce and Elementor are installed and active.
 4. Configure wallet, gold wallet, cashback, and security options under Golden Dashboard → Settings in the admin menu.
-5. Add the plugin's widgets to any page from the Elementor editor, under the "گلدن داشبورد" widget category.
+5. Add the plugin's widgets to any page from the Elementor editor, under the "Golden Dashboard" widget category.
 
 == Frequently Asked Questions ==
 
@@ -44,18 +48,11 @@ Yes, all front-end widgets are built as Elementor widgets and require Elementor 
 
 = Does this plugin require WooCommerce? =
 
-WooCommerce is required for the wallet top-up and gold purchase checkout flow. The rest of the plugin (balance display, withdrawals, transaction history) does not require WooCommerce.
+Yes. Wallet top-up, gold purchase and cashback are built on WooCommerce orders, and amounts are formatted with the WooCommerce currency settings.
 
 = Is this plugin free? =
 
 Yes, Golden Dashboard is free and released under the GPLv2 (or later) license.
-
-== Screenshots ==
-
-1. Cash wallet widget on the front end
-2. Gold wallet widget on the front end
-3. Admin dashboard overview
-4. Withdrawal request management in the admin panel
 
 == Changelog ==
 
