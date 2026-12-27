@@ -539,8 +539,7 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
-    text-align: right;
-    direction: rtl;
+    text-align: start;
     min-width: 600px;
 }
 
@@ -700,7 +699,7 @@
         align-items: flex-start;
         padding: 6px 12px;
         border-bottom: none;
-        text-align: right;
+        text-align: start;
         font-size: 13px;
         white-space: normal;
         word-break: break-word;
@@ -775,6 +774,7 @@
 
 .gdb-input-label {
     display: block;
+    text-align: center;
     font-size: 14px;
     font-weight: 500;
     color: #374151;
@@ -859,7 +859,6 @@
     width: 100%;
     text-align: center;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    direction: rtl;
     font-family: inherit;
     animation: gdbTopupPopIn 0.25s ease-out;
 }
@@ -967,7 +966,7 @@
 
 .gdb-topup-popup-table td:last-child {
     font-weight: 700;
-    text-align: left;
+    text-align: end;
 }
 
 .gdb-topup-popup-ok {
