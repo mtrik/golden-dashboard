@@ -1,7 +1,7 @@
 <?php
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 // This file works directly with Golden Dashboard's own custom database tables
-// (gd_user_wallet, gd_wallet_transactions, etc.), which have no WordPress core
+// (goldash_user_wallet, goldash_wallet_transactions, etc.), which have no WordPress core
 // API equivalent, so direct $wpdb queries are required throughout. Every value
 // that varies by request is passed through $wpdb->prepare() with %d/%s/%f
 // placeholders (manually audited); object caching is intentionally not applied
@@ -12,27 +12,36 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class GDB_Loader
+class Goldash_Loader
 {
     private static $booted = false;
-    private static $db_version = '2.8.0';
+    private static $db_version = '1.0.0';
 
     public function __construct()
     {
-        register_activation_hook(GDB_FILE, [$this, 'install']);
-        register_deactivation_hook(GDB_FILE, [$this, 'deactivate']);
-        register_uninstall_hook(GDB_FILE, ['GDB_Loader', 'uninstall']);
+        register_activation_hook(GOLDASH_FILE, [$this, 'install']);
+        register_deactivation_hook(GOLDASH_FILE, [$this, 'deactivate']);
 
         $this->includes();
 
+        add_action('plugins_loaded', ['Goldash_Migrator', 'run'], 0);
+        add_action('plugins_loaded', [$this, 'load_textdomain'], 1);
         add_action('plugins_loaded', [$this, 'boot'], 20);
         add_action('plugins_loaded', [$this, 'check_db_version'], 10);
+    }
+
+    public function load_textdomain()
+    {
+        // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- This plugin is distributed outside WordPress.org (GitHub/self-hosted), so WordPress's automatic translation loading for wordpress.org-hosted plugins does not apply; this explicit call is required for the bundled /languages translations to load at all.
+        load_plugin_textdomain('golden-dashboard', false, dirname(plugin_basename(GOLDASH_FILE)) . '/languages');
     }
 
     private function includes()
     {
         $files = [
             'helpers.php',
+            'class-migrator.php',
+            'class-privacy.php',
             'class-wallet.php',
             'class-security.php',
             'class-cashback.php',
@@ -46,7 +55,7 @@ class GDB_Loader
         ];
 
         foreach ($files as $file) {
-            $path = GDB_PATH . 'includes/' . $file;
+            $path = GOLDASH_PATH . 'includes/' . $file;
             if (file_exists($path)) {
                 require_once $path;
             }
@@ -60,16 +69,27 @@ class GDB_Loader
         }
         self::$booted = true;
 
-        if (class_exists('GDB_Assets')) {
-            new GDB_Assets();
+        if (get_option(Goldash_Migrator::FAILED)) {
+            add_action('admin_notices', ['Goldash_Migrator', 'admin_notice']);
+            return;
+        }
+        if (!class_exists('WooCommerce')) {
+            add_action('admin_notices', [$this, 'woocommerce_missing_notice']);
         }
 
-        if (class_exists('GDB_Shortcodes')) {
-            new GDB_Shortcodes();
+        if (class_exists('Goldash_Assets')) {
+            new Goldash_Assets();
         }
 
-        if (class_exists('GDB_Ajax')) {
-            new GDB_Ajax();
+        if (class_exists('Goldash_Shortcodes')) {
+            new Goldash_Shortcodes();
+        }
+        if (class_exists('Goldash_Privacy')) {
+            new Goldash_Privacy();
+        }
+
+        if (class_exists('Goldash_Ajax')) {
+            new Goldash_Ajax();
         }
 
         
@@ -79,24 +99,24 @@ class GDB_Loader
             $this->load_admin_class();
         }
 
-        if (class_exists('WooCommerce') && class_exists('GDB_Wallet_Topup')) {
+        if (class_exists('WooCommerce') && class_exists('Goldash_Wallet_Topup')) {
             static $wallet_topup = null;
             if (!$wallet_topup) {
-                $wallet_topup = new GDB_Wallet_Topup();
+                $wallet_topup = new Goldash_Wallet_Topup();
             }
         }
 
-        if (class_exists('WooCommerce') && class_exists('GDB_Gold_Wallet')) {
+        if (class_exists('WooCommerce') && class_exists('Goldash_Gold_Wallet')) {
             static $gold_wallet = null;
             if (!$gold_wallet) {
-                $gold_wallet = new GDB_Gold_Wallet();
+                $gold_wallet = new Goldash_Gold_Wallet();
             }
         }
 
-        if (class_exists('WooCommerce') && class_exists('GDB_Cashback')) {
+        if (class_exists('WooCommerce') && class_exists('Goldash_Cashback')) {
             static $cashback = null;
             if (!$cashback) {
-                $cashback = new GDB_Cashback();
+                $cashback = new Goldash_Cashback();
             }
         }
 
@@ -105,34 +125,62 @@ class GDB_Loader
                 return;
             }
 
-            $base_file = GDB_PATH . 'includes/class-base-widget.php';
+            $base_file = GOLDASH_PATH . 'includes/class-base-widget.php';
             if (file_exists($base_file)) {
                 require_once $base_file;
             }
 
-            $elementor_file = GDB_PATH . 'includes/class-elementor.php';
+            $elementor_file = GOLDASH_PATH . 'includes/class-elementor.php';
             if (file_exists($elementor_file)) {
                 require_once $elementor_file;
             }
 
-            if (class_exists('GDB_Elementor')) {
-                new GDB_Elementor();
+            if (class_exists('Goldash_Elementor')) {
+                new Goldash_Elementor();
             }
         });
     }
 
 
 
+    public function woocommerce_missing_notice()
+    {
+        if (!current_user_can('activate_plugins')) {
+            return;
+        }
+
+        echo '<div class="notice notice-warning"><p>' . esc_html__('Golden Dashboard needs WooCommerce for wallet top-ups, gold purchases and cashback. Please install and activate WooCommerce.', 'golden-dashboard') . '</p></div>';
+    }
+
+    private function ensure_innodb_tables()
+    {
+        global $wpdb;
+
+        $tables = $wpdb->get_results(
+            $wpdb->prepare(
+                'SELECT TABLE_NAME, ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = %s AND TABLE_NAME LIKE %s',
+                DB_NAME,
+                $wpdb->esc_like($wpdb->prefix . 'goldash_') . '%'
+            )
+        );
+
+        foreach ((array) $tables as $table) {
+            if (strtoupper((string) $table->ENGINE) !== 'INNODB') {
+                $wpdb->query("ALTER TABLE `{$table->TABLE_NAME}` ENGINE=InnoDB");
+            }
+        }
+    }
+
     private function load_admin_class()
     {
-        $admin_class = GDB_ADMIN_PATH . 'class-admin.php';
+        $admin_class = GOLDASH_ADMIN_PATH . 'class-admin.php';
         if (file_exists($admin_class)) {
             require_once $admin_class;
         }
 
-        if (class_exists('GDB_Admin') && !did_action('gdb_admin_loaded')) {
-            new GDB_Admin();
-            do_action('gdb_admin_loaded');
+        if (class_exists('Goldash_Admin') && !did_action('goldash_admin_loaded')) {
+            new Goldash_Admin();
+            do_action('goldash_admin_loaded');
         }
     }
 
@@ -144,12 +192,17 @@ class GDB_Loader
     {
         global $wpdb;
 
+        if (!Goldash_Migrator::run()) {
+            return;
+        }
+
+
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
         $charset_collate = $wpdb->get_charset_collate();
 
         
-        $table_wallet = $wpdb->prefix . 'gd_user_wallet';
+        $table_wallet = $wpdb->prefix . 'goldash_user_wallet';
         $sql_wallet = "CREATE TABLE $table_wallet (
             id bigint(20) NOT NULL AUTO_INCREMENT,
             user_id bigint(20) NOT NULL,
@@ -159,13 +212,13 @@ class GDB_Loader
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
             updated_at datetime DEFAULT NULL,
             PRIMARY KEY (id)
-        ) $charset_collate;";
+        ) ENGINE=InnoDB $charset_collate;";
         dbDelta($sql_wallet);
 
         $this->add_index_if_not_exists($table_wallet, 'user_id', 'user_id');
 
         
-        $table_trans = $wpdb->prefix . 'gd_wallet_transactions';
+        $table_trans = $wpdb->prefix . 'goldash_wallet_transactions';
         $sql_trans = "CREATE TABLE $table_trans (
             id bigint(20) NOT NULL AUTO_INCREMENT,
             user_id bigint(20) NOT NULL,
@@ -192,7 +245,7 @@ class GDB_Loader
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
             updated_at datetime DEFAULT NULL,
             PRIMARY KEY (id)
-        ) $charset_collate;";
+        ) ENGINE=InnoDB $charset_collate;";
         dbDelta($sql_trans);
 
         $this->add_index_if_not_exists($table_trans, 'user_id', 'user_id');
@@ -203,7 +256,7 @@ class GDB_Loader
         $this->upgrade_tables();
 
         
-        $table_log = $wpdb->prefix . 'gd_wallet_security_log';
+        $table_log = $wpdb->prefix . 'goldash_wallet_security_log';
         $sql_log = "CREATE TABLE $table_log (
             id bigint(20) NOT NULL AUTO_INCREMENT,
             user_id bigint(20) NOT NULL,
@@ -215,14 +268,14 @@ class GDB_Loader
             request_data text,
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (id)
-        ) $charset_collate;";
+        ) ENGINE=InnoDB $charset_collate;";
         dbDelta($sql_log);
 
         $this->add_index_if_not_exists($table_log, 'user_id', 'user_id');
         $this->add_index_if_not_exists($table_log, 'event_type', 'event_type');
 
         
-        $table_audit = $wpdb->prefix . 'gd_audit_log';
+        $table_audit = $wpdb->prefix . 'goldash_audit_log';
         $sql_audit = "CREATE TABLE $table_audit (
             id bigint(20) NOT NULL AUTO_INCREMENT,
             transaction_id bigint(20) NOT NULL,
@@ -231,13 +284,13 @@ class GDB_Loader
             note text,
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (id)
-        ) $charset_collate;";
+        ) ENGINE=InnoDB $charset_collate;";
         dbDelta($sql_audit);
 
         $this->add_index_if_not_exists($table_audit, 'transaction_id', 'transaction_id');
 
         
-        $table_rate_limit = $wpdb->prefix . 'gd_wallet_rate_limit';
+        $table_rate_limit = $wpdb->prefix . 'goldash_wallet_rate_limit';
         $sql_rate_limit = "CREATE TABLE $table_rate_limit (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             identifier varchar(100) NOT NULL,
@@ -247,13 +300,13 @@ class GDB_Loader
             blocked_until datetime DEFAULT NULL,
             PRIMARY KEY (id),
             UNIQUE KEY idx_identifier_action (identifier, action_type)
-        ) $charset_collate;";
+        ) ENGINE=InnoDB $charset_collate;";
         dbDelta($sql_rate_limit);
 
         $this->add_index_if_not_exists($table_rate_limit, 'idx_blocked', 'blocked_until');
 
         
-        $table_blocked_ips = $wpdb->prefix . 'gd_wallet_blocked_ips';
+        $table_blocked_ips = $wpdb->prefix . 'goldash_wallet_blocked_ips';
         $sql_blocked_ips = "CREATE TABLE $table_blocked_ips (
             id bigint(20) NOT NULL AUTO_INCREMENT,
             ip_address varchar(45) NOT NULL,
@@ -262,13 +315,13 @@ class GDB_Loader
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (id),
             UNIQUE KEY idx_ip (ip_address)
-        ) $charset_collate;";
+        ) ENGINE=InnoDB $charset_collate;";
         dbDelta($sql_blocked_ips);
 
         
 
         
-        $table_gold_types = $wpdb->prefix . 'gd_gold_wallet_types';
+        $table_gold_types = $wpdb->prefix . 'goldash_gold_wallet_types';
         $sql_gold_types = "CREATE TABLE $table_gold_types (
             id bigint(20) NOT NULL AUTO_INCREMENT,
             name varchar(150) NOT NULL,
@@ -284,11 +337,11 @@ class GDB_Loader
             updated_at datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (id),
             KEY idx_status (status)
-        ) $charset_collate;";
+        ) ENGINE=InnoDB $charset_collate;";
         dbDelta($sql_gold_types);
 
         
-        $table_user_gold = $wpdb->prefix . 'gd_user_metal_wallet';
+        $table_user_gold = $wpdb->prefix . 'goldash_user_metal_wallet';
         $sql_user_gold = "CREATE TABLE $table_user_gold (
             id bigint(20) NOT NULL AUTO_INCREMENT,
             user_id bigint(20) NOT NULL,
@@ -300,12 +353,12 @@ class GDB_Loader
             updated_at datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (id),
             UNIQUE KEY idx_user_type (user_id, gold_type_id)
-        ) $charset_collate;";
+        ) ENGINE=InnoDB $charset_collate;";
         dbDelta($sql_user_gold);
 
         
         
-        $table_metal_trans = $wpdb->prefix . 'gd_metal_transactions';
+        $table_metal_trans = $wpdb->prefix . 'goldash_metal_transactions';
         $sql_metal_trans = "CREATE TABLE $table_metal_trans (
             id bigint(20) NOT NULL AUTO_INCREMENT,
             user_id bigint(20) NOT NULL,
@@ -332,11 +385,12 @@ class GDB_Loader
             KEY idx_user (user_id),
             KEY idx_type (gold_type_id),
             KEY idx_tracking (tracking_code)
-        ) $charset_collate;";
+        ) ENGINE=InnoDB $charset_collate;";
         dbDelta($sql_metal_trans);
 
-        update_option('gdb_db_version', self::$db_version);
-        GDB_Withdraw_Request::install();
+        $this->ensure_innodb_tables();
+        update_option('goldash_db_version', self::$db_version);
+        Goldash_Withdraw_Request::install();
     }
 
 
@@ -361,7 +415,7 @@ class GDB_Loader
     private function upgrade_tables()
     {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
         $columns = $wpdb->get_col("SHOW COLUMNS FROM {$table}");
         
         if (!in_array('fee_amount', $columns)) {
@@ -388,7 +442,7 @@ class GDB_Loader
         
         
         
-        $table_metal = $wpdb->prefix . 'gd_metal_transactions';
+        $table_metal = $wpdb->prefix . 'goldash_metal_transactions';
         $metal_columns = $wpdb->get_col("SHOW COLUMNS FROM {$table_metal}");
 
         if (!in_array('fee_amount', $metal_columns)) {
@@ -407,59 +461,14 @@ class GDB_Loader
         
     }
 
-    public static function uninstall()
-    {
-        if (!defined('WP_UNINSTALL_PLUGIN')) {
-            return;
-        }
-
-        $delete_tables = get_option('gdb_uninstall_delete_tables', false);
-        if ($delete_tables) {
-            global $wpdb;
-            $tables = [
-                $wpdb->prefix . 'gd_user_wallet',
-                $wpdb->prefix . 'gd_wallet_transactions',
-                $wpdb->prefix . 'gd_wallet_security_log',
-                $wpdb->prefix . 'gd_audit_log',
-                $wpdb->prefix . 'gd_wallet_rate_limit',
-                $wpdb->prefix . 'gd_wallet_blocked_ips',
-                $wpdb->prefix . 'gd_gold_wallet_types',
-                $wpdb->prefix . 'gd_user_metal_wallet',
-                $wpdb->prefix . 'gd_metal_transactions',
-            ];
-            foreach ($tables as $table) {
-                $wpdb->query("DROP TABLE IF EXISTS $table");
-            }
-            delete_option('gdb_db_version');
-            delete_option('gdb_wallet_topup_product_id');
-            delete_option('gdb_withdraw_min_amount');
-            delete_option('gdb_withdraw_max_amount');
-            delete_option('gdb_withdraw_fee_percent');
-            delete_option('gdb_enable_admin_email');
-            delete_option('gdb_enable_user_email');
-            delete_option('gdb_uninstall_delete_tables');
-            delete_option('gdb_security_rate_limit_enabled');
-            delete_option('gdb_security_rate_limit_window');
-            delete_option('gdb_security_rate_limit_max_attempts');
-            delete_option('gdb_security_rate_limit_block_duration');
-            delete_option('gdb_security_suspicious_amount_threshold');
-            delete_option('gdb_security_require_verification_above');
-            delete_option('gdb_security_alert_admin_on_suspicious');
-            delete_option('gdb_security_max_daily_transactions');
-            delete_option('gdb_security_max_transaction_amount');
-            delete_option('gdb_security_log_all_transactions');
-            delete_option('gdb_cashback_topup_enabled');
-            delete_option('gdb_cashback_topup_percent');
-            delete_option('gdb_cashback_gold_enabled');
-            delete_option('gdb_cashback_gold_percent');
-            delete_option('gdb_cashback_order_enabled');
-            delete_option('gdb_cashback_order_percent');
-        }
-    }
 
     public function check_db_version()
     {
-        if (get_option('gdb_db_version') !== self::$db_version) {
+        if (get_option(Goldash_Migrator::FAILED)) {
+            return;
+        }
+
+        if (get_option('goldash_db_version') !== self::$db_version) {
             $this->install();
         }
     }

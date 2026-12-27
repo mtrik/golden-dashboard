@@ -1,7 +1,7 @@
 <?php
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 // This file works directly with Golden Dashboard's own custom database tables
-// (gd_user_wallet, gd_wallet_transactions, etc.), which have no WordPress core
+// (goldash_user_wallet, goldash_wallet_transactions, etc.), which have no WordPress core
 // API equivalent, so direct $wpdb queries are required throughout. Every value
 // that varies by request is passed through $wpdb->prepare() with %d/%s/%f
 // placeholders (manually audited); object caching is intentionally not applied
@@ -12,12 +12,12 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class GDB_Security {
+class Goldash_Security {
 
 
 
     public static function get_client_ip() {
-        return sanitize_text_field((isset($_SERVER['REMOTE_ADDR']) ? wp_unslash($_SERVER['REMOTE_ADDR']) : ''));
+        return goldash_get_client_ip();
     }
 
     private static function get_user_agent() {
@@ -32,12 +32,12 @@ class GDB_Security {
 
 
 
-        if ($severity === 'low' && get_option('gdb_security_log_all_transactions', 'yes') !== 'yes') {
+        if ($severity === 'low' && get_option('goldash_security_log_all_transactions', 'yes') !== 'yes') {
             return;
         }
 
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_security_log';
+        $table = $wpdb->prefix . 'goldash_wallet_security_log';
 
         $wpdb->insert(
             $table,
@@ -60,16 +60,16 @@ class GDB_Security {
 
 
     public static function check_rate_limit($identifier, $action_type) {
-        if (get_option('gdb_security_rate_limit_enabled', '') !== '1') {
+        if (get_option('goldash_security_rate_limit_enabled', '') !== '1') {
             return true;
         }
 
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_rate_limit';
+        $table = $wpdb->prefix . 'goldash_wallet_rate_limit';
 
-        $window   = max(1, (int) get_option('gdb_security_rate_limit_window', 60));
-        $max_try  = max(1, (int) get_option('gdb_security_rate_limit_max_attempts', 5));
-        $block_for = max(1, (int) get_option('gdb_security_rate_limit_block_duration', 300));
+        $window   = max(1, (int) get_option('goldash_security_rate_limit_window', 60));
+        $max_try  = max(1, (int) get_option('goldash_security_rate_limit_max_attempts', 5));
+        $block_for = max(1, (int) get_option('goldash_security_rate_limit_block_duration', 300));
 
         $row = $wpdb->get_row($wpdb->prepare(
             "SELECT * FROM {$table} WHERE identifier = %s AND action_type = %s",
@@ -85,7 +85,7 @@ class GDB_Security {
                 'rate_limited',
                 sprintf(
                     /* translators: %d: seconds remaining until unblocked */
-                    __('تعداد تلاش‌های شما بیش از حد مجاز بوده است. لطفاً %d ثانیه دیگر دوباره تلاش کنید.', 'golden-dashboard'),
+                    __('You have exceeded the allowed number of attempts. Please try again in %d seconds.', 'golden-dashboard'),
                     strtotime($row->blocked_until) - $now
                 )
             );
@@ -126,14 +126,16 @@ class GDB_Security {
             ], ['id' => $row->id], ['%d', '%s', '%s'], ['%d']);
 
             self::log_event(0, 'rate_limit_blocked', sprintf(
-                '%s برای %s به دلیل تجاوز از حد مجاز تلاش (%d بار در %d ثانیه) به مدت %d ثانیه مسدود شد.',
+                
+                /* translators: 1: identifier, 2: action type, 3: attempts, 4: time window in seconds, 5: block duration in seconds */
+                __('%1$s was blocked for %2$s for %5$d seconds after exceeding the allowed number of attempts (%3$d times in %4$d seconds).', 'golden-dashboard'),
                 $identifier, $action_type, $new_count, $window, $block_for
             ), 'medium', ['identifier' => $identifier, 'action_type' => $action_type, 'attempts' => $new_count]);
 
             return new WP_Error(
                 'rate_limited',
                 /* translators: %d: seconds remaining until unblocked */
-                sprintf(__('تعداد تلاش‌های شما بیش از حد مجاز بود. لطفاً %d ثانیه دیگر دوباره تلاش کنید.', 'golden-dashboard'), $block_for)
+                sprintf(__('You exceeded the allowed number of attempts. Please try again in %d seconds.', 'golden-dashboard'), $block_for)
             );
         }
 
@@ -149,7 +151,7 @@ class GDB_Security {
 
     public static function is_ip_blocked($ip) {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_blocked_ips';
+        $table = $wpdb->prefix . 'goldash_wallet_blocked_ips';
         $count = (int) $wpdb->get_var($wpdb->prepare(
             "SELECT COUNT(*) FROM {$table} WHERE ip_address = %s",
             $ip
@@ -159,7 +161,7 @@ class GDB_Security {
 
     public static function block_ip($ip, $reason = '', $blocked_by = 0) {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_blocked_ips';
+        $table = $wpdb->prefix . 'goldash_wallet_blocked_ips';
 
         $result = $wpdb->query($wpdb->prepare(
             "INSERT INTO {$table} (ip_address, reason, blocked_by, created_at) VALUES (%s, %s, %d, %s)
@@ -167,19 +169,25 @@ class GDB_Security {
             $ip, $reason, $blocked_by, current_time('mysql')
         ));
 
-        self::log_event($blocked_by, 'ip_blocked', sprintf('IP آدرس %s توسط مدیر مسدود شد.', $ip), 'medium', ['ip' => $ip, 'reason' => $reason]);
+        self::log_event($blocked_by, 'ip_blocked', sprintf(
+            /* translators: %s: IP address */
+            __('IP address %s was blocked by an admin.', 'golden-dashboard'),
+            $ip), 'medium', ['ip' => $ip, 'reason' => $reason]);
 
         return $result !== false;
     }
 
     public static function unblock_ip($id) {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_blocked_ips';
+        $table = $wpdb->prefix . 'goldash_wallet_blocked_ips';
         $ip = $wpdb->get_var($wpdb->prepare("SELECT ip_address FROM {$table} WHERE id = %d", $id));
         $result = $wpdb->delete($table, ['id' => absint($id)], ['%d']);
 
         if ($result && $ip) {
-            self::log_event(0, 'ip_unblocked', sprintf('IP آدرس %s رفع مسدودی شد.', $ip), 'low', ['ip' => $ip]);
+            self::log_event(0, 'ip_unblocked', sprintf(
+                /* translators: %s: IP address */
+                __('IP address %s was unblocked.', 'golden-dashboard'),
+                $ip), 'low', ['ip' => $ip]);
         }
 
         return (bool) $result;
@@ -187,42 +195,42 @@ class GDB_Security {
 
     public static function get_blocked_ips() {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_blocked_ips';
+        $table = $wpdb->prefix . 'goldash_wallet_blocked_ips';
         return $wpdb->get_results("SELECT * FROM {$table} ORDER BY id DESC");
     }
 
 
 
     public static function is_suspicious_amount($amount) {
-        $threshold = (float) get_option('gdb_security_suspicious_amount_threshold', 0);
+        $threshold = (float) get_option('goldash_security_suspicious_amount_threshold', 0);
         return $threshold > 0 && (float) $amount >= $threshold;
     }
 
     public static function requires_verification($amount) {
-        $threshold = (float) get_option('gdb_security_require_verification_above', 0);
+        $threshold = (float) get_option('goldash_security_require_verification_above', 0);
         return $threshold > 0 && (float) $amount >= $threshold;
     }
 
     public static function check_max_transaction_amount($amount) {
-        $max = (float) get_option('gdb_security_max_transaction_amount', 0);
+        $max = (float) get_option('goldash_security_max_transaction_amount', 0);
         if ($max > 0 && (float) $amount > $max) {
             return new WP_Error('max_transaction_amount', sprintf(
                 /* translators: %s: maximum allowed transaction amount */
-                __('مبلغ تراکنش بیشتر از حداکثر مجاز (%s) است.', 'golden-dashboard'),
-                gdb_price_plain($max)
+                __('The transaction amount exceeds the maximum allowed (%s).', 'golden-dashboard'),
+                goldash_price_plain($max)
             ));
         }
         return true;
     }
 
     public static function check_daily_transaction_limit($user_id) {
-        $max = (int) get_option('gdb_security_max_daily_transactions', 0);
+        $max = (int) get_option('goldash_security_max_daily_transactions', 0);
         if ($max <= 0) {
             return true;
         }
 
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
         $count = (int) $wpdb->get_var($wpdb->prepare(
             "SELECT COUNT(*) FROM {$table} WHERE user_id = %d AND created_at >= %s",
             $user_id,
@@ -232,7 +240,7 @@ class GDB_Security {
         if ($count >= $max) {
             return new WP_Error('max_daily_transactions', sprintf(
                 /* translators: %d: maximum allowed daily transaction count */
-                __('شما به سقف مجاز تعداد تراکنش روزانه (%d مورد) رسیده‌اید. لطفاً فردا دوباره تلاش کنید.', 'golden-dashboard'),
+                __('You have reached the allowed daily transaction limit (%d transactions). Please try again tomorrow.', 'golden-dashboard'),
                 $max
             ));
         }
@@ -247,17 +255,19 @@ class GDB_Security {
         }
 
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
         $wpdb->update($table, ['is_suspicious' => 1], ['id' => absint($transaction_id)], ['%d'], ['%d']);
 
         self::log_event($user_id, 'suspicious_amount_detected', sprintf(
-            'تراکنش شماره %d (%s) به دلیل مبلغ بالا (%s) به‌عنوان مشکوک علامت‌گذاری شد.',
+            
+            /* translators: 1: transaction ID, 2: context, 3: amount */
+            __('Transaction #%1$d (%2$s) was flagged as suspicious because of its high amount (%3$s).', 'golden-dashboard'),
             $transaction_id,
             $context,
-            gdb_price_plain($amount)
+            goldash_price_plain($amount)
         ), 'high', ['transaction_id' => $transaction_id, 'amount' => $amount, 'context' => $context]);
 
-        if (get_option('gdb_security_alert_admin_on_suspicious', '1') === '1') {
+        if (get_option('goldash_security_alert_admin_on_suspicious', '1') === '1') {
             self::notify_admin_suspicious($user_id, $amount, $transaction_id, $context);
         }
 
@@ -272,13 +282,13 @@ class GDB_Security {
         $user_info = get_userdata($user_id);
         $user_name = $user_info ? $user_info->display_name : $user_id;
 
-        $subject = __('هشدار: تراکنش مشکوک در کیف پول', 'golden-dashboard');
+        $subject = __('Warning: Suspicious Wallet Transaction', 'golden-dashboard');
         $message = sprintf(
             /* translators: 1: user name, 2: user ID, 3: amount, 4: context, 5: transaction ID */
-            __("یک تراکنش با مبلغ بالا شناسایی شد:\n\nکاربر: %1\$s (شناسه %2\$d)\nمبلغ: %3\$s\nنوع: %4\$s\nشناسه تراکنش: %5\$d\n\nلطفاً از پنل مدیریت بررسی کنید.", 'golden-dashboard'),
+            __("A high-amount transaction was detected:\n\nUser: %1\$s (ID %2\$d)\nAmount: %3\$s\nType: %4\$s\nTransaction ID: %5\$d\n\nPlease review it from the admin panel.", 'golden-dashboard'),
             $user_name,
             $user_id,
-            gdb_price_plain($amount),
+            goldash_price_plain($amount),
             $context,
             $transaction_id
         );
@@ -289,7 +299,7 @@ class GDB_Security {
 
     public static function get_stats_24h() {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_security_log';
+        $table = $wpdb->prefix . 'goldash_wallet_security_log';
         $since = gmdate('Y-m-d H:i:s', current_time('timestamp') - DAY_IN_SECONDS);
 
         $critical = (int) $wpdb->get_var($wpdb->prepare(

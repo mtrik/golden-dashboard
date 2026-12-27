@@ -17,7 +17,7 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 
-abstract class GDB_Base_Widget extends Widget_Base
+abstract class Goldash_Base_Widget extends Widget_Base
 {
 
     public function get_categories()
@@ -37,7 +37,6 @@ abstract class GDB_Base_Widget extends Widget_Base
     public function get_style_depends()
     {
         return [
-            'gdb-style',
             'gdb-widgets'
         ];
     }
@@ -51,187 +50,200 @@ abstract class GDB_Base_Widget extends Widget_Base
 
 
 
-    protected function register_common_style_controls()
+    protected function goldash_scope($selector)
     {
+        $parts = array_filter(array_map('trim', explode(',', $selector)));
 
-        $this->start_controls_section(
-            'gdb_style_card',
+        return implode(', ', array_map(function ($part) {
+            return '{{WRAPPER}} ' . $part;
+        }, $parts));
+    }
+
+    protected function goldash_add_color($id, $label, $selector, $property = 'color', $default = '')
+    {
+        $args = [
+            'label'     => $label,
+            'type'      => Controls_Manager::COLOR,
+            'selectors' => [
+                $this->goldash_scope($selector) => $property . ': {{VALUE}};',
+            ],
+        ];
+
+        if ($default !== '') {
+            $args['default'] = $default;
+        }
+
+        $this->add_control($id, $args);
+    }
+
+    protected function goldash_add_typography($name, $label, $selector)
+    {
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
             [
-                'label' => __('کارت', 'golden-dashboard'),
-                'tab'   => Controls_Manager::TAB_STYLE,
+                'name'     => $name,
+                'label'    => $label,
+                'selector' => $this->goldash_scope($selector),
             ]
         );
+    }
+
+    protected function goldash_add_slider($id, $label, $selector, $property, $min = 0, $max = 100, $unit = 'px')
+    {
+        $this->add_responsive_control(
+            $id,
+            [
+                'label'      => $label,
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => [$unit],
+                'range'      => [
+                    $unit => ['min' => $min, 'max' => $max],
+                ],
+                'selectors'  => [
+                    $this->goldash_scope($selector) => $property . ': {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+    }
+
+    protected function goldash_add_box($prefix, $selector, $with_shadow = true)
+    {
+        $scoped = $this->goldash_scope($selector);
 
         $this->add_control(
-            'card_bg',
+            $prefix . '_bg',
             [
-                'label' => __('رنگ پس‌زمینه', 'golden-dashboard'),
-                'type' => Controls_Manager::COLOR,
+                'label'     => __('Background color', 'golden-dashboard'),
+                'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .gdb-card' => 'background: {{VALUE}};',
+                    $scoped => 'background: {{VALUE}};',
                 ],
             ]
         );
 
         $this->add_group_control(
-
             Group_Control_Border::get_type(),
-
             [
-
-                'name' => 'card_border',
-
-                'selector' => '{{WRAPPER}} .gdb-card',
-
+                'name'     => $prefix . '_border',
+                'selector' => $scoped,
             ]
-
-        );
-
-        $this->add_group_control(
-
-            Group_Control_Box_Shadow::get_type(),
-
-            [
-
-                'name' => 'card_shadow',
-
-                'selector' => '{{WRAPPER}} .gdb-card',
-
-            ]
-
         );
 
         $this->add_responsive_control(
-
-            'card_padding',
-
+            $prefix . '_radius',
             [
-
-                'label' => __('Padding', 'golden-dashboard'),
-
-                'type' => Controls_Manager::DIMENSIONS,
-
-                'selectors' => [
-
-                    '{{WRAPPER}} .gdb-card' =>
-                        'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-
+                'label'      => __('Rounded corners', 'golden-dashboard'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors'  => [
+                    $scoped => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
-
             ]
-
         );
 
-        $this->end_controls_section();
+        if ($with_shadow) {
+            $this->add_group_control(
+                Group_Control_Box_Shadow::get_type(),
+                [
+                    'name'     => $prefix . '_shadow',
+                    'selector' => $scoped,
+                ]
+            );
+        }
 
-
-
-
-        $this->start_controls_section(
-
-            'gdb_style_title',
-
+        $this->add_responsive_control(
+            $prefix . '_padding',
             [
-
-                'label' => __('عنوان', 'golden-dashboard'),
-
-                'tab' => Controls_Manager::TAB_STYLE,
-
+                'label'      => __('Padding', 'golden-dashboard'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors'  => [
+                    $scoped => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
             ]
-
         );
+    }
 
+    protected function goldash_add_text_style($prefix, $heading, $selector)
+    {
         $this->add_control(
-
-            'title_color',
-
+            $prefix . '_heading',
             [
-
-                'label' => __('رنگ', 'golden-dashboard'),
-
-                'type' => Controls_Manager::COLOR,
-
-                'selectors' => [
-
-                    '{{WRAPPER}} .gdb-title' => 'color:{{VALUE}};',
-
-                ],
-
+                'label'     => $heading,
+                'type'      => Controls_Manager::HEADING,
+                'separator' => 'before',
             ]
-
         );
 
-        $this->add_group_control(
+        $this->goldash_add_color($prefix . '_color', __('Color', 'golden-dashboard'), $selector);
+        $this->goldash_add_typography($prefix . '_typography', __('Typography', 'golden-dashboard'), $selector);
+    }
 
-            Group_Control_Typography::get_type(),
-
-            [
-
-                'name' => 'title_typography',
-
-                'selector' => '{{WRAPPER}} .gdb-title',
-
-            ]
-
-        );
-
-        $this->end_controls_section();
-
-
-
-
+    protected function goldash_style_section($id, $label)
+    {
         $this->start_controls_section(
-
-            'gdb_style_price',
-
+            $id,
             [
-
-                'label' => __('مبلغ', 'golden-dashboard'),
-
-                'tab' => Controls_Manager::TAB_STYLE,
-
+                'label' => $label,
+                'tab'   => Controls_Manager::TAB_STYLE,
             ]
+        );
+    }
 
+    protected function register_common_style_controls($args = [])
+    {
+        $args = wp_parse_args(
+            $args,
+            [
+                'card'  => '.gdb-card',
+                'title' => '.gdb-title',
+                'price' => '',
+            ]
         );
 
-        $this->add_control(
+        if ($args['card'] !== '') {
+            $this->start_controls_section(
+                'goldash_style_card',
+                [
+                    'label' => __('Card', 'golden-dashboard'),
+                    'tab'   => Controls_Manager::TAB_STYLE,
+                ]
+            );
 
-            'price_color',
+            $this->goldash_add_box('card', $args['card']);
 
-            [
+            $this->end_controls_section();
+        }
 
-                'label' => __('رنگ مبلغ', 'golden-dashboard'),
+        if ($args['title'] !== '') {
+            $this->start_controls_section(
+                'goldash_style_title',
+                [
+                    'label' => __('Title', 'golden-dashboard'),
+                    'tab'   => Controls_Manager::TAB_STYLE,
+                ]
+            );
 
-                'type' => Controls_Manager::COLOR,
+            $this->goldash_add_color('title_color', __('Color', 'golden-dashboard'), $args['title']);
+            $this->goldash_add_typography('title_typography', __('Typography', 'golden-dashboard'), $args['title']);
 
-                'default' => '#16a34a',
+            $this->end_controls_section();
+        }
 
-                'selectors' => [
+        if ($args['price'] !== '') {
+            $this->start_controls_section(
+                'goldash_style_price',
+                [
+                    'label' => __('Amount', 'golden-dashboard'),
+                    'tab'   => Controls_Manager::TAB_STYLE,
+                ]
+            );
 
-                    '{{WRAPPER}} .gdb-price' => 'color:{{VALUE}};',
+            $this->goldash_add_color('price_color', __('Amount color', 'golden-dashboard'), $args['price'], 'color', '#16a34a');
+            $this->goldash_add_typography('price_typography', __('Typography', 'golden-dashboard'), $args['price']);
 
-                ],
-
-            ]
-
-        );
-
-        $this->add_group_control(
-
-            Group_Control_Typography::get_type(),
-
-            [
-
-                'name' => 'price_typography',
-
-                'selector' => '{{WRAPPER}} .gdb-price',
-
-            ]
-
-        );
-
-        $this->end_controls_section();
-
+            $this->end_controls_section();
+        }
     }
 
 }

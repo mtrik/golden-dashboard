@@ -1,7 +1,7 @@
 <?php
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 // This file works directly with Golden Dashboard's own custom database tables
-// (gd_user_wallet, gd_wallet_transactions, etc.), which have no WordPress core
+// (goldash_user_wallet, goldash_wallet_transactions, etc.), which have no WordPress core
 // API equivalent, so direct $wpdb queries are required throughout. Every value
 // that varies by request is passed through $wpdb->prepare() with %d/%s/%f
 // placeholders (manually audited); object caching is intentionally not applied
@@ -12,20 +12,20 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class GDB_Wallet
+class Goldash_Wallet
 {
     private static $wallet_cache = [];
 
     private static function wallet_table()
     {
         global $wpdb;
-        return $wpdb->prefix . 'gd_user_wallet';
+        return $wpdb->prefix . 'goldash_user_wallet';
     }
 
     private static function transaction_table()
     {
         global $wpdb;
-        return $wpdb->prefix . 'gd_wallet_transactions';
+        return $wpdb->prefix . 'goldash_wallet_transactions';
     }
 
     private static function table_exists($table)
@@ -80,14 +80,14 @@ class GDB_Wallet
 
     public static function balance_html($user_id = 0)
     {
-        return gdb_price(self::balance($user_id));
+        return goldash_price(self::balance($user_id));
     }
 
 
 
     public static function price($amount)
     {
-        return gdb_price((float) $amount);
+        return goldash_price((float) $amount);
     }
 
     public static function total_credit($user_id = 0)
@@ -232,7 +232,7 @@ class GDB_Wallet
         $tx = new stdClass();
         $tx->transaction_type = $transaction_type;
         $tx->type = $type;
-        return gdb_transaction_label($tx, ($type === 'credit'));
+        return goldash_transaction_label($tx, ($type === 'credit'));
     }
 
     public static function get_transaction_icon($transaction_type, $type)
@@ -248,7 +248,7 @@ class GDB_Wallet
 
     public static function format_transaction_date($datetime)
     {
-        return gdb_date_jalali($datetime, true);
+        return goldash_date_jalali($datetime, true);
     }
 }
 // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange

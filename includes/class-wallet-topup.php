@@ -1,7 +1,7 @@
 <?php
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 // This file works directly with Golden Dashboard's own custom database tables
-// (gd_user_wallet, gd_wallet_transactions, etc.), which have no WordPress core
+// (goldash_user_wallet, goldash_wallet_transactions, etc.), which have no WordPress core
 // API equivalent, so direct $wpdb queries are required throughout. Every value
 // that varies by request is passed through $wpdb->prepare() with %d/%s/%f
 // placeholders (manually audited); object caching is intentionally not applied
@@ -14,13 +14,13 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class GDB_Wallet_Topup {
+class Goldash_Wallet_Topup {
 
     public function __construct() {
         
         
-        add_action('wp_ajax_gdb_process_topup', [$this, 'handle_topup_form_submission']);
-        add_action('wp_ajax_nopriv_gdb_process_topup', [$this, 'handle_topup_form_submission']);
+        add_action('wp_ajax_goldash_process_topup', [$this, 'handle_topup_form_submission']);
+        add_action('wp_ajax_nopriv_goldash_process_topup', [$this, 'handle_topup_form_submission']);
 
         
         add_action('woocommerce_before_calculate_totals', [$this, 'set_custom_topup_price'], 20, 1);
@@ -54,12 +54,12 @@ class GDB_Wallet_Topup {
     public function handle_topup_form_submission() {
         
         
-        if (!isset($_POST['gdb_topup_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['gdb_topup_nonce'])), 'gdb_wallet_topup_action')) {
-            wp_send_json_error(['message' => __('توکن امنیتی نامعتبر یا منقضی شده است. لطفاً صفحه را رفرش کرده و مجدداً تلاش کنید.', 'golden-dashboard')]);
+        if (!isset($_POST['goldash_topup_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['goldash_topup_nonce'])), 'goldash_wallet_topup_action')) {
+            wp_send_json_error(['message' => __('The security token is invalid or has expired. Please refresh the page and try again.', 'golden-dashboard')]);
         }
 
         if (!is_user_logged_in()) {
-            wp_send_json_error(['message' => __('برای شارژ کیف پول ابتدا باید وارد حساب کاربری خود شوید.', 'golden-dashboard')]);
+            wp_send_json_error(['message' => __('You must log in to your account first to top up your wallet.', 'golden-dashboard')]);
         }
 
         
@@ -81,55 +81,81 @@ class GDB_Wallet_Topup {
         $amount_display = isset($_POST['topup_amount']) ? absint(wp_unslash($_POST['topup_amount'])) : 0;
 
         if ($amount_display <= 0) {
-            wp_send_json_error(['message' => __('مبلغ وارد شده برای شارژ معتبر نیست.', 'golden-dashboard')]);
+            wp_send_json_error(['message' => __('The entered top-up amount is invalid.', 'golden-dashboard')]);
         }
 
         
-        $amount_toman = gdb_storage_amount($amount_display);
+        $amount_toman = goldash_storage_amount($amount_display);
 
         if ($amount_toman <= 0) {
-            wp_send_json_error(['message' => __('مبلغ وارد شده برای شارژ معتبر نیست.', 'golden-dashboard')]);
+            wp_send_json_error(['message' => __('The entered top-up amount is invalid.', 'golden-dashboard')]);
         }
 
         $user_id = get_current_user_id();
 
         
-        if (GDB_Security::is_ip_blocked(GDB_Security::get_client_ip())) {
-            GDB_Security::log_event($user_id, 'blocked_ip_attempt', 'تلاش برای شارژ کیف پول از یک IP مسدود شده.', 'high', ['action' => 'wallet_topup']);
-            wp_send_json_error(['message' => __('امکان انجام این عملیات از این آدرس وجود ندارد.', 'golden-dashboard')]);
+        if (Goldash_Security::is_ip_blocked(Goldash_Security::get_client_ip())) {
+            Goldash_Security::log_event($user_id, 'blocked_ip_attempt', __('Attempted wallet top-up from a blocked IP.', 'golden-dashboard'), 'high', ['action' => 'wallet_topup']);
+            wp_send_json_error(['message' => __('This action cannot be performed from this address.', 'golden-dashboard')]);
         }
 
-        $rate_limit_check = GDB_Security::check_rate_limit('user_' . $user_id, 'wallet_topup');
+        $rate_limit_check = Goldash_Security::check_rate_limit('user_' . $user_id, 'wallet_topup');
         if (is_wp_error($rate_limit_check)) {
             wp_send_json_error(['message' => $rate_limit_check->get_error_message()]);
         }
 
-        $daily_limit_check = GDB_Security::check_daily_transaction_limit($user_id);
+        $daily_limit_check = Goldash_Security::check_daily_transaction_limit($user_id);
         if (is_wp_error($daily_limit_check)) {
             wp_send_json_error(['message' => $daily_limit_check->get_error_message()]);
         }
 
-        $max_amount_check = GDB_Security::check_max_transaction_amount($amount_toman);
+        $max_amount_check = Goldash_Security::check_max_transaction_amount($amount_toman);
         if (is_wp_error($max_amount_check)) {
             wp_send_json_error(['message' => $max_amount_check->get_error_message()]);
+        }
+
+        list($min_limit, $max_limit) = goldash_resolve_limits(
+            'topup',
+            get_option('goldash_topup_min_amount', 0),
+            get_option('goldash_topup_max_amount', 0)
+        );
+
+        if ($min_limit > 0 && $amount_toman < $min_limit) {
+            wp_send_json_error([
+                'message' => sprintf(
+                    /* translators: %s: minimum top-up amount */
+                    __('The minimum top-up amount is %s.', 'golden-dashboard'),
+                    goldash_price_plain($min_limit)
+                ),
+            ]);
+        }
+
+        if ($max_limit > 0 && $amount_toman > $max_limit) {
+            wp_send_json_error([
+                'message' => sprintf(
+                    /* translators: %s: maximum top-up amount */
+                    __('The maximum top-up amount is %s.', 'golden-dashboard'),
+                    goldash_price_plain($max_limit)
+                ),
+            ]);
         }
         
 
         if (!function_exists('wc_create_order')) {
-            wp_send_json_error(['message' => __('ووکامرس در حال حاضر در دسترس نیست.', 'golden-dashboard')]);
+            wp_send_json_error(['message' => __('WooCommerce is currently unavailable.', 'golden-dashboard')]);
         }
 
         
         $product_id = $this->get_or_create_topup_product();
 
         if (!$product_id) {
-            wp_send_json_error(['message' => __('سیستم قادر به ایجاد محصول مجازی برای عملیات شارژ نیست.', 'golden-dashboard')]);
+            wp_send_json_error(['message' => __('The system is unable to create a virtual product for the top-up operation.', 'golden-dashboard')]);
         }
 
         $product = wc_get_product($product_id);
 
         if (!$product) {
-            wp_send_json_error(['message' => __('محصول شارژ کیف پول یافت نشد.', 'golden-dashboard')]);
+            wp_send_json_error(['message' => __('Wallet top-up product not found.', 'golden-dashboard')]);
         }
 
         
@@ -163,14 +189,14 @@ class GDB_Wallet_Topup {
             $order->set_currency(get_woocommerce_currency());
             $order->calculate_totals();
 
-            $order->update_meta_data('_gdb_is_topup', 'yes');
+            $order->update_meta_data('_goldash_is_topup', 'yes');
             
             
             
-            $order->update_meta_data('_gdb_topup_amount', $amount_toman);
-            $order->update_meta_data('_gdb_return_url', $return_url);
+            $order->update_meta_data('_goldash_topup_amount', $amount_toman);
+            $order->update_meta_data('_goldash_return_url', $return_url);
 
-            $order->set_status('pending', __('سفارش شارژ کیف پول ایجاد شد و در انتظار پرداخت است.', 'golden-dashboard'));
+            $order->set_status('pending', __('The wallet top-up order was created and is awaiting payment.', 'golden-dashboard'));
             $order->save();
 
             
@@ -180,10 +206,14 @@ class GDB_Wallet_Topup {
 
         } catch (Exception $e) {
             wc_get_logger()->error(
-                sprintf('ایجاد سفارش شارژ کیف پول ناموفق بود: %s', $e->getMessage()),
+                sprintf(
+                    /* translators: %s: error message */
+                    __('Creating the wallet top-up order failed: %s', 'golden-dashboard'),
+                    $e->getMessage()
+                ),
                 ['source' => 'gdb-wallet-topup']
             );
-            wp_send_json_error(['message' => __('در ایجاد سفارش شارژ کیف پول مشکلی پیش آمد. لطفاً مجدداً تلاش کنید.', 'golden-dashboard')]);
+            wp_send_json_error(['message' => __('There was a problem creating the wallet top-up order. Please try again.', 'golden-dashboard')]);
         }
 
         
@@ -196,18 +226,18 @@ class GDB_Wallet_Topup {
     private function create_initial_transaction($user_id, $amount, $order_id) {
         global $wpdb;
 
-        $balance = GDB_Wallet::balance($user_id);
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
+        $balance = Goldash_Wallet::balance($user_id);
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
 
         
-        $tracking_code = function_exists('gdb_generate_tracking_code') 
-            ? gdb_generate_tracking_code() 
+        $tracking_code = function_exists('goldash_generate_tracking_code') 
+            ? goldash_generate_tracking_code() 
             : (string) wp_rand(100000000000, 999999999999);
 
         
         $description = sprintf(
             /* translators: 1: order ID, 2: tracking code */
-            __('سفارش شارژ کیف پول شماره %1$d - کد پیگیری: %2$s (در انتظار پرداخت)', 'golden-dashboard'),
+            __('Wallet top-up order #%1$d - Tracking code: %2$s (awaiting payment)', 'golden-dashboard'),
             $order_id,
             $tracking_code
         );
@@ -230,7 +260,7 @@ class GDB_Wallet_Topup {
                 'bank_date'        => '',
                 'meta_data'        => maybe_serialize(['order_id' => $order_id, 'is_topup' => true]),
                 'created_by'       => $user_id,
-                'ip_address'       => sanitize_text_field((isset($_SERVER['REMOTE_ADDR']) ? wp_unslash($_SERVER['REMOTE_ADDR']) : '')),
+                'ip_address'       => goldash_get_client_ip(),
                 'user_agent'       => substr(sanitize_text_field((isset($_SERVER['HTTP_USER_AGENT']) ? wp_unslash($_SERVER['HTTP_USER_AGENT']) : '')), 0, 255),
                 'session_id'       => function_exists('session_id') && session_status() === PHP_SESSION_ACTIVE ? session_id() : '',
                 'is_suspicious'    => 0,
@@ -247,7 +277,7 @@ class GDB_Wallet_Topup {
         
         $order = wc_get_order($order_id);
         if ($order) {
-            $order->update_meta_data('_gdb_topup_tracking_code', $tracking_code);
+            $order->update_meta_data('_goldash_topup_tracking_code', $tracking_code);
             $order->save();
         }
     }
@@ -259,11 +289,11 @@ class GDB_Wallet_Topup {
             return;
         }
 
-        if ($order->get_meta('_gdb_is_topup') !== 'yes') {
+        if ($order->get_meta('_goldash_is_topup') !== 'yes') {
             return;
         }
 
-        $funds_credited = $order->get_meta('_gdb_wallet_funds_credited') === 'yes';
+        $funds_credited = $order->get_meta('_goldash_wallet_funds_credited') === 'yes';
 
         
         if ($new_status === 'completed') {
@@ -303,12 +333,12 @@ class GDB_Wallet_Topup {
             return;
         }
 
-        if ($order->get_meta('_gdb_is_topup') !== 'yes') {
+        if ($order->get_meta('_goldash_is_topup') !== 'yes') {
             return;
         }
 
         
-        if ($order->get_meta('_gdb_wallet_funds_credited') === 'yes') {
+        if ($order->get_meta('_goldash_wallet_funds_credited') === 'yes') {
             $this->reverse_wallet_credit($order_id);
         }
     }
@@ -324,23 +354,23 @@ class GDB_Wallet_Topup {
         if (!$user_id) {
             return;
         }
-        if ($order->get_meta('_gdb_topup_status_logged_' . $new_status) === 'yes') {
+        if ($order->get_meta('_goldash_topup_status_logged_' . $new_status) === 'yes') {
             return;
         }
 
         global $wpdb;
-        $table_trans = $wpdb->prefix . 'gd_wallet_transactions';
-        $current_balance = GDB_Wallet::balance($user_id);
-        $tracking_code = function_exists('gdb_generate_tracking_code') ? gdb_generate_tracking_code() : wp_rand(100000000000, 999999999999);
+        $table_trans = $wpdb->prefix . 'goldash_wallet_transactions';
+        $current_balance = Goldash_Wallet::balance($user_id);
+        $tracking_code = function_exists('goldash_generate_tracking_code') ? goldash_generate_tracking_code() : wp_rand(100000000000, 999999999999);
 
         $status_action_labels = [
-            'cancelled' => __('لغو شد', 'golden-dashboard'),
-            'failed'    => __('ناموفق بود', 'golden-dashboard'),
-            'refunded'  => __('بازگشت داده شد', 'golden-dashboard'),
-            'on-hold'   => __('در انتظار بررسی قرار گرفت', 'golden-dashboard'),
-            'pending'   => __('به حالت در انتظار برگشت', 'golden-dashboard'),
+            'cancelled' => __('was cancelled', 'golden-dashboard'),
+            'failed'    => __('failed', 'golden-dashboard'),
+            'refunded'  => __('was refunded', 'golden-dashboard'),
+            'on-hold'   => __('Set to awaiting review', 'golden-dashboard'),
+            'pending'   => __('Reverted to pending', 'golden-dashboard'),
         ];
-        $status_label = isset($status_action_labels[$new_status]) ? $status_action_labels[$new_status] : $new_status;
+        $status_label = isset($status_action_labels[$new_status]) ? $status_action_labels[$new_status] : (function_exists('wc_get_order_status_name') ? wc_get_order_status_name($new_status) : $new_status);
 
         $wpdb->insert($table_trans, [
             'user_id'          => $user_id,
@@ -352,33 +382,52 @@ class GDB_Wallet_Topup {
             'reference_id'     => $order_id,
             'description'      => sprintf(
                 /* translators: 1: order ID, 2: new status label, 3: tracking code */
-                __('وضعیتِ سفارشِ شارژِ کیف پول شماره %1$d به «%2$s» تغییر کرد؛ چون این صرفاً تغییرِ وضعیت است (نه استردادِ رسمی از طریق ووکامرس)، موجودیِ کیف پول دست‌نخورده باقی ماند - کد پیگیری: %3$s', 'golden-dashboard'),
+                __('The status of wallet top-up order #%1$d changed to "%2$s"; since this is only a status change (not a formal WooCommerce refund), the wallet balance remained unchanged - Tracking code: %3$s', 'golden-dashboard'),
                 $order_id,
                 $status_label,
                 $tracking_code
             ),
             'created_by'       => 0,
-            'ip_address'       => GDB_Security::get_client_ip(),
+            'ip_address'       => Goldash_Security::get_client_ip(),
             'status'           => 'completed',
             'tracking_code'    => $tracking_code,
             'created_at'       => current_time('mysql'),
             'updated_at'       => current_time('mysql'),
         ]);
 
-        $order->update_meta_data('_gdb_topup_status_logged_' . $new_status, 'yes');
+        $order->update_meta_data('_goldash_topup_status_logged_' . $new_status, 'yes');
         $order->save();
     }
 
 
 
     private function reverse_wallet_credit($order_id) {
+        global $wpdb;
+
+        $lock_name = 'goldash_topup_order_' . absint($order_id);
+        $got_lock  = $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', $lock_name));
+
+        if ($got_lock !== null && (int) $got_lock !== 1) {
+            return;
+        }
+
+        try {
+            $this->do_reverse_wallet_credit($order_id);
+        } finally {
+            if ($got_lock !== null) {
+                $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock_name));
+            }
+        }
+    }
+
+    private function do_reverse_wallet_credit($order_id) {
         $order = wc_get_order($order_id);
         if (!$order) {
             return;
         }
 
         
-        if ($order->get_meta('_gdb_wallet_funds_credited') !== 'yes') {
+        if ($order->get_meta('_goldash_wallet_funds_credited') !== 'yes') {
             return;
         }
 
@@ -391,15 +440,15 @@ class GDB_Wallet_Topup {
         
         
         
-        $topup_amount = (float) $order->get_meta('_gdb_topup_amount');
+        $topup_amount = (float) $order->get_meta('_goldash_topup_amount');
 
         if ($topup_amount <= 0) {
             
             
-            $saved_topup_product_id = get_option('gdb_wallet_topup_product_id', 0);
+            $saved_topup_product_id = get_option('goldash_wallet_topup_product_id', 0);
             foreach ($order->get_items() as $item) {
                 if ($item->get_product_id() == $saved_topup_product_id) {
-                    $topup_amount = gdb_storage_amount(wc_format_decimal($item->get_total(), wc_get_price_decimals()));
+                    $topup_amount = goldash_storage_amount(wc_format_decimal($item->get_total(), wc_get_price_decimals()));
                     break;
                 }
             }
@@ -414,9 +463,9 @@ class GDB_Wallet_Topup {
         $wpdb->query('START TRANSACTION');
 
         try {
-            $table_wallet       = $wpdb->prefix . 'gd_user_wallet';
-            $table_transactions = $wpdb->prefix . 'gd_wallet_transactions';
-            $table_security     = $wpdb->prefix . 'gd_wallet_security_log';
+            $table_wallet       = $wpdb->prefix . 'goldash_user_wallet';
+            $table_transactions = $wpdb->prefix . 'goldash_wallet_transactions';
+            $table_security     = $wpdb->prefix . 'goldash_wallet_security_log';
 
             
             $wallet = $wpdb->get_row(
@@ -427,11 +476,11 @@ class GDB_Wallet_Topup {
             );
 
             if (!$wallet) {
-                throw new Exception(__('کیف پول کاربر یافت نشد.', 'golden-dashboard'));
+                throw new Exception(__('User\'s wallet not found.', 'golden-dashboard'));
             }
 
             $balance_before = (float) $wallet->balance;
-            $balance_after = max(0, $balance_before - $topup_amount); 
+            $balance_after = $balance_before - $topup_amount;
 
             
             
@@ -465,7 +514,7 @@ class GDB_Wallet_Topup {
             
             
             
-            $tracking_code = function_exists('gdb_generate_tracking_code') ? gdb_generate_tracking_code() : wp_rand(100000000000, 999999999999);
+            $tracking_code = function_exists('goldash_generate_tracking_code') ? goldash_generate_tracking_code() : wp_rand(100000000000, 999999999999);
             $wpdb->insert(
                 $table_transactions,
                 [
@@ -478,14 +527,14 @@ class GDB_Wallet_Topup {
                     'reference_id'    => $order_id,
                     'description'     => sprintf(
                         /* translators: 1: order ID, 2: tracking code */
-                        __('برداشت کیف پول به دلیل لغو/استرداد سفارش شماره %1$d - کد پیگیری: %2$s', 'golden-dashboard'),
+                        __('Wallet debit due to cancellation/refund of order #%1$d - Tracking code: %2$s', 'golden-dashboard'),
                         $order_id,
                         $tracking_code
                     ),
                     'status'          => 'completed',
                     'tracking_code'   => $tracking_code,
                     'created_by'      => get_current_user_id() ?: 1,
-                    'ip_address'      => sanitize_text_field((isset($_SERVER['REMOTE_ADDR']) ? wp_unslash($_SERVER['REMOTE_ADDR']) : '')),
+                    'ip_address'      => goldash_get_client_ip(),
                     'user_agent'      => substr(sanitize_text_field((isset($_SERVER['HTTP_USER_AGENT']) ? wp_unslash($_SERVER['HTTP_USER_AGENT']) : '')), 0, 255),
                     'session_id'      => function_exists('session_id') && session_status() === PHP_SESSION_ACTIVE ? session_id() : '',
                     'is_suspicious'   => 0,
@@ -509,8 +558,12 @@ class GDB_Wallet_Topup {
                     'user_id'      => $user_id,
                     'event_type'   => 'wallet_debited',
                     'severity'     => 'low',
-                    'message'      => 'برداشت کیف پول به دلیل لغو/استرداد سفارش ' . $order_id,
-                    'ip_address'   => sanitize_text_field((isset($_SERVER['REMOTE_ADDR']) ? wp_unslash($_SERVER['REMOTE_ADDR']) : '')),
+                    'message'      => sprintf(
+                /* translators: %d: order ID */
+                __('Wallet debit due to cancellation/refund of order #%d', 'golden-dashboard'),
+                $order_id
+            ),
+                    'ip_address'   => goldash_get_client_ip(),
                     'user_agent'   => substr(sanitize_text_field((isset($_SERVER['HTTP_USER_AGENT']) ? wp_unslash($_SERVER['HTTP_USER_AGENT']) : '')), 0, 255),
                     'request_data' => wp_json_encode([
                         'order_id' => $order_id,
@@ -526,32 +579,56 @@ class GDB_Wallet_Topup {
             }
 
             
-            $order->update_meta_data('_gdb_wallet_funds_credited', 'no');
+            $order->update_meta_data('_goldash_wallet_funds_credited', 'no');
             $order->save();
 
             $order->add_order_note(
                 sprintf(
-                    'مبلغ %s از کیف پول کاربر برداشت شد (به دلیل لغو/استرداد سفارش).',
-                    gdb_price($topup_amount)
+                    /* translators: %s: deducted amount */
+                    __('%s was deducted from the user\'s wallet (because the order was cancelled/refunded).', 'golden-dashboard'),
+                    goldash_price($topup_amount)
                 )
             );
 
             $wpdb->query('COMMIT');
 
+            if ($balance_after < 0) {
+                Goldash_Security::log_event(
+                    $user_id,
+                    'refund_shortfall',
+                    sprintf(
+                        /* translators: %s: the resulting (negative) wallet balance */
+                        __('After the refund, the wallet balance became negative (%s): the user had already spent or withdrawn part of the amount.', 'golden-dashboard'),
+                        goldash_price_plain($balance_after)
+                    ),
+                    'high',
+                    ['order_id' => $order_id, 'balance_after' => $balance_after]
+                );
+            }
+
             
-            if (class_exists('GDB_Cashback')) {
-                GDB_Cashback::reverse_for_order($order_id);
+            if (class_exists('Goldash_Cashback')) {
+                Goldash_Cashback::reverse_for_order($order_id);
             }
 
         } catch (Exception $e) {
             $wpdb->query('ROLLBACK');
 
             $order->add_order_note(
-                'خطا در برداشت از کیف پول: ' . $e->getMessage()
+                sprintf(
+                    /* translators: %s: error message */
+                    __('Error deducting from the wallet: %s', 'golden-dashboard'),
+                    $e->getMessage()
+                )
             );
 
             wc_get_logger()->error(
-                sprintf('برداشت از کیف پول برای سفارش شماره %d ناموفق بود: %s', $order_id, $e->getMessage()),
+                sprintf(
+                    /* translators: 1: order ID, 2: error message */
+                    __('Deducting from the wallet for order #%1$d failed: %2$s', 'golden-dashboard'),
+                    $order_id,
+                    $e->getMessage()
+                ),
                 ['source' => 'gdb-wallet-topup']
             );
         }
@@ -561,7 +638,7 @@ class GDB_Wallet_Topup {
 
     private function update_transaction_status($order_id, $status) {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
 
         
         $tracking_code = '';
@@ -574,17 +651,20 @@ class GDB_Wallet_Topup {
         }
 
         $texts = [
-            'pending'    => 'در انتظار پرداخت',
-            'processing' => 'پرداخت انجام شده و سفارش در حال بررسی است.',
-            'cancelled'  => 'سفارش لغو شد.',
-            'failed'     => 'پرداخت ناموفق بود.',
-            'on-hold'    => 'در انتظار بررسی',
-            
+            'pending'    => __('Awaiting payment', 'golden-dashboard'),
+            'processing' => __('Payment completed and the order is under review.', 'golden-dashboard'),
+            'cancelled'  => __('The order was cancelled.', 'golden-dashboard'),
+            'failed'     => __('The payment failed.', 'golden-dashboard'),
+            'on-hold'    => __('Awaiting review', 'golden-dashboard'),
+            'refunded'   => __('The order was refunded.', 'golden-dashboard'),
         ];
 
-        $description = isset($texts[$status]) 
-            ? sprintf('%s - کد پیگیری: %s', $texts[$status], $tracking_code)
-            : sprintf('%s - کد پیگیری: %s', $status, $tracking_code);
+        $description = sprintf(
+            /* translators: 1: order status text, 2: tracking code */
+            __('%1$s - Tracking code: %2$s', 'golden-dashboard'),
+            isset($texts[$status]) ? $texts[$status] : (function_exists('wc_get_order_status_name') ? wc_get_order_status_name($status) : $status),
+            $tracking_code
+        );
 
         $wpdb->update(
             $table,
@@ -605,18 +685,37 @@ class GDB_Wallet_Topup {
 
 
     public function credit_wallet_on_order_complete($order_id) {
+        global $wpdb;
+
+        $lock_name = 'goldash_topup_order_' . absint($order_id);
+        $got_lock  = $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', $lock_name));
+
+        if ($got_lock !== null && (int) $got_lock !== 1) {
+            return;
+        }
+
+        try {
+            $this->do_credit_wallet_on_order_complete($order_id);
+        } finally {
+            if ($got_lock !== null) {
+                $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock_name));
+            }
+        }
+    }
+
+    private function do_credit_wallet_on_order_complete($order_id) {
         $order = wc_get_order($order_id);
         if (!$order) {
             return;
         }
 
         
-        if ($order->get_meta('_gdb_wallet_funds_credited') === 'yes') {
+        if ($order->get_meta('_goldash_wallet_funds_credited') === 'yes') {
             return;
         }
 
         
-        if ($order->get_meta('_gdb_is_topup') !== 'yes') {
+        if ($order->get_meta('_goldash_is_topup') !== 'yes') {
             return;
         }
 
@@ -629,15 +728,15 @@ class GDB_Wallet_Topup {
         
         
         
-        $topup_amount = (float) $order->get_meta('_gdb_topup_amount');
+        $topup_amount = (float) $order->get_meta('_goldash_topup_amount');
 
         if ($topup_amount <= 0) {
             
             
-            $saved_topup_product_id = get_option('gdb_wallet_topup_product_id', 0);
+            $saved_topup_product_id = get_option('goldash_wallet_topup_product_id', 0);
             foreach ($order->get_items() as $item) {
                 if ($item->get_product_id() == $saved_topup_product_id) {
-                    $topup_amount = gdb_storage_amount(wc_format_decimal($item->get_total(), wc_get_price_decimals()));
+                    $topup_amount = goldash_storage_amount(wc_format_decimal($item->get_total(), wc_get_price_decimals()));
                     break;
                 }
             }
@@ -652,9 +751,9 @@ class GDB_Wallet_Topup {
         $wpdb->query('START TRANSACTION');
 
         try {
-            $table_wallet       = $wpdb->prefix . 'gd_user_wallet';
-            $table_transactions = $wpdb->prefix . 'gd_wallet_transactions';
-            $table_security     = $wpdb->prefix . 'gd_wallet_security_log';
+            $table_wallet       = $wpdb->prefix . 'goldash_user_wallet';
+            $table_transactions = $wpdb->prefix . 'goldash_wallet_transactions';
+            $table_security     = $wpdb->prefix . 'goldash_wallet_security_log';
 
             
             $wallet = $wpdb->get_row(
@@ -663,6 +762,17 @@ class GDB_Wallet_Topup {
                     $user_id
                 )
             );
+
+            $already_credited = $wpdb->get_row(
+                $wpdb->prepare(
+                    "SELECT id, status FROM {$table_transactions} WHERE reference_id = %d AND transaction_type = 'order_payment' ORDER BY id DESC LIMIT 1 FOR UPDATE",
+                    $order_id
+                )
+            );
+            if ($already_credited && $already_credited->status === 'completed') {
+                $wpdb->query('ROLLBACK');
+                return;
+            }
 
             if ($wallet) {
                 $balance_before = (float) $wallet->balance;
@@ -705,7 +815,7 @@ class GDB_Wallet_Topup {
             $tracking_code = '';
 
             
-            $tracking_code = $order->get_meta('_gdb_topup_tracking_code');
+            $tracking_code = $order->get_meta('_goldash_topup_tracking_code');
 
             
             if (empty($tracking_code)) {
@@ -722,8 +832,8 @@ class GDB_Wallet_Topup {
 
             
             if (empty($tracking_code)) {
-                $tracking_code = function_exists('gdb_generate_tracking_code') 
-                    ? gdb_generate_tracking_code() 
+                $tracking_code = function_exists('goldash_generate_tracking_code') 
+                    ? goldash_generate_tracking_code() 
                     : (string) wp_rand(100000000000, 999999999999);
             }
 
@@ -737,7 +847,7 @@ class GDB_Wallet_Topup {
 
             $description = sprintf(
                 /* translators: 1: order ID, 2: tracking code */
-                __('شارژ کیف پول از سفارش شماره %1$d - کد پیگیری: %2$s (تایید شده)', 'golden-dashboard'),
+                __('Wallet top-up from order #%1$d - Tracking code: %2$s (approved)', 'golden-dashboard'),
                 $order_id,
                 $tracking_code
             );
@@ -774,7 +884,7 @@ class GDB_Wallet_Topup {
                         'status'          => 'completed',
                         'tracking_code'   => $tracking_code,
                         'created_by'      => get_current_user_id() ?: 1,
-                        'ip_address'      => sanitize_text_field((isset($_SERVER['REMOTE_ADDR']) ? wp_unslash($_SERVER['REMOTE_ADDR']) : '')),
+                        'ip_address'      => goldash_get_client_ip(),
                         'user_agent'      => substr(sanitize_text_field((isset($_SERVER['HTTP_USER_AGENT']) ? wp_unslash($_SERVER['HTTP_USER_AGENT']) : '')), 0, 255),
                         'session_id'      => function_exists('session_id') && session_status() === PHP_SESSION_ACTIVE ? session_id() : '',
                         'is_suspicious'   => 0,
@@ -795,32 +905,38 @@ class GDB_Wallet_Topup {
 
             
             
-            GDB_Security::log_event(
+            Goldash_Security::log_event(
                 $user_id,
                 'wallet_credited',
-                'شارژ کیف پول از سفارش ' . $order_id . ' - کد پیگیری: ' . $tracking_code,
+                sprintf(
+                    /* translators: 1: order ID, 2: tracking code */
+                    __('Wallet top-up from order #%1$d - Tracking code: %2$s', 'golden-dashboard'),
+                    $order_id,
+                    $tracking_code
+                ),
                 'low',
                 ['order_id' => $order_id, 'amount' => $topup_amount, 'tracking_code' => $tracking_code]
             );
 
             
             if (!empty($tx_id)) {
-                GDB_Security::flag_transaction_if_suspicious($tx_id, $topup_amount, $user_id, 'شارژ کیف پول');
+                Goldash_Security::flag_transaction_if_suspicious($tx_id, $topup_amount, $user_id, __('Wallet Top-up', 'golden-dashboard'));
 
-                if (class_exists('GDB_Cashback')) {
-                    GDB_Cashback::maybe_apply($user_id, $topup_amount, 'topup', $order_id);
+                if (class_exists('Goldash_Cashback')) {
+                    Goldash_Cashback::maybe_apply($user_id, $topup_amount, 'topup', $order_id);
                 }
             }
 
             
-            $order->update_meta_data('_gdb_wallet_funds_credited', 'yes');
-            $order->update_meta_data('_gdb_topup_tracking_code', $tracking_code);
+            $order->update_meta_data('_goldash_wallet_funds_credited', 'yes');
+            $order->update_meta_data('_goldash_topup_tracking_code', $tracking_code);
             $order->save();
 
             $order->add_order_note(
                 sprintf(
-                    'کیف پول کاربر به مبلغ %s شارژ شد. کد پیگیری: %s',
-                    gdb_price($topup_amount),
+                    /* translators: 1: top-up amount, 2: tracking code */
+                    __('The user\'s wallet was credited with %1$s. Tracking code: %2$s', 'golden-dashboard'),
+                    goldash_price($topup_amount),
                     $tracking_code
                 )
             );
@@ -831,11 +947,20 @@ class GDB_Wallet_Topup {
             $wpdb->query('ROLLBACK');
 
             $order->add_order_note(
-                'خطا در شارژ کیف پول: ' . $e->getMessage()
+                sprintf(
+                    /* translators: %s: error message */
+                    __('Error topping up the wallet: %s', 'golden-dashboard'),
+                    $e->getMessage()
+                )
             );
 
             wc_get_logger()->error(
-                sprintf('شارژ کیف پول برای سفارش شماره %d ناموفق بود: %s', $order_id, $e->getMessage()),
+                sprintf(
+                    /* translators: 1: order ID, 2: error message */
+                    __('Wallet top-up for order #%1$d failed: %2$s', 'golden-dashboard'),
+                    $order_id,
+                    $e->getMessage()
+                ),
                 ['source' => 'gdb-wallet-topup']
             );
         }
@@ -850,7 +975,7 @@ class GDB_Wallet_Topup {
             return;
         }
 
-        if ($order->get_meta('_gdb_is_topup') !== 'yes') {
+        if ($order->get_meta('_goldash_is_topup') !== 'yes') {
             return;
         }
 
@@ -865,7 +990,7 @@ class GDB_Wallet_Topup {
         }
 
         $wpdb->update(
-            $wpdb->prefix . 'gd_wallet_transactions',
+            $wpdb->prefix . 'goldash_wallet_transactions',
             [
                 'admin_note' => sanitize_textarea_field($note->content),
                 'updated_at' => current_time('mysql')
@@ -882,7 +1007,7 @@ class GDB_Wallet_Topup {
 
 
     private function get_safe_return_url() {
-        return gdb_get_safe_return_url('gdb_return_url');
+        return goldash_get_safe_return_url('goldash_return_url');
     }
 
 
@@ -941,11 +1066,11 @@ class GDB_Wallet_Topup {
             return $return_url;
         }
 
-        if ($order->get_meta('_gdb_is_topup') !== 'yes') {
+        if ($order->get_meta('_goldash_is_topup') !== 'yes') {
             return $return_url;
         }
 
-        $target = $order->get_meta('_gdb_return_url');
+        $target = $order->get_meta('_goldash_return_url');
 
         if (!$target) {
             return $return_url;
@@ -953,7 +1078,7 @@ class GDB_Wallet_Topup {
 
         return add_query_arg(
             [
-                'gdb_topup_result' => 1,
+                'goldash_topup_result' => 1,
                 'order_id'         => $order->get_id(),
                 'key'              => $order->get_order_key(),
             ],
@@ -978,7 +1103,7 @@ class GDB_Wallet_Topup {
 
         $order = wc_get_order($order_id);
 
-        if (!$order || $order->get_meta('_gdb_is_topup') !== 'yes') {
+        if (!$order || $order->get_meta('_goldash_is_topup') !== 'yes') {
             return;
         }
 
@@ -993,7 +1118,7 @@ class GDB_Wallet_Topup {
             }
         ';
 
-        wp_register_style('gdb-topup-pay-page', false, [], GDB_VERSION);
+        wp_register_style('gdb-topup-pay-page', false, [], GOLDASH_VERSION);
         wp_enqueue_style('gdb-topup-pay-page');
         wp_add_inline_style('gdb-topup-pay-page', $css);
     }
@@ -1001,7 +1126,7 @@ class GDB_Wallet_Topup {
 
 
     private function get_or_create_topup_product() {
-        $product_id = get_option('gdb_wallet_topup_product_id', 0);
+        $product_id = get_option('goldash_wallet_topup_product_id', 0);
 
         if ($product_id) {
             $product = wc_get_product($product_id);
@@ -1011,7 +1136,7 @@ class GDB_Wallet_Topup {
         }
 
         $product = new WC_Product_Simple();
-        $product->set_name(__('شارژ کیف پول', 'golden-dashboard'));
+        $product->set_name(__('Wallet Top-up', 'golden-dashboard'));
         $product->set_status('publish');
         $product->set_catalog_visibility('hidden');
         $product->set_price(0);
@@ -1020,7 +1145,7 @@ class GDB_Wallet_Topup {
         $product->set_sold_individually(true);
         $product_id = $product->save();
 
-        update_option('gdb_wallet_topup_product_id', $product_id);
+        update_option('goldash_wallet_topup_product_id', $product_id);
 
         return $product_id;
     }
@@ -1033,8 +1158,8 @@ class GDB_Wallet_Topup {
         }
 
         foreach ($cart->get_cart() as $cart_item_key => $cart_item) {
-            if (isset($cart_item['gdb_is_topup']) && isset($cart_item['gdb_topup_amount'])) {
-                $price = floatval($cart_item['gdb_topup_amount']);
+            if (isset($cart_item['goldash_is_topup']) && isset($cart_item['goldash_topup_amount'])) {
+                $price = floatval($cart_item['goldash_topup_amount']);
                 $cart_item['data']->set_price($price);
             }
         }

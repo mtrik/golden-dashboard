@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class GDB_Elementor
+class Goldash_Elementor
 {
 
 
@@ -38,7 +38,7 @@ class GDB_Elementor
         $elements_manager->add_category(
             'golden-dashboard',
             array(
-                'title' => __('گلدن داشبورد', 'golden-dashboard'),
+                'title' => __('Golden Dashboard', 'golden-dashboard'),
                 'icon'  => 'fa fa-coins',
             )
         );
@@ -50,21 +50,21 @@ class GDB_Elementor
     {
 
 
-        $base = GDB_PATH . 'includes/class-base-widget.php';
+        $base = GOLDASH_PATH . 'includes/class-base-widget.php';
 
-        if (file_exists($base) && !class_exists('GDB_Base_Widget')) {
+        if (file_exists($base) && !class_exists('Goldash_Base_Widget')) {
             require_once $base;
         }
 
 
 
-        if (!class_exists('GDB_Base_Widget')) {
+        if (!class_exists('Goldash_Base_Widget')) {
             return;
         }
 
         foreach ($this->widgets as $widget) {
 
-            $file = GDB_PATH . 'widgets/class-' . $widget . '-widget.php';
+            $file = GOLDASH_PATH . 'widgets/class-' . $widget . '-widget.php';
 
             if (!file_exists($file)) {
                 continue;
@@ -72,7 +72,7 @@ class GDB_Elementor
 
             require_once $file;
 
-            $class = 'GDB_' . str_replace('-', '_', ucwords($widget, '-')) . '_Widget';
+            $class = 'Goldash_' . str_replace('-', '_', ucwords($widget, '-')) . '_Widget';
 
             if (class_exists($class)) {
                 $widgets_manager->register(new $class());

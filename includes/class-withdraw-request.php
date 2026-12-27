@@ -1,7 +1,7 @@
 <?php
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 // This file works directly with Golden Dashboard's own custom database tables
-// (gd_user_wallet, gd_wallet_transactions, etc.), which have no WordPress core
+// (goldash_user_wallet, goldash_wallet_transactions, etc.), which have no WordPress core
 // API equivalent, so direct $wpdb queries are required throughout. Every value
 // that varies by request is passed through $wpdb->prepare() with %d/%s/%f
 // placeholders (manually audited); object caching is intentionally not applied
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class GDB_Withdraw_Request {
+class Goldash_Withdraw_Request {
 
     public static function create($user_id, $amount, $meta_data = [], $min_amount = null, $max_amount = null) {
         global $wpdb;
@@ -23,29 +23,29 @@ class GDB_Withdraw_Request {
         $amount = floatval($amount); 
 
         if ($user_id <= 0 || $amount <= 0) {
-            return new WP_Error('invalid_input', __('مبلغ یا کاربر نامعتبر است.', 'golden-dashboard'));
+            return new WP_Error('invalid_input', __('Invalid amount or user.', 'golden-dashboard'));
         }
 
         
         
         
-        $min_amount = ($min_amount !== null && $min_amount > 0) ? (float) $min_amount : (float) get_option('gdb_withdraw_min_amount', 1000);
-        $max_amount = ($max_amount !== null && $max_amount > 0) ? (float) $max_amount : (float) get_option('gdb_withdraw_max_amount', 50000000);
-        $fee_percent = (float) get_option('gdb_withdraw_fee_percent', 0);
+        $min_amount = ($min_amount !== null && $min_amount > 0) ? (float) $min_amount : (float) get_option('goldash_withdraw_min_amount', 1000);
+        $max_amount = ($max_amount !== null && $max_amount > 0) ? (float) $max_amount : (float) get_option('goldash_withdraw_max_amount', 50000000);
+        $fee_percent = (float) get_option('goldash_withdraw_fee_percent', 0);
 
         if ($amount < $min_amount) {
             /* translators: %s: minimum withdrawal amount */
-            return new WP_Error('min_amount', sprintf(__('حداقل مبلغ برداشت %s است.', 'golden-dashboard'), gdb_price_plain($min_amount)));
+            return new WP_Error('min_amount', sprintf(__('The minimum withdrawal amount is %s.', 'golden-dashboard'), goldash_price_plain($min_amount)));
         }
 
         if ($amount > $max_amount) {
             /* translators: %s: maximum withdrawal amount */
-            return new WP_Error('max_amount', sprintf(__('حداکثر مبلغ برداشت %s است.', 'golden-dashboard'), gdb_price_plain($max_amount)));
+            return new WP_Error('max_amount', sprintf(__('The maximum withdrawal amount is %s.', 'golden-dashboard'), goldash_price_plain($max_amount)));
         }
 
-        $balance = GDB_Wallet::balance($user_id);
+        $balance = Goldash_Wallet::balance($user_id);
         if ($amount > $balance) {
-            return new WP_Error('insufficient_balance', __('موجودی کافی نیست.', 'golden-dashboard'));
+            return new WP_Error('insufficient_balance', __('Insufficient balance.', 'golden-dashboard'));
         }
 
         
@@ -53,8 +53,8 @@ class GDB_Withdraw_Request {
         $net_amount = $amount - $fee_amount;
 
         $tracking_code = self::generate_tracking_code();
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
-        $wallet_table = $wpdb->prefix . 'gd_user_wallet';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
+        $wallet_table = $wpdb->prefix . 'goldash_user_wallet';
 
         $meta_data = array_merge($meta_data, [
             'fee_percent' => $fee_percent,
@@ -71,11 +71,11 @@ class GDB_Withdraw_Request {
         try {
             $wallet = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wallet_table} WHERE user_id = %d FOR UPDATE", $user_id));
             if (!$wallet) {
-                throw new Exception(__('کیف پول کاربر یافت نشد.', 'golden-dashboard'));
+                throw new Exception(__('User\'s wallet not found.', 'golden-dashboard'));
             }
             $balance_before = (float) $wallet->balance;
             if ($amount > $balance_before) {
-                throw new Exception(__('موجودی کافی نیست.', 'golden-dashboard'));
+                throw new Exception(__('Insufficient balance.', 'golden-dashboard'));
             }
             $balance_after = $balance_before - $amount;
 
@@ -101,10 +101,10 @@ class GDB_Withdraw_Request {
                     'reference_id'     => 0,
                     'description'      => sprintf(
                         /* translators: 1: amount, 2: fee amount, 3: net amount, 4: tracking code */
-                        __('درخواست برداشت به مبلغ %1$s (کارمزد: %2$s - مبلغ قابل واریز: %3$s) - کد پیگیری: %4$s', 'golden-dashboard'),
-                        gdb_price_plain($amount),
-                        gdb_price_plain($fee_amount),
-                        gdb_price_plain($net_amount),
+                        __('Withdrawal request for %1$s (fee: %2$s - payable amount: %3$s) - Tracking code: %4$s', 'golden-dashboard'),
+                        goldash_price_plain($amount),
+                        goldash_price_plain($fee_amount),
+                        goldash_price_plain($net_amount),
                         $tracking_code
                     ),
                     'status'           => 'pending',
@@ -114,7 +114,7 @@ class GDB_Withdraw_Request {
                     'bank_date'        => '',
                     'meta_data'        => maybe_serialize($meta_data),
                     'created_by'       => $user_id,
-                    'ip_address'       => sanitize_text_field((isset($_SERVER['REMOTE_ADDR']) ? wp_unslash($_SERVER['REMOTE_ADDR']) : '')),
+                    'ip_address'       => goldash_get_client_ip(),
                     'user_agent'       => substr(sanitize_text_field((isset($_SERVER['HTTP_USER_AGENT']) ? wp_unslash($_SERVER['HTTP_USER_AGENT']) : '')), 0, 255),
                     'session_id'       => function_exists('session_id') && session_status() === PHP_SESSION_ACTIVE ? session_id() : '',
                     'is_suspicious'    => 0,
@@ -129,7 +129,7 @@ class GDB_Withdraw_Request {
             );
 
             if ($result === false || $wpdb->last_error) {
-                throw new Exception(__('خطا در ثبت درخواست برداشت.', 'golden-dashboard'));
+                throw new Exception(__('Error recording the withdrawal request.', 'golden-dashboard'));
             }
 
             $wpdb->query('COMMIT');
@@ -155,11 +155,11 @@ class GDB_Withdraw_Request {
         global $wpdb;
 
         $request_id = absint($request_id);
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
 
         $request = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE id = %d", $request_id));
         if (!$request || $request->status !== 'pending' || $request->transaction_type !== 'withdraw_request') {
-            return new WP_Error('invalid_request', __('درخواست نامعتبر یا قبلاً پردازش شده است.', 'golden-dashboard'));
+            return new WP_Error('invalid_request', __('The request is invalid or has already been processed.', 'golden-dashboard'));
         }
 
         $user_id = (int) $request->user_id;
@@ -179,21 +179,25 @@ class GDB_Withdraw_Request {
                 'bank_date'            => sanitize_text_field($payment_data['bank_date'] ?? ''),
                 'description'          => sprintf(
                     /* translators: 1: amount, 2: fee amount, 3: net amount, 4: tracking code */
-                    __('برداشت تایید شده به مبلغ %1$s (کارمزد: %2$s - مبلغ واریزی: %3$s) - کد پیگیری: %4$s', 'golden-dashboard'),
-                    gdb_price_plain($amount),
-                    gdb_price_plain($request->fee_amount),
-                    gdb_price_plain($net_amount),
+                    __('Approved withdrawal of %1$s (fee: %2$s - deposited amount: %3$s) - Tracking code: %4$s', 'golden-dashboard'),
+                    goldash_price_plain($amount),
+                    goldash_price_plain($request->fee_amount),
+                    goldash_price_plain($net_amount),
                     $request->tracking_code
                 ),
                 'updated_at'           => current_time('mysql'),
             ],
-            ['id' => $request_id],
+            ['id' => $request_id, 'status' => 'pending'],
             ['%s', '%s', '%s', '%s', '%s', '%s'],
-            ['%d']
+            ['%d', '%s']
         );
 
         if ($result === false || $wpdb->last_error) {
-            return new WP_Error('approve_failed', __('خطا در ثبت تایید برداشت.', 'golden-dashboard'));
+            return new WP_Error('approve_failed', __('Error recording the withdrawal approval.', 'golden-dashboard'));
+        }
+
+        if ($result === 0) {
+            return new WP_Error('invalid_request', __('The request is invalid or has already been processed.', 'golden-dashboard'));
         }
 
         self::log_security_event($user_id, 'withdraw_approved', [
@@ -212,12 +216,12 @@ class GDB_Withdraw_Request {
         global $wpdb;
 
         $request_id = absint($request_id);
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
-        $wallet_table = $wpdb->prefix . 'gd_user_wallet';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
+        $wallet_table = $wpdb->prefix . 'goldash_user_wallet';
 
         $request = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE id = %d", $request_id));
         if (!$request || $request->status !== 'pending' || $request->transaction_type !== 'withdraw_request') {
-            return new WP_Error('invalid_request', __('درخواست نامعتبر یا قبلاً پردازش شده است.', 'golden-dashboard'));
+            return new WP_Error('invalid_request', __('The request is invalid or has already been processed.', 'golden-dashboard'));
         }
 
         $user_id = (int) $request->user_id;
@@ -229,8 +233,14 @@ class GDB_Withdraw_Request {
         try {
             $wallet = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wallet_table} WHERE user_id = %d FOR UPDATE", $user_id));
             if (!$wallet) {
-                throw new Exception(__('کیف پول کاربر یافت نشد.', 'golden-dashboard'));
+                throw new Exception(__('User\'s wallet not found.', 'golden-dashboard'));
             }
+
+            $locked_request = $wpdb->get_row($wpdb->prepare("SELECT status, transaction_type FROM {$table} WHERE id = %d FOR UPDATE", $request_id));
+            if (!$locked_request || $locked_request->status !== 'pending' || $locked_request->transaction_type !== 'withdraw_request') {
+                throw new Exception('goldash_request_already_processed');
+            }
+
             $balance_before = (float) $wallet->balance;
             $new_balance = $balance_before + $amount;
 
@@ -252,16 +262,20 @@ class GDB_Withdraw_Request {
                     'status'     => 'rejected',
                     'admin_note' => sanitize_text_field($reason),
                     /* translators: 1: amount, 2: tracking code */
-                    'description'=> sprintf(__('درخواست برداشت به مبلغ %1$s رد شد و به کیف پول بازگردانده شد - کد پیگیری: %2$s', 'golden-dashboard'), gdb_price_plain($amount), $request->tracking_code),
+                    'description'=> sprintf(__('Withdrawal request for %1$s was rejected and returned to the wallet - Tracking code: %2$s', 'golden-dashboard'), goldash_price_plain($amount), $request->tracking_code),
                     'updated_at' => current_time('mysql'),
                 ],
-                ['id' => $request_id],
+                ['id' => $request_id, 'status' => 'pending'],
                 ['%s', '%s', '%s', '%s'],
-                ['%d']
+                ['%d', '%s']
             );
 
             if ($wpdb->last_error) {
                 throw new Exception($wpdb->last_error);
+            }
+
+            if (!$wpdb->rows_affected) {
+                throw new Exception('goldash_request_already_processed');
             }
 
             $refund_inserted = $wpdb->insert(
@@ -278,7 +292,7 @@ class GDB_Withdraw_Request {
                     'reference_id'        => $request_id,
                     'description'         => sprintf(
                         /* translators: %s: tracking code */
-                        __('بازگشت وجه به دلیل رد درخواست برداشت - کد پیگیری: %s', 'golden-dashboard'),
+                        __('Refund due to rejected withdrawal request - Tracking code: %s', 'golden-dashboard'),
                         $request->tracking_code
                     ),
                     'status'              => 'completed',
@@ -288,7 +302,7 @@ class GDB_Withdraw_Request {
                     'bank_date'           => '',
                     'meta_data'           => '',
                     'created_by'          => get_current_user_id(),
-                    'ip_address'          => sanitize_text_field((isset($_SERVER['REMOTE_ADDR']) ? wp_unslash($_SERVER['REMOTE_ADDR']) : '')),
+                    'ip_address'          => goldash_get_client_ip(),
                     'user_agent'          => substr(sanitize_text_field((isset($_SERVER['HTTP_USER_AGENT']) ? wp_unslash($_SERVER['HTTP_USER_AGENT']) : '')), 0, 255),
                     'session_id'          => function_exists('session_id') && session_status() === PHP_SESSION_ACTIVE ? session_id() : '',
                     'is_suspicious'       => 0,
@@ -303,13 +317,16 @@ class GDB_Withdraw_Request {
             );
 
             if ($refund_inserted === false || $wpdb->last_error) {
-                throw new Exception($wpdb->last_error ?: __('خطا در ثبت رکورد بازگشت وجه.', 'golden-dashboard'));
+                throw new Exception($wpdb->last_error ?: __('Error recording the refund entry.', 'golden-dashboard'));
             }
 
             $wpdb->query('COMMIT');
         } catch (Exception $e) {
             $wpdb->query('ROLLBACK');
-            return new WP_Error('db_error', __('خطا در رد درخواست.', 'golden-dashboard'));
+            if ($e->getMessage() === 'goldash_request_already_processed') {
+                return new WP_Error('invalid_request', __('The request is invalid or has already been processed.', 'golden-dashboard'));
+            }
+            return new WP_Error('db_error', __('Error rejecting the request.', 'golden-dashboard'));
         }
 
         self::log_security_event($user_id, 'withdraw_rejected', [
@@ -324,7 +341,7 @@ class GDB_Withdraw_Request {
 
     public static function get_requests($filters = [], $per_page = 20, $page = 1) {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
         $where = ['transaction_type = "withdraw_request"'];
 
         if (!empty($filters['status'])) {
@@ -371,12 +388,12 @@ class GDB_Withdraw_Request {
     }
 
     private static function generate_tracking_code() {
-        return sprintf('%012d', wp_rand(0, 999999999999));
+        return goldash_generate_tracking_code();
     }
 
     private static function log_security_event($user_id, $event_type, $data) {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_security_log';
+        $table = $wpdb->prefix . 'goldash_wallet_security_log';
         $wpdb->insert(
             $table,
             [
@@ -384,7 +401,7 @@ class GDB_Withdraw_Request {
                 'event_type'   => $event_type,
                 'severity'     => 'low',
                 'message'      => sprintf('%s: %s', $event_type, wp_json_encode($data)),
-                'ip_address'   => sanitize_text_field((isset($_SERVER['REMOTE_ADDR']) ? wp_unslash($_SERVER['REMOTE_ADDR']) : '')),
+                'ip_address'   => goldash_get_client_ip(),
                 'user_agent'   => substr(sanitize_text_field((isset($_SERVER['HTTP_USER_AGENT']) ? wp_unslash($_SERVER['HTTP_USER_AGENT']) : '')), 0, 255),
                 'request_data' => wp_json_encode($data),
                 'created_at'   => current_time('mysql')
@@ -394,26 +411,25 @@ class GDB_Withdraw_Request {
     }
 
     private static function notify_admin($user_id, $amount, $tracking_code, $request_id) {
-        if (get_option('gdb_enable_admin_email', 'yes') !== 'yes') {
+        if (get_option('goldash_enable_admin_email', 'yes') !== 'yes') {
             return;
         }
         $admin_email = get_option('admin_email');
         $user_info = get_userdata($user_id);
         /* translators: %s: tracking code */
-        $subject = sprintf(__('درخواست برداشت جدید #%s', 'golden-dashboard'), $tracking_code);
+        $subject = sprintf(__('New withdrawal request #%s', 'golden-dashboard'), $tracking_code);
         $message = sprintf(
             /* translators: 1: user display name, 2: amount, 3: tracking code */
-            __('کاربر %1$s درخواست برداشت به مبلغ %2$s ثبت کرد. کد پیگیری: %3$s
-برای بررسی و مدیریت، به پیشخوان مدیریت مراجعه کنید.', 'golden-dashboard'),
+            __("User %1\$s submitted a withdrawal request for %2\$s. Tracking code: %3\$s\nPlease visit the admin dashboard to review and manage it.", 'golden-dashboard'),
             $user_info->display_name,
-            gdb_price_plain($amount),
+            goldash_price_plain($amount),
             $tracking_code
         );
         wp_mail($admin_email, $subject, $message);
     }
 
     private static function notify_user($user_id, $status, $request_id, $reason = '') {
-        if (get_option('gdb_enable_user_email', 'yes') !== 'yes') {
+        if (get_option('goldash_enable_user_email', 'yes') !== 'yes') {
             return;
         }
         $user = get_userdata($user_id);
@@ -423,13 +439,13 @@ class GDB_Withdraw_Request {
         $message = '';
         switch ($status) {
             case 'approved':
-                $subject = __('درخواست برداشت شما تایید شد', 'golden-dashboard');
-                $message = __('درخواست برداشت شما با موفقیت تایید و مبلغ به حساب شما واریز شد.', 'golden-dashboard');
+                $subject = __('Your withdrawal request was approved', 'golden-dashboard');
+                $message = __('Your withdrawal request was approved successfully and the amount was deposited to your account.', 'golden-dashboard');
                 break;
             case 'rejected':
-                $subject = __('درخواست برداشت شما رد شد', 'golden-dashboard');
+                $subject = __('Your withdrawal request was rejected', 'golden-dashboard');
                 /* translators: %s: rejection reason */
-                $message = sprintf(__('درخواست برداشت شما رد شد. دلیل: %s', 'golden-dashboard'), $reason ?: 'نامشخص');
+                $message = sprintf(__('Your withdrawal request was rejected. Reason: %s', 'golden-dashboard'), $reason ?: __('Unknown', 'golden-dashboard'));
                 break;
         }
         if ($subject && $message) {
@@ -439,7 +455,7 @@ class GDB_Withdraw_Request {
 
     public static function install() {
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
 
         $columns = $wpdb->get_col("SHOW COLUMNS FROM {$table}");
         $new_columns = [

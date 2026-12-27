@@ -1,7 +1,7 @@
 <?php
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 // This file works directly with Golden Dashboard's own custom database tables
-// (gd_user_wallet, gd_wallet_transactions, etc.), which have no WordPress core
+// (goldash_user_wallet, goldash_wallet_transactions, etc.), which have no WordPress core
 // API equivalent, so direct $wpdb queries are required throughout. Every value
 // that varies by request is passed through $wpdb->prepare() with %d/%s/%f
 // placeholders (manually audited); object caching is intentionally not applied
@@ -12,26 +12,26 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class GDB_Ajax
+class Goldash_Ajax
 {
     public function __construct()
     {
-        add_action('wp_ajax_gdb_filter_transactions', [$this, 'filter_transactions']);
-        add_action('wp_ajax_gdb_get_topup_order_summary', [$this, 'get_topup_order_summary']);
-        add_action('wp_ajax_gdb_process_withdraw', [$this, 'process_withdraw']);
-        add_action('wp_ajax_gdb_get_recent_transactions', [$this, 'get_recent_transactions']);
-        add_action('wp_ajax_gdb_get_chart_data', [$this, 'get_chart_data']);
-        add_action('wp_ajax_gdb_export_transactions_csv', [$this, 'export_transactions_csv']);
+        add_action('wp_ajax_goldash_filter_transactions', [$this, 'filter_transactions']);
+        add_action('wp_ajax_goldash_get_topup_order_summary', [$this, 'get_topup_order_summary']);
+        add_action('wp_ajax_goldash_process_withdraw', [$this, 'process_withdraw']);
+        add_action('wp_ajax_goldash_get_recent_transactions', [$this, 'get_recent_transactions']);
+        add_action('wp_ajax_goldash_get_chart_data', [$this, 'get_chart_data']);
+        add_action('wp_ajax_goldash_export_transactions_csv', [$this, 'export_transactions_csv']);
     }
 
 
 
     public function filter_transactions()
     {
-        check_ajax_referer('gdb_nonce', 'nonce');
+        check_ajax_referer('goldash_nonce', 'nonce');
 
         if (!is_user_logged_in()) {
-            wp_send_json_error(['message' => __('برای مشاهده این بخش ابتدا وارد حساب کاربری شوید.', 'golden-dashboard')], 403);
+            wp_send_json_error(['message' => __('Please log in to your account to view this section.', 'golden-dashboard')], 403);
         }
 
         $user_id = get_current_user_id();
@@ -64,11 +64,11 @@ class GDB_Ajax
             'description'    => !empty($_POST['show_history_description']),
         ];
 
-        $result = gdb_get_wallet_history_paginated($user_id, $filter_type, $filter_transaction_type, $page, $per_page);
+        $result = goldash_get_wallet_history_paginated($user_id, $filter_type, $filter_transaction_type, $page, $per_page);
 
         ob_start();
         if ($result['items']) {
-            gdb_render_history_table_paginated(
+            goldash_render_history_table_paginated(
                 $result['items'],
                 $columns,
                 $result['total'],
@@ -80,7 +80,7 @@ class GDB_Ajax
                 true
             );
         } else {
-            echo wp_kses_post(gdb_empty(__('هیچ تراکنشی با این فیلترها یافت نشد.', 'golden-dashboard')));
+            echo wp_kses_post(goldash_empty(__('No transactions found matching these filters.', 'golden-dashboard')));
         }
         $html = ob_get_clean();
 
@@ -99,14 +99,14 @@ class GDB_Ajax
 
     public function get_topup_order_summary()
     {
-        check_ajax_referer('gdb_nonce', 'nonce');
+        check_ajax_referer('goldash_nonce', 'nonce');
 
         if (!is_user_logged_in()) {
-            wp_send_json_error(['message' => __('برای مشاهده این بخش ابتدا وارد حساب کاربری خود شوید.', 'golden-dashboard')], 403);
+            wp_send_json_error(['message' => __('Please log in to your account to view this section.', 'golden-dashboard')], 403);
         }
 
         if (!function_exists('wc_get_order')) {
-            wp_send_json_error(['message' => __('ووکامرس در دسترس نیست.', 'golden-dashboard')], 500);
+            wp_send_json_error(['message' => __('WooCommerce is unavailable.', 'golden-dashboard')], 500);
         }
 
         $order_id = isset($_POST['order_id']) ? absint(wp_unslash($_POST['order_id'])) : 0;
@@ -114,22 +114,22 @@ class GDB_Ajax
 
         $order = $order_id ? wc_get_order($order_id) : false;
         if (!$order || !hash_equals((string) $order->get_order_key(), (string) $key)) {
-            wp_send_json_error(['message' => __('سفارش یافت نشد.', 'golden-dashboard')], 404);
+            wp_send_json_error(['message' => __('Order not found.', 'golden-dashboard')], 404);
         }
         if ((int) $order->get_customer_id() !== get_current_user_id()) {
-            wp_send_json_error(['message' => __('شما اجازه دسترسی به این سفارش را ندارید.', 'golden-dashboard')], 403);
+            wp_send_json_error(['message' => __('You do not have permission to access this order.', 'golden-dashboard')], 403);
         }
-        if ($order->get_meta('_gdb_is_topup') !== 'yes') {
-            wp_send_json_error(['message' => __('این سفارش مربوط به شارژ کیف پول نیست.', 'golden-dashboard')], 400);
+        if ($order->get_meta('_goldash_is_topup') !== 'yes') {
+            wp_send_json_error(['message' => __('This order is not related to a wallet top-up.', 'golden-dashboard')], 400);
         }
 
         $is_paid = $order->is_paid() || $order->has_status(['processing', 'completed']);
         $formatted_total = html_entity_decode(wp_strip_all_tags($order->get_formatted_order_total()), ENT_QUOTES, get_bloginfo('charset'));
 
-        $tracking_code = $order->get_meta('_gdb_topup_tracking_code');
+        $tracking_code = $order->get_meta('_goldash_topup_tracking_code');
         if (empty($tracking_code)) {
             global $wpdb;
-            $table = $wpdb->prefix . 'gd_wallet_transactions';
+            $table = $wpdb->prefix . 'goldash_wallet_transactions';
             $tx = $wpdb->get_var($wpdb->prepare(
                 "SELECT tracking_code FROM {$table} WHERE reference_id = %d AND transaction_type = 'order_payment'",
                 $order_id
@@ -146,7 +146,7 @@ class GDB_Ajax
             'status_key'     => $order->get_status(),
             'total'          => trim(preg_replace('/\x{00A0}/u', ' ', $formatted_total)),
             'date'           => wc_format_datetime($order->get_date_created(), get_option('date_format') . ' H:i:s'),
-            'payment_method' => $order->get_payment_method_title(),
+            'payment_method' => goldash_translate_payment_title($order->get_payment_method_title()),
             'tracking_code'  => $tracking_code,
         ]);
     }
@@ -155,21 +155,21 @@ class GDB_Ajax
 
     public function process_withdraw()
     {
-        check_ajax_referer('gdb_withdraw_nonce', 'nonce');
+        check_ajax_referer('goldash_withdraw_nonce', 'nonce');
 
         if (!is_user_logged_in()) {
-            wp_send_json_error(['message' => __('لطفاً وارد شوید.', 'golden-dashboard')], 403);
+            wp_send_json_error(['message' => __('Please log in.', 'golden-dashboard')], 403);
         }
 
         $user_id = get_current_user_id();
 
 
-        if (GDB_Security::is_ip_blocked(GDB_Security::get_client_ip())) {
-            GDB_Security::log_event($user_id, 'blocked_ip_attempt', 'تلاش برای برداشت از کیف پول از یک IP مسدود شده.', 'high', ['action' => 'wallet_withdraw']);
-            wp_send_json_error(['message' => __('امکان انجام این عملیات از این آدرس وجود ندارد.', 'golden-dashboard')]);
+        if (Goldash_Security::is_ip_blocked(Goldash_Security::get_client_ip())) {
+            Goldash_Security::log_event($user_id, 'blocked_ip_attempt', __('Attempted wallet withdrawal from a blocked IP.', 'golden-dashboard'), 'high', ['action' => 'wallet_withdraw']);
+            wp_send_json_error(['message' => __('This action cannot be performed from this address.', 'golden-dashboard')]);
         }
 
-        $rate_limit_check = GDB_Security::check_rate_limit('user_' . $user_id, 'wallet_withdraw');
+        $rate_limit_check = Goldash_Security::check_rate_limit('user_' . $user_id, 'wallet_withdraw');
         if (is_wp_error($rate_limit_check)) {
             wp_send_json_error(['message' => $rate_limit_check->get_error_message()]);
         }
@@ -177,11 +177,11 @@ class GDB_Ajax
 
         $amount = isset($_POST['amount']) ? floatval(wp_unslash($_POST['amount'])) : 0;
         if ($amount <= 0) {
-            wp_send_json_error(['message' => __('مبلغ وارد شده معتبر نیست.', 'golden-dashboard')]);
+            wp_send_json_error(['message' => __('The entered amount is invalid.', 'golden-dashboard')]);
         }
 
 
-        $amount_storage = gdb_storage_amount($amount);
+        $amount_storage = goldash_storage_amount($amount);
 
 
 
@@ -189,50 +189,51 @@ class GDB_Ajax
 
 
 
-        $posted_min = isset($_POST['min_amount']) ? floatval(wp_unslash($_POST['min_amount'])) : 0;
-        $posted_max = isset($_POST['max_amount']) ? floatval(wp_unslash($_POST['max_amount'])) : 0;
 
-        $min_amount = $posted_min > 0 ? $posted_min : (float) get_option('gdb_withdraw_min_amount', 1000);
-        $max_amount = $posted_max > 0 ? $posted_max : (float) get_option('gdb_withdraw_max_amount', 50000000);
+        list($min_amount, $max_amount) = goldash_resolve_limits(
+            'withdraw',
+            get_option('goldash_withdraw_min_amount', 1000),
+            get_option('goldash_withdraw_max_amount', 50000000)
+        );
 
         if ($amount_storage < $min_amount) {
             /* translators: %s: minimum withdrawal amount */
-            wp_send_json_error(['message' => sprintf(__('حداقل مبلغ برداشت %s است.', 'golden-dashboard'), gdb_price_plain($min_amount))]);
+            wp_send_json_error(['message' => sprintf(__('The minimum withdrawal amount is %s.', 'golden-dashboard'), goldash_price_plain($min_amount))]);
         }
         if ($amount_storage > $max_amount) {
             /* translators: %s: maximum withdrawal amount */
-            wp_send_json_error(['message' => sprintf(__('حداکثر مبلغ برداشت %s است.', 'golden-dashboard'), gdb_price_plain($max_amount))]);
+            wp_send_json_error(['message' => sprintf(__('The maximum withdrawal amount is %s.', 'golden-dashboard'), goldash_price_plain($max_amount))]);
         }
 
-        $daily_limit_check = GDB_Security::check_daily_transaction_limit($user_id);
+        $daily_limit_check = Goldash_Security::check_daily_transaction_limit($user_id);
         if (is_wp_error($daily_limit_check)) {
             wp_send_json_error(['message' => $daily_limit_check->get_error_message()]);
         }
 
-        $max_amount_check = GDB_Security::check_max_transaction_amount($amount_storage);
+        $max_amount_check = Goldash_Security::check_max_transaction_amount($amount_storage);
         if (is_wp_error($max_amount_check)) {
             wp_send_json_error(['message' => $max_amount_check->get_error_message()]);
         }
 
-        $balance = GDB_Wallet::balance($user_id);
+        $balance = Goldash_Wallet::balance($user_id);
         if ($amount_storage > $balance) {
-            wp_send_json_error(['message' => __('موجودی کیف پول شما کافی نیست.', 'golden-dashboard')]);
+            wp_send_json_error(['message' => __('Your wallet balance is insufficient.', 'golden-dashboard')]);
         }
 
-        $result = GDB_Withdraw_Request::create($user_id, $amount_storage, [], $min_amount, $max_amount);
+        $result = Goldash_Withdraw_Request::create($user_id, $amount_storage, [], $min_amount, $max_amount);
         if (is_wp_error($result)) {
             wp_send_json_error(['message' => $result->get_error_message()]);
         }
 
         if (is_numeric($result)) {
-            GDB_Security::flag_transaction_if_suspicious($result, $amount_storage, $user_id, 'درخواست برداشت');
+            Goldash_Security::flag_transaction_if_suspicious($result, $amount_storage, $user_id, __('Withdrawal request', 'golden-dashboard'));
         }
 
         $tracking_code = '';
         if (is_numeric($result)) {
             global $wpdb;
             $tracking_code = $wpdb->get_var($wpdb->prepare(
-                "SELECT tracking_code FROM " . $wpdb->prefix . "gd_wallet_transactions WHERE id = %d",
+                "SELECT tracking_code FROM " . $wpdb->prefix . "goldash_wallet_transactions WHERE id = %d",
                 $result
             ));
         }
@@ -243,18 +244,18 @@ class GDB_Ajax
 
 
 
-        $balance_after = GDB_Wallet::balance($user_id);
+        $balance_after = Goldash_Wallet::balance($user_id);
 
         wp_send_json_success([
-            'message' => __('درخواست برداشت شما با موفقیت ثبت شد و در انتظار تأیید مدیر است.', 'golden-dashboard'),
+            'message' => __('Your withdrawal request was recorded successfully and is awaiting admin approval.', 'golden-dashboard'),
             'request_id' => $result,
             'tracking_code' => $tracking_code,
             'balance' => $balance_after,
-            'balance_formatted' => gdb_price_plain($balance_after),
+            'balance_formatted' => goldash_price_plain($balance_after),
 
 
-            'balance_display' => gdb_display_amount($balance_after),
-            'amount_formatted' => gdb_price_plain($amount_storage),
+            'balance_display' => goldash_display_amount($balance_after),
+            'amount_formatted' => goldash_price_plain($amount_storage),
         ]);
     }
 
@@ -262,10 +263,10 @@ class GDB_Ajax
 
     public function get_recent_transactions()
     {
-        check_ajax_referer('gdb_withdraw_nonce', 'nonce');
+        check_ajax_referer('goldash_withdraw_nonce', 'nonce');
 
         if (!is_user_logged_in()) {
-            wp_send_json_error(['message' => __('لطفاً وارد شوید.', 'golden-dashboard')], 403);
+            wp_send_json_error(['message' => __('Please log in.', 'golden-dashboard')], 403);
         }
 
         $user_id = get_current_user_id();
@@ -274,8 +275,8 @@ class GDB_Ajax
             $limit = 10;
         }
 
-        $transactions = GDB_Wallet::get_transactions($user_id, $limit);
-        $pending_requests = GDB_Wallet::get_transactions_by_type_and_status($user_id, 'withdraw_request', 'pending');
+        $transactions = Goldash_Wallet::get_transactions($user_id, $limit);
+        $pending_requests = Goldash_Wallet::get_transactions_by_type_and_status($user_id, 'withdraw_request', 'pending');
 
         ob_start();
 
@@ -297,7 +298,7 @@ class GDB_Ajax
             $current_page = 1;
             $per_page = $total;
 
-            gdb_render_history_table_paginated(
+            goldash_render_history_table_paginated(
                 $transactions,
                 $columns,
                 $total,
@@ -309,7 +310,7 @@ class GDB_Ajax
                 false
             );
         } else {
-            echo wp_kses_post(gdb_empty(__('هیچ تراکنشی یافت نشد.', 'golden-dashboard')));
+            echo wp_kses_post(goldash_empty(__('No transactions found.', 'golden-dashboard')));
         }
 
         $html = ob_get_clean();
@@ -317,11 +318,11 @@ class GDB_Ajax
         $has_pending = !empty($pending_requests);
         wp_send_json_success([
             'html' => $html,
-            'balance' => GDB_Wallet::balance($user_id),
-            'balance_formatted' => gdb_price_plain(GDB_Wallet::balance($user_id)),
+            'balance' => Goldash_Wallet::balance($user_id),
+            'balance_formatted' => goldash_price_plain(Goldash_Wallet::balance($user_id)),
 
 
-            'balance_display' => gdb_display_amount(GDB_Wallet::balance($user_id)),
+            'balance_display' => goldash_display_amount(Goldash_Wallet::balance($user_id)),
             'has_pending' => $has_pending,
             'pending_requests' => $pending_requests,
         ]);
@@ -331,10 +332,10 @@ class GDB_Ajax
 
     public function get_chart_data()
     {
-        check_ajax_referer('gdb_filter_nonce', 'nonce');
+        check_ajax_referer('goldash_filter_nonce', 'nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => __('دسترسی غیرمجاز', 'golden-dashboard')], 403);
+            wp_send_json_error(['message' => __('Unauthorized access', 'golden-dashboard')], 403);
         }
 
         $range = isset($_POST['range']) ? sanitize_text_field(wp_unslash($_POST['range'])) : '7days';
@@ -360,7 +361,7 @@ class GDB_Ajax
         }
 
         global $wpdb;
-        $table = $wpdb->prefix . 'gd_wallet_transactions';
+        $table = $wpdb->prefix . 'goldash_wallet_transactions';
 
         if ($days >= 9999) {
             $sql = "SELECT DATE(created_at) as date, COUNT(*) as count FROM {$table} GROUP BY DATE(created_at) ORDER BY date DESC";
@@ -392,10 +393,10 @@ class GDB_Ajax
 
     public function export_transactions_csv()
     {
-        check_ajax_referer('gdb_nonce', 'nonce');
+        check_ajax_referer('goldash_nonce', 'nonce');
 
         if (!is_user_logged_in()) {
-            wp_send_json_error(['message' => __('لطفاً وارد شوید.', 'golden-dashboard')], 403);
+            wp_send_json_error(['message' => __('Please log in.', 'golden-dashboard')], 403);
         }
 
         $user_id = get_current_user_id();
@@ -403,7 +404,7 @@ class GDB_Ajax
         $filter_type = isset($_POST['filter_type']) ? sanitize_text_field(wp_unslash($_POST['filter_type'])) : '';
         $filter_transaction_type = isset($_POST['filter_transaction_type']) ? sanitize_text_field(wp_unslash($_POST['filter_transaction_type'])) : '';
 
-        $transactions = gdb_get_wallet_history($user_id, $filter_type, $filter_transaction_type);
+        $transactions = goldash_get_wallet_history($user_id, $filter_type, $filter_transaction_type);
 
         echo "\xEF\xBB\xBF";
 
@@ -411,18 +412,18 @@ class GDB_Ajax
         header('Content-Disposition: attachment; filename="transactions-' . gmdate('Y-m-d') . '.csv"');
         $output = fopen('php://output', 'w');
         fputcsv($output, [
-            __('ردیف', 'golden-dashboard'),
-            __('تاریخ', 'golden-dashboard'),
-            __('نوع تراکنش', 'golden-dashboard'),
-            __('مبلغ', 'golden-dashboard'),
-            __('کارمزد', 'golden-dashboard'),
-            __('موجودی قبل', 'golden-dashboard'),
-            __('موجودی بعد', 'golden-dashboard'),
-            __('وضعیت', 'golden-dashboard'),
-            __('توضیحات', 'golden-dashboard'),
+            __('Row', 'golden-dashboard'),
+            __('Date', 'golden-dashboard'),
+            __('Transaction Type', 'golden-dashboard'),
+            __('Amount', 'golden-dashboard'),
+            __('Fee', 'golden-dashboard'),
+            __('Balance before', 'golden-dashboard'),
+            __('Balance after', 'golden-dashboard'),
+            __('Status', 'golden-dashboard'),
+            __('Description', 'golden-dashboard'),
         ]);
 
-        $gdb_csv_safe = function ($value) {
+        $goldash_csv_safe = function ($value) {
             $value = (string) $value;
             if ($value !== '' && in_array($value[0], ['=', '+', '-', '@'], true)) {
                 return "'" . $value;
@@ -435,14 +436,14 @@ class GDB_Ajax
             $is_credit = ($tx->type === 'credit');
             fputcsv($output, [
                 $row_num++,
-                gdb_date_jalali($tx->created_at, true),
-                gdb_transaction_label($tx, $is_credit),
-                gdb_price_plain($tx->amount),
-                isset($tx->fee_amount) && $tx->fee_amount > 0 ? gdb_price_plain($tx->fee_amount) : '',
-                isset($tx->balance_before) ? gdb_price_plain($tx->balance_before) : '',
-                gdb_price_plain($tx->balance_after),
+                goldash_date_jalali($tx->created_at, true),
+                goldash_transaction_label($tx, $is_credit),
+                goldash_price_plain($tx->amount),
+                isset($tx->fee_amount) && $tx->fee_amount > 0 ? goldash_price_plain($tx->fee_amount) : '',
+                isset($tx->balance_before) ? goldash_price_plain($tx->balance_before) : '',
+                goldash_price_plain($tx->balance_after),
                 isset($tx->status) ? $tx->status : 'completed',
-                $gdb_csv_safe($tx->description),
+                $goldash_csv_safe(goldash_localize_description($tx->description)),
             ]);
         }
 

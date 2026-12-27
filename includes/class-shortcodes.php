@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class GDB_Shortcodes {
+class Goldash_Shortcodes {
 
     public function __construct() {
         add_shortcode( 'gold_wallet_balance', array( $this, 'wallet_balance' ) );
@@ -26,12 +26,12 @@ class GDB_Shortcodes {
         );
 
         $user_id = absint( $atts['user_id'] ) ?: get_current_user_id();
-        return GDB_Wallet::get_formatted_balance( $user_id );
+        return Goldash_Wallet::get_formatted_balance( $user_id );
     }
 
     public function wallet_card( $atts = array(), $content = '', $tag = '' ) {
         if ( ! is_user_logged_in() ) {
-            return '<div class="wallet-login-required">' . esc_html__( 'ابتدا وارد حساب کاربری شوید.', 'golden-dashboard' ) . '</div>';
+            return '<div class="wallet-login-required">' . esc_html__( 'Please log in to your account first.', 'golden-dashboard' ) . '</div>';
         }
 
         $atts = shortcode_atts(
@@ -53,13 +53,13 @@ class GDB_Shortcodes {
         );
 
         ob_start();
-        include GDB_PATH . 'templates/wallet-card.php';
+        include GOLDASH_PATH . 'templates/wallet-card.php';
         return ob_get_clean();
     }
 
     public function wallet_transactions( $atts = array(), $content = '', $tag = '' ) {
         if ( ! is_user_logged_in() ) {
-            return '<div class="wallet-login-required">' . esc_html__( 'ابتدا وارد حساب کاربری شوید.', 'golden-dashboard' ) . '</div>';
+            return '<div class="wallet-login-required">' . esc_html__( 'Please log in to your account first.', 'golden-dashboard' ) . '</div>';
         }
 
         $atts = shortcode_atts(
@@ -71,10 +71,10 @@ class GDB_Shortcodes {
         );
 
         $limit = max( 1, absint( $atts['limit'] ) );
-        $transactions = GDB_Wallet::get_transactions( get_current_user_id(), $limit );
+        $transactions = Goldash_Wallet::get_transactions( get_current_user_id(), $limit );
 
         if ( empty( $transactions ) ) {
-            return '<div class="gdb-empty">' . esc_html__( 'هیچ تراکنشی یافت نشد.', 'golden-dashboard' ) . '</div>';
+            return '<div class="gdb-empty">' . esc_html__( 'No transactions found.', 'golden-dashboard' ) . '</div>';
         }
 
         $item_settings = array(
@@ -94,7 +94,7 @@ class GDB_Shortcodes {
             <div class="gdb-transactions-list">
                 <?php
                 foreach ( $transactions as $tx ) {
-                    echo wp_kses_post( gdb_render_transaction_item( $tx, $item_settings ) );
+                    echo wp_kses_post( goldash_render_transaction_item( $tx, $item_settings ) );
                 }
                 ?>
             </div>
