@@ -12,7 +12,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Icons_Manager;
 
-class GDB_Wallet_Widget extends GDB_Base_Widget
+class Goldash_Wallet_Widget extends Goldash_Base_Widget
 {
 
 
@@ -26,14 +26,14 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
 
     public function get_title()
     {
-        return __('کیف پول', 'golden-dashboard');
+        return __('Wallet', 'golden-dashboard');
     }
 
 
 
     public function get_icon()
     {
-        return 'eicon-wallet';
+        return 'gdb-wicon gdb-wicon-wallet';
     }
 
 
@@ -54,7 +54,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'content_section',
             [
-                'label' => __('تنظیمات', 'golden-dashboard'),
+                'label' => __('Settings', 'golden-dashboard'),
                 'tab'   => Controls_Manager::TAB_CONTENT,
             ]
         );
@@ -62,7 +62,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_title',
             [
-                'label'   => __('نمایش عنوان', 'golden-dashboard'),
+                'label'   => __('Show title', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -71,9 +71,9 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'title',
             [
-                'label'     => __('عنوان', 'golden-dashboard'),
+                'label'     => __('Title', 'golden-dashboard'),
                 'type'      => Controls_Manager::TEXT,
-                'default'   => __('موجودی کیف پول', 'golden-dashboard'),
+                'default'   => __('Wallet Balance', 'golden-dashboard'),
                 'condition' => ['show_title' => 'yes'],
             ]
         );
@@ -81,7 +81,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_icon',
             [
-                'label'   => __('نمایش آیکون', 'golden-dashboard'),
+                'label'   => __('Show icon', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -90,7 +90,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'icon',
             [
-                'label'     => __('آیکون', 'golden-dashboard'),
+                'label'     => __('Icon', 'golden-dashboard'),
                 'type'      => Controls_Manager::ICONS,
                 'default'   => [
                     'value'   => 'fas fa-wallet',
@@ -103,7 +103,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_description',
             [
-                'label'   => __('نمایش توضیح', 'golden-dashboard'),
+                'label'   => __('Show description', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -112,9 +112,9 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'description',
             [
-                'label'     => __('متن توضیح', 'golden-dashboard'),
+                'label'     => __('Description text', 'golden-dashboard'),
                 'type'      => Controls_Manager::TEXTAREA,
-                'default'   => __('از موجودی کیف پول می‌توانید در پرداخت سفارش‌ها استفاده کنید.', 'golden-dashboard'),
+                'default'   => __('You can use your wallet balance when paying for orders.', 'golden-dashboard'),
                 'condition' => ['show_description' => 'yes'],
             ]
         );
@@ -124,7 +124,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_stats',
             [
-                'label'   => __('نمایش آمار سریع', 'golden-dashboard'),
+                'label'   => __('Show quick stats', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'no',
             ]
@@ -133,14 +133,14 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'stats_items',
             [
-                'label'     => __('آیتم‌های آماری', 'golden-dashboard'),
+                'label'     => __('Stat Items', 'golden-dashboard'),
                 'type'      => Controls_Manager::SELECT2,
                 'multiple'  => true,
                 'default'   => ['credit', 'debit', 'count'],
                 'options'   => [
-                    'credit' => __('مجموع شارژ', 'golden-dashboard'),
-                    'debit'  => __('مجموع برداشت', 'golden-dashboard'),
-                    'count'  => __('تعداد تراکنش‌ها', 'golden-dashboard'),
+                    'credit' => __('Total top-ups', 'golden-dashboard'),
+                    'debit'  => __('Total withdrawals', 'golden-dashboard'),
+                    'count'  => __('Number of transactions', 'golden-dashboard'),
                 ],
                 'condition' => ['show_stats' => 'yes'],
             ]
@@ -151,7 +151,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_buttons',
             [
-                'label'   => __('نمایش دکمه‌های اقدام', 'golden-dashboard'),
+                'label'   => __('Show action buttons', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'no',
             ]
@@ -160,9 +160,9 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'button_charge_text',
             [
-                'label'     => __('متن دکمه شارژ', 'golden-dashboard'),
+                'label'     => __('Top-up button text', 'golden-dashboard'),
                 'type'      => Controls_Manager::TEXT,
-                'default'   => __('شارژ کیف پول', 'golden-dashboard'),
+                'default'   => __('Wallet Top-up', 'golden-dashboard'),
                 'condition' => ['show_buttons' => 'yes'],
             ]
         );
@@ -170,7 +170,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'button_charge_url',
             [
-                'label'     => __('لینک دکمه شارژ', 'golden-dashboard'),
+                'label'     => __('Top-up button link', 'golden-dashboard'),
                 'type'      => Controls_Manager::URL,
                 'default'   => [
                     'url' => '#',
@@ -182,9 +182,9 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'button_withdraw_text',
             [
-                'label'     => __('متن دکمه برداشت', 'golden-dashboard'),
+                'label'     => __('Withdraw button text', 'golden-dashboard'),
                 'type'      => Controls_Manager::TEXT,
-                'default'   => __('برداشت', 'golden-dashboard'),
+                'default'   => __('Withdrawal', 'golden-dashboard'),
                 'condition' => ['show_buttons' => 'yes'],
             ]
         );
@@ -192,7 +192,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'button_withdraw_url',
             [
-                'label'     => __('لینک دکمه برداشت', 'golden-dashboard'),
+                'label'     => __('Withdraw button link', 'golden-dashboard'),
                 'type'      => Controls_Manager::URL,
                 'default'   => [
                     'url' => '#',
@@ -208,7 +208,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_card',
             [
-                'label' => __('کارت', 'golden-dashboard'),
+                'label' => __('Card', 'golden-dashboard'),
                 'tab'   => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -216,7 +216,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'card_bg',
             [
-                'label'     => __('رنگ پس‌زمینه', 'golden-dashboard'),
+                'label'     => __('Background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
@@ -244,7 +244,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'card_radius',
             [
-                'label'      => __('گردی گوشه‌ها', 'golden-dashboard'),
+                'label'      => __('Rounded corners', 'golden-dashboard'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'default'    => [
@@ -263,7 +263,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'card_padding',
             [
-                'label'      => __('فاصله داخلی', 'golden-dashboard'),
+                'label'      => __('Padding', 'golden-dashboard'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'default'    => [
@@ -286,7 +286,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_icon',
             [
-                'label'     => __('آیکون', 'golden-dashboard'),
+                'label'     => __('Icon', 'golden-dashboard'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => ['show_icon' => 'yes'],
             ]
@@ -295,7 +295,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'icon_color',
             [
-                'label'     => __('رنگ آیکون', 'golden-dashboard'),
+                'label'     => __('Icon color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#2563eb',
                 'selectors' => [
@@ -307,7 +307,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'icon_bg',
             [
-                'label'     => __('رنگ پس‌زمینه آیکون', 'golden-dashboard'),
+                'label'     => __('Icon background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#eff6ff',
                 'selectors' => [
@@ -319,7 +319,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'icon_size',
             [
-                'label'      => __('اندازه آیکون', 'golden-dashboard'),
+                'label'      => __('Icon size', 'golden-dashboard'),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range'      => [
@@ -339,7 +339,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'icon_box_size',
             [
-                'label'      => __('اندازه باکس آیکون', 'golden-dashboard'),
+                'label'      => __('Icon box size', 'golden-dashboard'),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range'      => [
@@ -362,7 +362,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_title',
             [
-                'label'     => __('عنوان', 'golden-dashboard'),
+                'label'     => __('Title', 'golden-dashboard'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => ['show_title' => 'yes'],
             ]
@@ -371,7 +371,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'title_color',
             [
-                'label'     => __('رنگ', 'golden-dashboard'),
+                'label'     => __('Color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#1f2937',
                 'selectors' => [
@@ -391,7 +391,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'title_margin_bottom',
             [
-                'label'      => __('فاصله از پایین', 'golden-dashboard'),
+                'label'      => __('Bottom spacing', 'golden-dashboard'),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range'      => [
@@ -414,7 +414,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_balance',
             [
-                'label' => __('موجودی', 'golden-dashboard'),
+                'label' => __('Balance', 'golden-dashboard'),
                 'tab'   => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -422,7 +422,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'balance_color',
             [
-                'label'     => __('رنگ موجودی', 'golden-dashboard'),
+                'label'     => __('Balance color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#16a34a',
                 'selectors' => [
@@ -442,7 +442,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'balance_margin_bottom',
             [
-                'label'      => __('فاصله از پایین', 'golden-dashboard'),
+                'label'      => __('Bottom spacing', 'golden-dashboard'),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range'      => [
@@ -465,7 +465,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_description',
             [
-                'label'     => __('توضیحات', 'golden-dashboard'),
+                'label'     => __('Description', 'golden-dashboard'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => ['show_description' => 'yes'],
             ]
@@ -474,7 +474,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'description_color',
             [
-                'label'     => __('رنگ', 'golden-dashboard'),
+                'label'     => __('Color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#6b7280',
                 'selectors' => [
@@ -498,7 +498,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_stats',
             [
-                'label'     => __('آمار سریع', 'golden-dashboard'),
+                'label'     => __('Quick Stats', 'golden-dashboard'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => ['show_stats' => 'yes'],
             ]
@@ -507,7 +507,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'stats_text_color',
             [
-                'label'     => __('رنگ متن', 'golden-dashboard'),
+                'label'     => __('Text color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#6b7280',
                 'selectors' => [
@@ -519,7 +519,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'stats_value_color',
             [
-                'label'     => __('رنگ مقادیر', 'golden-dashboard'),
+                'label'     => __('Values color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#111827',
                 'selectors' => [
@@ -536,10 +536,19 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
             ]
         );
 
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name'     => 'stats_value_typography',
+                'label'    => __('Value typography', 'golden-dashboard'),
+                'selector' => '{{WRAPPER}} .gdb-wallet-stat strong',
+            ]
+        );
+
         $this->add_responsive_control(
             'stats_gap',
             [
-                'label'      => __('فاصله بین آیتم‌ها', 'golden-dashboard'),
+                'label'      => __('Spacing between items', 'golden-dashboard'),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range'      => [
@@ -558,7 +567,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'stats_divider_color',
             [
-                'label'     => __('رنگ جداکننده', 'golden-dashboard'),
+                'label'     => __('Divider color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#e5e7eb',
                 'selectors' => [
@@ -574,7 +583,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_buttons',
             [
-                'label'     => __('دکمه‌ها', 'golden-dashboard'),
+                'label'     => __('Buttons', 'golden-dashboard'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => ['show_buttons' => 'yes'],
             ]
@@ -594,14 +603,14 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_tab(
             'buttons_normal',
             [
-                'label' => __('عادی', 'golden-dashboard'),
+                'label' => __('Normal', 'golden-dashboard'),
             ]
         );
 
         $this->add_control(
             'button_charge_bg',
             [
-                'label'     => __('رنگ پس‌زمینه شارژ', 'golden-dashboard'),
+                'label'     => __('Top-up background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#22c55e',
                 'selectors' => [
@@ -613,7 +622,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'button_charge_color',
             [
-                'label'     => __('رنگ متن شارژ', 'golden-dashboard'),
+                'label'     => __('Top-up text color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
@@ -625,7 +634,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'button_withdraw_bg',
             [
-                'label'     => __('رنگ پس‌زمینه برداشت', 'golden-dashboard'),
+                'label'     => __('Withdrawal background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#2563eb',
                 'selectors' => [
@@ -637,7 +646,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'button_withdraw_color',
             [
-                'label'     => __('رنگ متن برداشت', 'golden-dashboard'),
+                'label'     => __('Withdrawal text color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
@@ -652,14 +661,14 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->start_controls_tab(
             'buttons_hover',
             [
-                'label' => __('هاور', 'golden-dashboard'),
+                'label' => __('Hover', 'golden-dashboard'),
             ]
         );
 
         $this->add_control(
             'button_charge_hover_bg',
             [
-                'label'     => __('رنگ پس‌زمینه شارژ (هاور)', 'golden-dashboard'),
+                'label'     => __('Top-up background color (hover)', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#16a34a',
                 'selectors' => [
@@ -671,7 +680,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_control(
             'button_withdraw_hover_bg',
             [
-                'label'     => __('رنگ پس‌زمینه برداشت (هاور)', 'golden-dashboard'),
+                'label'     => __('Withdrawal background color (hover)', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#1d4ed8',
                 'selectors' => [
@@ -695,7 +704,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'buttons_radius',
             [
-                'label'      => __('گردی گوشه', 'golden-dashboard'),
+                'label'      => __('Corner radius', 'golden-dashboard'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'default'    => [
@@ -714,7 +723,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'buttons_padding',
             [
-                'label'      => __('فاصله داخلی', 'golden-dashboard'),
+                'label'      => __('Padding', 'golden-dashboard'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'default'    => [
@@ -733,7 +742,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'buttons_gap',
             [
-                'label'      => __('فاصله بین دکمه‌ها', 'golden-dashboard'),
+                'label'      => __('Spacing between buttons', 'golden-dashboard'),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range'      => [
@@ -752,7 +761,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'buttons_margin_top',
             [
-                'label'      => __('فاصله از بالا', 'golden-dashboard'),
+                'label'      => __('Top spacing', 'golden-dashboard'),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range'      => [
@@ -778,7 +787,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
 
         if (!is_user_logged_in()) {
 
-            echo wp_kses_post(gdb_login_required());
+            echo wp_kses_post(goldash_login_required());
 
             return;
 
@@ -786,7 +795,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
 
         $settings = $this->get_settings_for_display();
 
-        $balance = GDB_Wallet::balance();
+        $balance = Goldash_Wallet::balance();
 
         
         $stats_items = isset($settings['stats_items']) ? (array) $settings['stats_items'] : [];
@@ -795,20 +804,20 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
         if ($settings['show_stats'] === 'yes') {
             if (in_array('credit', $stats_items)) {
                 $stats_data['credit'] = [
-                    'label' => __('مجموع شارژ', 'golden-dashboard'),
-                    'value' => GDB_Wallet::total_credit(),
+                    'label' => __('Total top-ups', 'golden-dashboard'),
+                    'value' => Goldash_Wallet::total_credit(),
                 ];
             }
             if (in_array('debit', $stats_items)) {
                 $stats_data['debit'] = [
-                    'label' => __('مجموع برداشت', 'golden-dashboard'),
-                    'value' => GDB_Wallet::total_debit(),
+                    'label' => __('Total withdrawals', 'golden-dashboard'),
+                    'value' => Goldash_Wallet::total_debit(),
                 ];
             }
             if (in_array('count', $stats_items)) {
                 $stats_data['count'] = [
-                    'label' => __('تعداد تراکنش‌ها', 'golden-dashboard'),
-                    'value' => GDB_Wallet::transaction_count(),
+                    'label' => __('Number of transactions', 'golden-dashboard'),
+                    'value' => Goldash_Wallet::transaction_count(),
                 ];
             }
         }
@@ -835,7 +844,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
             <?php endif; ?>
 
             <div class="gdb-price">
-                <?php echo wp_kses_post(GDB_Wallet::balance_html()); ?>
+                <?php echo wp_kses_post(Goldash_Wallet::balance_html()); ?>
             </div>
 
             <?php if ($settings['show_description'] === 'yes') : ?>
@@ -860,7 +869,7 @@ class GDB_Wallet_Widget extends GDB_Base_Widget
                                 if ($key === 'count') {
                                     echo esc_html(number_format_i18n($stat['value']));
                                 } else {
-                                    echo wp_kses_post(gdb_price($stat['value']));
+                                    echo wp_kses_post(goldash_price($stat['value']));
                                 }
                                 ?>
                             </strong>

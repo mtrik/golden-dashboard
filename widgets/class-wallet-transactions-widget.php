@@ -9,7 +9,7 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 
-class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
+class Goldash_Wallet_Transactions_Widget extends Goldash_Base_Widget
 {
     public function get_name()
     {
@@ -18,12 +18,12 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
 
     public function get_title()
     {
-        return __('تراکنش‌های کیف پول', 'golden-dashboard');
+        return __('Wallet Transactions', 'golden-dashboard');
     }
 
     public function get_icon()
     {
-        return 'eicon-post-list';
+        return 'gdb-wicon gdb-wicon-transactions';
     }
 
     public function get_keywords()
@@ -37,7 +37,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_content',
             [
-                'label' => __('تنظیمات', 'golden-dashboard'),
+                'label' => __('Settings', 'golden-dashboard'),
                 'tab'   => Controls_Manager::TAB_CONTENT,
             ]
         );
@@ -45,18 +45,18 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'per_page',
             [
-                'label'   => __('تعداد تراکنش در هر صفحه', 'golden-dashboard'),
+                'label'   => __('Transactions per page', 'golden-dashboard'),
                 'type'    => Controls_Manager::SELECT,
                 'default' => 10,
                 'options' => [
-                    5   => __('۵', 'golden-dashboard'),
-                    10  => __('۱۰', 'golden-dashboard'),
-                    20  => __('۲۰', 'golden-dashboard'),
-                    30  => __('۳۰', 'golden-dashboard'),
-                    50  => __('۵۰', 'golden-dashboard'),
-                    100 => __('۱۰۰', 'golden-dashboard'),
+                    5   => __('5', 'golden-dashboard'),
+                    10  => __('10', 'golden-dashboard'),
+                    20  => __('20', 'golden-dashboard'),
+                    30  => __('30', 'golden-dashboard'),
+                    50  => __('50', 'golden-dashboard'),
+                    100 => __('100', 'golden-dashboard'),
                 ],
-                'description' => __('تعداد رکوردهایی که در هر صفحه نمایش داده می‌شوند.', 'golden-dashboard'),
+                'description' => __('The number of records shown per page.', 'golden-dashboard'),
             ]
         );
 
@@ -64,7 +64,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_history_row_number',
             [
-                'label'   => __('نمایش شماره ردیف', 'golden-dashboard'),
+                'label'   => __('Show row number', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -73,7 +73,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_history_date',
             [
-                'label'   => __('نمایش ستون تاریخ', 'golden-dashboard'),
+                'label'   => __('Show date column', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -82,7 +82,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_history_type',
             [
-                'label'   => __('نمایش ستون نوع تراکنش', 'golden-dashboard'),
+                'label'   => __('Show transaction type column', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -91,7 +91,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_history_amount',
             [
-                'label'   => __('نمایش ستون مبلغ', 'golden-dashboard'),
+                'label'   => __('Show amount column', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -100,7 +100,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_history_balance_before',
             [
-                'label'   => __('نمایش ستون موجودی قبل', 'golden-dashboard'),
+                'label'   => __('Show balance-before column', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -109,7 +109,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_history_balance_after',
             [
-                'label'   => __('نمایش ستون موجودی بعد', 'golden-dashboard'),
+                'label'   => __('Show balance-after column', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -118,7 +118,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_history_status',
             [
-                'label'   => __('نمایش ستون وضعیت', 'golden-dashboard'),
+                'label'   => __('Show status column', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -127,7 +127,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'show_history_description',
             [
-                'label'   => __('نمایش ستون توضیحات', 'golden-dashboard'),
+                'label'   => __('Show description column', 'golden-dashboard'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -136,26 +136,26 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'filter_transaction_types',
             [
-                'label'       => __('دسته‌های قابل نمایش در فیلتر', 'golden-dashboard'),
+                'label'       => __('Categories Shown in Filter', 'golden-dashboard'),
                 'type'        => Controls_Manager::SELECT2,
                 'multiple'    => true,
                 'options'     => [
-                    'admin_credit'        => __('شارژ توسط مدیر', 'golden-dashboard'),
-                    'admin_debit'         => __('برداشت توسط مدیر', 'golden-dashboard'),
-                    'order_payment'       => __('پرداخت سفارش', 'golden-dashboard'),
-                    'order_refund'        => __('عودت وجه', 'golden-dashboard'),
-                    'withdraw'            => __('برداشت', 'golden-dashboard'),
-                    'withdraw_request'    => __('درخواست برداشت', 'golden-dashboard'),
+                    'admin_credit'        => __('Top-up by admin', 'golden-dashboard'),
+                    'admin_debit'         => __('Withdrawal by admin', 'golden-dashboard'),
+                    'order_payment'       => __('Order payment', 'golden-dashboard'),
+                    'order_refund'        => __('Refund', 'golden-dashboard'),
+                    'withdraw'            => __('Withdrawal', 'golden-dashboard'),
+                    'withdraw_request'    => __('Withdrawal request', 'golden-dashboard'),
                     
                     
                     
                     
-                    'gold_purchase'       => __('خرید طلا/فلز', 'golden-dashboard'),
-                    'cashback'            => __('کش‌بک', 'golden-dashboard'),
-                    'cashback_reversal'   => __('برگشت کش‌بک', 'golden-dashboard'),
+                    'gold_purchase'       => __('Gold/metal purchase', 'golden-dashboard'),
+                    'cashback'            => __('Cashback', 'golden-dashboard'),
+                    'cashback_reversal'   => __('Cashback reversal', 'golden-dashboard'),
                 ],
                 'default'     => ['admin_credit', 'admin_debit', 'order_payment', 'order_refund', 'withdraw', 'withdraw_request', 'gold_purchase', 'cashback', 'cashback_reversal'],
-                'description' => __('دسته‌هایی که در منوی فیلتر نمایش داده می‌شوند.', 'golden-dashboard'),
+                'description' => __('The categories shown in the filter menu.', 'golden-dashboard'),
             ]
         );
 
@@ -165,7 +165,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_container',
             [
-                'label' => __('کانتینر', 'golden-dashboard'),
+                'label' => __('Container', 'golden-dashboard'),
                 'tab'   => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -173,7 +173,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'container_padding',
             [
-                'label'      => __('فاصله داخلی', 'golden-dashboard'),
+                'label'      => __('Padding', 'golden-dashboard'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -188,7 +188,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_table',
             [
-                'label' => __('جدول', 'golden-dashboard'),
+                'label' => __('Table', 'golden-dashboard'),
                 'tab'   => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -196,7 +196,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'table_header_bg',
             [
-                'label'     => __('رنگ پس‌زمینه هدر', 'golden-dashboard'),
+                'label'     => __('Header background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#f8fafc',
                 'selectors' => [
@@ -208,7 +208,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'table_header_color',
             [
-                'label'     => __('رنگ متن هدر', 'golden-dashboard'),
+                'label'     => __('Header text color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#374151',
                 'selectors' => [
@@ -228,7 +228,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'table_cell_color',
             [
-                'label'     => __('رنگ متن سلول‌ها', 'golden-dashboard'),
+                'label'     => __('Cells text color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#111827',
                 'selectors' => [
@@ -248,7 +248,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'table_row_hover_bg',
             [
-                'label'     => __('رنگ پس‌زمینه ردیف هاور', 'golden-dashboard'),
+                'label'     => __('Row hover background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#f8fafc',
                 'selectors' => [
@@ -260,7 +260,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'table_border_color',
             [
-                'label'     => __('رنگ خطوط جدول', 'golden-dashboard'),
+                'label'     => __('Table border color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#e5e7eb',
                 'selectors' => [
@@ -273,13 +273,13 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'table_pending_row_bg',
             [
-                'label'     => __('رنگ پس‌زمینه ردیف در انتظار', 'golden-dashboard'),
+                'label'     => __('Pending row background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#fffbeb',
                 'selectors' => [
                     '{{WRAPPER}} .gdb-history-table tbody tr.gdb-row-pending' => 'background: {{VALUE}};',
                 ],
-                'description' => __('رنگ ردیف‌هایی که وضعیت آنها تکمیل شده یا بازگشت وجه نیست.', 'golden-dashboard'),
+                'description' => __('Color of rows whose status is not completed or refunded.', 'golden-dashboard'),
             ]
         );
 
@@ -289,7 +289,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->start_controls_section(
             'section_style_filters',
             [
-                'label' => __('فیلترها و دکمه‌ها', 'golden-dashboard'),
+                'label' => __('Filters & Buttons', 'golden-dashboard'),
                 'tab'   => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -297,7 +297,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'filters_bg',
             [
-                'label'     => __('رنگ پس‌زمینه', 'golden-dashboard'),
+                'label'     => __('Background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#f8fafc',
                 'selectors' => [
@@ -309,7 +309,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'filters_padding',
             [
-                'label'      => __('فاصله داخلی', 'golden-dashboard'),
+                'label'      => __('Padding', 'golden-dashboard'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'default'    => [
@@ -328,7 +328,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'filter_label_color',
             [
-                'label'     => __('رنگ برچسب‌ها', 'golden-dashboard'),
+                'label'     => __('Labels color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#374151',
                 'selectors' => [
@@ -340,7 +340,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'filter_select_bg',
             [
-                'label'     => __('رنگ پس‌زمینه سلکت‌ها', 'golden-dashboard'),
+                'label'     => __('Selects background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
@@ -352,7 +352,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'filter_select_color',
             [
-                'label'     => __('رنگ متن سلکت‌ها', 'golden-dashboard'),
+                'label'     => __('Selects text color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#111827',
                 'selectors' => [
@@ -373,7 +373,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'filter_button_heading',
             [
-                'label'     => __('دکمه فیلتر', 'golden-dashboard'),
+                'label'     => __('Filter Button', 'golden-dashboard'),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before',
             ]
@@ -382,7 +382,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'filter_button_bg',
             [
-                'label'     => __('رنگ پس‌زمینه', 'golden-dashboard'),
+                'label'     => __('Background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#2563eb',
                 'selectors' => [
@@ -394,7 +394,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'filter_button_color',
             [
-                'label'     => __('رنگ متن', 'golden-dashboard'),
+                'label'     => __('Text color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
@@ -406,7 +406,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'filter_button_hover_bg',
             [
-                'label'     => __('رنگ پس‌زمینه هاور', 'golden-dashboard'),
+                'label'     => __('Hover background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#1d4ed8',
                 'selectors' => [
@@ -426,7 +426,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'filter_button_radius',
             [
-                'label'      => __('گردی گوشه', 'golden-dashboard'),
+                'label'      => __('Corner radius', 'golden-dashboard'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'default'    => [
@@ -446,7 +446,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'export_buttons_heading',
             [
-                'label'     => __('دکمه‌های خروجی', 'golden-dashboard'),
+                'label'     => __('Export Buttons', 'golden-dashboard'),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before',
             ]
@@ -455,7 +455,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'export_button_bg',
             [
-                'label'     => __('رنگ پس‌زمینه', 'golden-dashboard'),
+                'label'     => __('Background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#6b7280',
                 'selectors' => [
@@ -467,7 +467,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'export_button_color',
             [
-                'label'     => __('رنگ متن/آیکون', 'golden-dashboard'),
+                'label'     => __('Text/icon color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
@@ -479,7 +479,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_control(
             'export_button_hover_bg',
             [
-                'label'     => __('رنگ پس‌زمینه هاور', 'golden-dashboard'),
+                'label'     => __('Hover background color', 'golden-dashboard'),
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#4b5563',
                 'selectors' => [
@@ -499,7 +499,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'export_button_radius',
             [
-                'label'      => __('گردی گوشه', 'golden-dashboard'),
+                'label'      => __('Corner radius', 'golden-dashboard'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'default'    => [
@@ -518,7 +518,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         $this->add_responsive_control(
             'export_button_padding',
             [
-                'label'      => __('فاصله داخلی', 'golden-dashboard'),
+                'label'      => __('Padding', 'golden-dashboard'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'default'    => [
@@ -540,7 +540,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
     protected function render()
     {
         if (!is_user_logged_in()) {
-            echo wp_kses_post(gdb_login_required());
+            echo wp_kses_post(goldash_login_required());
             return;
         }
 
@@ -555,7 +555,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
         if ($current_page < 1) $current_page = 1;
 
-        $result = gdb_get_wallet_history_paginated($user_id, $filter_type, $filter_transaction_type, $current_page, $per_page);
+        $result = goldash_get_wallet_history_paginated($user_id, $filter_type, $filter_transaction_type, $current_page, $per_page);
         $transactions = $result['items'];
         $total = $result['total'];
         $pages = $result['pages'];
@@ -608,29 +608,29 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
                 <input type="hidden" name="history_per_page" value="<?php echo esc_attr($per_page); ?>">
 
                 <div class="gdb-filter-group">
-                    <label for="filter_type_<?php echo esc_attr($widget_id); ?>"><?php esc_html_e('نوع:', 'golden-dashboard'); ?></label>
+                    <label for="filter_type_<?php echo esc_attr($widget_id); ?>"><?php esc_html_e('Type:', 'golden-dashboard'); ?></label>
                     <select name="filter_type" id="filter_type_<?php echo esc_attr($widget_id); ?>">
-                        <option value=""><?php esc_html_e('همه', 'golden-dashboard'); ?></option>
-                        <option value="credit" <?php selected($filter_type, 'credit'); ?>><?php esc_html_e('شارژ', 'golden-dashboard'); ?></option>
-                        <option value="debit" <?php selected($filter_type, 'debit'); ?>><?php esc_html_e('برداشت', 'golden-dashboard'); ?></option>
+                        <option value=""><?php esc_html_e('All', 'golden-dashboard'); ?></option>
+                        <option value="credit" <?php selected($filter_type, 'credit'); ?>><?php esc_html_e('Top-up', 'golden-dashboard'); ?></option>
+                        <option value="debit" <?php selected($filter_type, 'debit'); ?>><?php esc_html_e('Withdrawal', 'golden-dashboard'); ?></option>
                     </select>
                 </div>
 
                 <div class="gdb-filter-group">
-                    <label for="filter_transaction_type_<?php echo esc_attr($widget_id); ?>"><?php esc_html_e('دسته:', 'golden-dashboard'); ?></label>
+                    <label for="filter_transaction_type_<?php echo esc_attr($widget_id); ?>"><?php esc_html_e('Category:', 'golden-dashboard'); ?></label>
                     <select name="filter_transaction_type" id="filter_transaction_type_<?php echo esc_attr($widget_id); ?>">
-                        <option value=""><?php esc_html_e('همه', 'golden-dashboard'); ?></option>
+                        <option value=""><?php esc_html_e('All', 'golden-dashboard'); ?></option>
                         <?php
                         $all_types = [
-                            'admin_credit'        => __('شارژ توسط مدیر', 'golden-dashboard'),
-                            'admin_debit'         => __('برداشت توسط مدیر', 'golden-dashboard'),
-                            'order_payment'       => __('پرداخت سفارش', 'golden-dashboard'),
-                            'order_refund'        => __('عودت وجه', 'golden-dashboard'),
-                            'withdraw'            => __('برداشت', 'golden-dashboard'),
-                            'withdraw_request'    => __('درخواست برداشت', 'golden-dashboard'),
-                            'gold_purchase'       => __('خرید طلا/فلز', 'golden-dashboard'),
-                            'cashback'            => __('کش‌بک', 'golden-dashboard'),
-                            'cashback_reversal'   => __('برگشت کش‌بک', 'golden-dashboard'),
+                            'admin_credit'        => __('Top-up by admin', 'golden-dashboard'),
+                            'admin_debit'         => __('Withdrawal by admin', 'golden-dashboard'),
+                            'order_payment'       => __('Order payment', 'golden-dashboard'),
+                            'order_refund'        => __('Refund', 'golden-dashboard'),
+                            'withdraw'            => __('Withdrawal', 'golden-dashboard'),
+                            'withdraw_request'    => __('Withdrawal request', 'golden-dashboard'),
+                            'gold_purchase'       => __('Gold/metal purchase', 'golden-dashboard'),
+                            'cashback'            => __('Cashback', 'golden-dashboard'),
+                            'cashback_reversal'   => __('Cashback reversal', 'golden-dashboard'),
                         ];
                         $allowed_filter_types = $settings['filter_transaction_types'];
                         if (!is_array($allowed_filter_types)) {
@@ -645,16 +645,16 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
                     </select>
                 </div>
 
-                <button type="submit" class="gdb-filter-submit"><?php esc_html_e('فیلتر', 'golden-dashboard'); ?></button>
+                <button type="submit" class="gdb-filter-submit"><?php esc_html_e('Filter', 'golden-dashboard'); ?></button>
 
                 <div class="gdb-export-buttons">
-                    <button type="button" class="gdb-export-btn gdb-export-csv" title="<?php esc_attr_e('خروجی CSV', 'golden-dashboard'); ?>">
+                    <button type="button" class="gdb-export-btn gdb-export-csv" title="<?php esc_attr_e('Export CSV', 'golden-dashboard'); ?>">
                         <span class="dashicons dashicons-download"></span>
                         <span class="gdb-btn-label"><?php esc_html_e('CSV', 'golden-dashboard'); ?></span>
                     </button>
-                    <button type="button" class="gdb-export-btn gdb-export-print" title="<?php esc_attr_e('چاپ', 'golden-dashboard'); ?>">
+                    <button type="button" class="gdb-export-btn gdb-export-print" title="<?php esc_attr_e('Print', 'golden-dashboard'); ?>">
                         <span class="dashicons dashicons-printer"></span>
-                        <span class="gdb-btn-label"><?php esc_html_e('چاپ', 'golden-dashboard'); ?></span>
+                        <span class="gdb-btn-label"><?php esc_html_e('Print', 'golden-dashboard'); ?></span>
                     </button>
                 </div>
             </form>
@@ -662,7 +662,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
             <div class="gdb-history-results">
                 <?php
                 if ($transactions) {
-                    gdb_render_history_table_paginated(
+                    goldash_render_history_table_paginated(
                         $transactions,
                         $columns,
                         $total,
@@ -674,7 +674,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
                         true 
                     );
                 } else {
-                    echo wp_kses_post(gdb_empty(__('هیچ تراکنشی با این فیلترها یافت نشد.', 'golden-dashboard')));
+                    echo wp_kses_post(goldash_empty(__('No transactions found matching these filters.', 'golden-dashboard')));
                 }
                 ?>
             </div>
@@ -834,7 +834,7 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
                     e.preventDefault();
                     var $form = $(this).closest('form.gdb-history-filters');
                     var data = $form.serializeArray();
-                    data.push({ name: 'action', value: 'gdb_export_transactions_csv' });
+                    data.push({ name: 'action', value: 'goldash_export_transactions_csv' });
                     data.push({ name: 'nonce', value: gdb.nonce });
 
                     var form = $('<form method="POST" action="' + gdb.ajaxurl + '"></form>');
@@ -856,18 +856,18 @@ class GDB_Wallet_Transactions_Widget extends GDB_Base_Widget
                     var $table = $wrapper.find('.gdb-history-results table.gdb-history-table').first();
 
                     if (!$table.length) {
-                        window.alert(<?php echo wp_json_encode(__('داده‌ای برای چاپ وجود ندارد.', 'golden-dashboard')); ?>);
+                        window.alert(<?php echo wp_json_encode(__('There is no data to print.', 'golden-dashboard')); ?>);
                         return;
                     }
 
                     var printWindow = window.open('', '_blank', 'width=900,height=700');
                     if (!printWindow) {
-                        window.alert(<?php echo wp_json_encode(__('اجازه بازکردن پنجره چاپ داده نشد. لطفاً مسدودکننده پاپ‌آپ مرورگر را غیرفعال کنید.', 'golden-dashboard')); ?>);
+                        window.alert(<?php echo wp_json_encode(__('Permission to open the print window was denied. Please disable your browser\'s pop-up blocker.', 'golden-dashboard')); ?>);
                         return;
                     }
 
                     var siteTitle   = <?php echo wp_json_encode(get_bloginfo('name')); ?>;
-                    var printTitle  = <?php echo wp_json_encode(__('گزارش تراکنش‌ها', 'golden-dashboard')); ?>;
+                    var printTitle  = <?php echo wp_json_encode(__('Transactions Report', 'golden-dashboard')); ?>;
                     var now         = new Date();
                     var printedAt;
                     try {
