@@ -34,6 +34,7 @@ golden-dashboard/
 ├── admin/            Admin pages (dashboard, settings, reports, transaction/withdrawal management)
 ├── includes/          Core classes (wallet, gold wallet, cashback, security, AJAX handlers, helpers)
 ├── widgets/           Elementor widget classes
+├── languages/         Languages
 ├── templates/         Front-end template partials
 ├── assets/            CSS and JavaScript
 └── golden-dashboard.php   Plugin bootstrap file
