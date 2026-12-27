@@ -1,0 +1,3693 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Golden Dashboard package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Golden Dashboard 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 12:00+0000\n"
+"PO-Revision-Date: 2026-11-30 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin/admin-dashboard.php:63 admin/class-admin.php:116
+#: admin/class-admin.php:117 includes/class-elementor.php:41
+#: includes/class-privacy.php:34 includes/class-privacy.php:44
+msgid "Golden Dashboard"
+msgstr ""
+
+#: admin/admin-dashboard.php:64
+msgid "Welcome to the Golden Dashboard admin panel."
+msgstr ""
+
+#: admin/admin-dashboard.php:66
+msgid "Needs Attention"
+msgstr ""
+
+#: admin/admin-dashboard.php:69
+msgid "Pending withdrawal requests"
+msgstr ""
+
+#: admin/admin-dashboard.php:73
+msgid "Pending wallet top-up orders"
+msgstr ""
+
+#: admin/admin-dashboard.php:75 admin/admin-dashboard.php:80
+msgid "WooCommerce orders"
+msgstr ""
+
+#: admin/admin-dashboard.php:78
+msgid "Pending gold purchase orders"
+msgstr ""
+
+#: admin/admin-dashboard.php:84
+msgid "Cash Wallet"
+msgstr ""
+
+#: admin/admin-dashboard.php:87
+msgid "Your liability to users"
+msgstr ""
+
+#: admin/admin-dashboard.php:89
+msgid "Total of all wallet balances - held in trust for users"
+msgstr ""
+
+#: admin/admin-dashboard.php:92 admin/admin-fee-report.php:129
+msgid "Fees collected (your actual revenue)"
+msgstr ""
+
+#: admin/admin-dashboard.php:94
+msgid "View full report"
+msgstr ""
+
+#: admin/admin-dashboard.php:97
+msgid "Total credits"
+msgstr ""
+
+#: admin/admin-dashboard.php:101
+msgid "Total withdrawals (gross)"
+msgstr ""
+
+#: admin/admin-dashboard.php:105 widgets/class-wallet-stats-widget.php:166
+msgid "Total transactions"
+msgstr ""
+
+#: admin/admin-dashboard.php:110 admin/admin-settings.php:15
+msgid "Gold Wallet"
+msgstr ""
+
+#: admin/admin-dashboard.php:113
+msgid "Number of completed gold purchases"
+msgstr ""
+
+#: admin/admin-dashboard.php:120
+msgid "Total user balance of this type"
+msgstr ""
+
+#: admin/admin-dashboard.php:125
+msgid "No gold wallet type has been defined yet."
+msgstr ""
+
+#: admin/admin-dashboard.php:130
+msgid "Users"
+msgstr ""
+
+#: admin/admin-dashboard.php:133
+msgid "Number of site users"
+msgstr ""
+
+#: admin/admin-dashboard.php:138
+msgid "Activity Trend"
+msgstr ""
+
+#: admin/admin-dashboard.php:141
+msgid "Daily transaction count"
+msgstr ""
+
+#: admin/admin-dashboard.php:143
+msgid "Today"
+msgstr ""
+
+#: admin/admin-dashboard.php:144
+msgid "7 days"
+msgstr ""
+
+#: admin/admin-dashboard.php:145
+msgid "30 days"
+msgstr ""
+
+#: admin/admin-dashboard.php:146
+msgid "90 days"
+msgstr ""
+
+#: admin/admin-dashboard.php:147
+#: widgets/class-wallet-transactions-widget.php:613
+#: widgets/class-wallet-transactions-widget.php:622
+msgid "All"
+msgstr ""
+
+#: admin/admin-dashboard.php:152
+msgid "Loading..."
+msgstr ""
+
+#: admin/admin-dashboard.php:159
+msgid "Recent Transactions"
+msgstr ""
+
+#: admin/admin-dashboard.php:162 admin/admin-dashboard.php:165
+#: admin/admin-fee-report.php:181 admin/admin-manual-credit.php:273
+#: admin/admin-manual-credit.php:299 admin/admin-manual-credit.php:302
+#: admin/admin-transaction-detail.php:126
+#: admin/admin-transaction-history.php:80
+#: admin/admin-transaction-history.php:83
+#: admin/admin-transaction-history.php:131
+#: admin/admin-transaction-history.php:133
+#: admin/admin-withdraw-requests.php:105 admin/admin-withdraw-requests.php:108
+#: admin/admin-withdraw-requests.php:158 admin/admin-withdraw-requests.php:160
+#: admin/class-admin.php:382 includes/helpers.php:380 includes/helpers.php:502
+msgid "Pending"
+msgstr ""
+
+#: admin/admin-dashboard.php:163 admin/admin-fee-report.php:182
+#: admin/admin-manual-credit.php:300 admin/admin-transaction-detail.php:124
+#: admin/admin-transaction-history.php:81
+#: admin/admin-withdraw-requests.php:106 admin/class-admin.php:381
+#: includes/helpers.php:378 includes/helpers.php:500
+msgid "Processing"
+msgstr ""
+
+#: admin/admin-dashboard.php:164 admin/admin-fee-report.php:183
+#: admin/admin-manual-credit.php:274 admin/admin-manual-credit.php:301
+#: admin/admin-transaction-detail.php:125
+#: admin/admin-transaction-history.php:82
+#: admin/admin-transaction-history.php:132
+#: admin/admin-withdraw-requests.php:107 admin/admin-withdraw-requests.php:159
+#: includes/helpers.php:379 includes/helpers.php:501
+msgid "Completed"
+msgstr ""
+
+#: admin/admin-dashboard.php:166 admin/admin-fee-report.php:184
+#: admin/admin-manual-credit.php:276 admin/admin-manual-credit.php:303
+#: admin/admin-transaction-detail.php:127
+#: admin/admin-transaction-history.php:84
+#: admin/admin-transaction-history.php:135
+#: admin/admin-withdraw-requests.php:109 admin/admin-withdraw-requests.php:162
+#: admin/class-admin.php:383 includes/helpers.php:381 includes/helpers.php:503
+msgid "Cancelled"
+msgstr ""
+
+#: admin/admin-dashboard.php:167 admin/admin-fee-report.php:185
+#: admin/admin-manual-credit.php:277 admin/admin-manual-credit.php:304
+#: admin/admin-transaction-detail.php:128
+#: admin/admin-transaction-history.php:85
+#: admin/admin-transaction-history.php:136
+#: admin/admin-withdraw-requests.php:110 admin/admin-withdraw-requests.php:163
+#: admin/class-admin.php:384 includes/helpers.php:334 includes/helpers.php:382
+#: includes/helpers.php:504
+msgid "Refunded"
+msgstr ""
+
+#: admin/admin-dashboard.php:168 admin/admin-fee-report.php:186
+#: admin/admin-manual-credit.php:305 admin/admin-transaction-detail.php:129
+#: admin/admin-transaction-history.php:86
+#: admin/admin-transaction-history.php:137
+#: admin/admin-withdraw-requests.php:111 admin/admin-withdraw-requests.php:164
+#: admin/class-admin.php:385 includes/helpers.php:383 includes/helpers.php:505
+msgid "Failed"
+msgstr ""
+
+#: admin/admin-dashboard.php:169 admin/admin-fee-report.php:187
+#: admin/admin-manual-credit.php:275 admin/admin-manual-credit.php:306
+#: admin/admin-transaction-detail.php:130
+#: admin/admin-transaction-history.php:87
+#: admin/admin-transaction-history.php:134
+#: admin/admin-withdraw-requests.php:112 admin/admin-withdraw-requests.php:161
+#: admin/class-admin.php:380 includes/helpers.php:384 includes/helpers.php:506
+msgid "Rejected"
+msgstr ""
+
+#: admin/admin-dashboard.php:176 admin/admin-fee-report.php:195
+#: admin/admin-manual-credit.php:324 admin/admin-security-log.php:126
+#: admin/admin-transaction-history.php:162 includes/class-ajax.php:416
+#: includes/class-assets.php:81 includes/class-privacy.php:80
+#: includes/class-privacy.php:106 includes/helpers.php:528
+#: includes/helpers.php:603
+msgid "Date"
+msgstr ""
+
+#: admin/admin-dashboard.php:177 admin/admin-fee-report.php:229
+#: admin/admin-security-log.php:121 admin/admin-transaction-detail.php:261
+#: admin/admin-transaction-history.php:155
+#: admin/admin-withdraw-requests.php:42 admin/class-admin.php:320
+#: admin/class-admin.php:534 admin/class-admin.php:618
+msgid "User"
+msgstr ""
+
+#: admin/admin-dashboard.php:178 admin/admin-fee-report.php:196
+#: admin/admin-transaction-history.php:156 admin/class-admin.php:619
+#: includes/class-privacy.php:81
+msgid "Type"
+msgstr ""
+
+#: admin/admin-dashboard.php:179 admin/admin-manual-credit.php:174
+#: admin/admin-manual-credit.php:326 admin/admin-transaction-detail.php:215
+#: admin/admin-transaction-history.php:157 admin/class-admin.php:620
+#: includes/class-ajax.php:418 includes/class-assets.php:82
+#: includes/class-base-widget.php:237 includes/class-privacy.php:82
+#: includes/helpers.php:534 includes/helpers.php:615
+msgid "Amount"
+msgstr ""
+
+#: admin/admin-dashboard.php:180 admin/admin-fee-report.php:200
+#: admin/admin-manual-credit.php:330 admin/admin-transaction-detail.php:119
+#: admin/admin-transaction-history.php:160
+#: admin/admin-withdraw-requests.php:47 admin/class-admin.php:325
+#: admin/class-admin.php:538 admin/class-admin.php:623
+#: admin/settings-tabs/tab-gold-wallet.php:85
+#: admin/settings-tabs/tab-gold-wallet.php:116 includes/class-ajax.php:422
+#: includes/class-assets.php:103 includes/class-privacy.php:83
+#: includes/helpers.php:546 includes/helpers.php:638
+msgid "Status"
+msgstr ""
+
+#: admin/admin-dashboard.php:208
+msgid "No transactions have been recorded yet."
+msgstr ""
+
+#: admin/admin-dashboard.php:212
+msgid "Manage Withdrawals"
+msgstr ""
+
+#: admin/admin-dashboard.php:213
+msgid "View Transaction History"
+msgstr ""
+
+#: admin/admin-dashboard.php:214 admin/admin-fee-report.php:96
+#: admin/class-admin.php:163 admin/class-admin.php:164
+msgid "Fee & Revenue Report"
+msgstr ""
+
+#: admin/admin-dashboard.php:215 admin/class-admin.php:172
+#: admin/class-admin.php:173 widgets/class-wallet-stats-widget.php:45
+#: widgets/class-wallet-transactions-widget.php:40
+#: widgets/class-wallet-widget.php:57
+msgid "Settings"
+msgstr ""
+
+#: admin/admin-dashboard.php:390
+msgid "Error loading data"
+msgstr ""
+
+#: admin/admin-dashboard.php:394
+msgid "Server connection error"
+msgstr ""
+
+#: admin/admin-fee-report.php:98
+msgid ""
+"This report shows the amount you've actually collected as revenue from "
+"withdrawal fees - separate from users' wallet balances, which are held in "
+"trust for them, not your revenue."
+msgstr ""
+
+#: admin/admin-fee-report.php:104 admin/admin-fee-report.php:105
+#: admin/admin-manual-credit.php:280 admin/admin-security-log.php:106
+#: admin/admin-transaction-history.php:140
+#: admin/admin-withdraw-requests.php:167
+msgid "From date"
+msgstr ""
+
+#: admin/admin-fee-report.php:108 admin/admin-fee-report.php:109
+#: admin/admin-manual-credit.php:281 admin/admin-security-log.php:107
+#: admin/admin-transaction-history.php:141
+#: admin/admin-withdraw-requests.php:168
+msgid "To date"
+msgstr ""
+
+#: admin/admin-fee-report.php:112
+msgid "Specific user (optional)"
+msgstr ""
+
+#: admin/admin-fee-report.php:122
+msgid "Apply Filter"
+msgstr ""
+
+#: admin/admin-fee-report.php:123
+msgid "Clear Filter"
+msgstr ""
+
+#: admin/admin-fee-report.php:132
+msgid "In the selected period"
+msgstr ""
+
+#: admin/admin-fee-report.php:134
+msgid "Since the beginning"
+msgstr ""
+
+#: admin/admin-fee-report.php:138
+msgid "Number of fee-bearing transactions"
+msgstr ""
+
+#: admin/admin-fee-report.php:142
+msgid "Average fee per transaction"
+msgstr ""
+
+#: admin/admin-fee-report.php:146
+msgid "Your liability to users (total wallet balances)"
+msgstr ""
+
+#: admin/admin-fee-report.php:148
+msgid "This money is held in trust for users, not your revenue"
+msgstr ""
+
+#. translators: %s: user display name
+#: admin/admin-fee-report.php:157
+#, php-format
+msgid "Fee-bearing transactions summary for %s"
+msgstr ""
+
+#: admin/admin-fee-report.php:163 admin/admin-manual-credit.php:229
+msgid "Total withdrawn (gross)"
+msgstr ""
+
+#: admin/admin-fee-report.php:167 admin/admin-manual-credit.php:233
+msgid "Total fees paid"
+msgstr ""
+
+#: admin/admin-fee-report.php:171 admin/admin-manual-credit.php:237
+msgid "Total net received"
+msgstr ""
+
+#: admin/admin-fee-report.php:176
+msgid "View this user's full transactions"
+msgstr ""
+
+#: admin/admin-fee-report.php:190
+msgid "Fee-bearing transactions in this period"
+msgstr ""
+
+#: admin/admin-fee-report.php:197
+msgid "Gross amount"
+msgstr ""
+
+#: admin/admin-fee-report.php:198 admin/admin-manual-credit.php:327
+#: admin/admin-transaction-detail.php:102
+#: admin/admin-transaction-history.php:158
+#: admin/admin-withdraw-requests.php:44 admin/class-admin.php:322
+#: admin/class-admin.php:536 admin/class-admin.php:621
+#: includes/class-ajax.php:419 includes/helpers.php:537
+#: includes/helpers.php:623
+msgid "Fee"
+msgstr ""
+
+#: admin/admin-fee-report.php:199
+msgid "Net"
+msgstr ""
+
+#: admin/admin-fee-report.php:201 admin/admin-fee-report.php:233
+#: admin/admin-manual-credit.php:332 admin/admin-transaction-history.php:163
+#: admin/admin-withdraw-requests.php:49 admin/class-admin.php:327
+#: admin/settings-tabs/tab-gold-wallet.php:117
+#: admin/settings-tabs/tab-security.php:197
+msgid "Actions"
+msgstr ""
+
+#: admin/admin-fee-report.php:213 admin/admin-transaction-history.php:197
+#: admin/admin-withdraw-requests.php:72
+msgid "Details"
+msgstr ""
+
+#: admin/admin-fee-report.php:223
+msgid "Breakdown by user (top 100 users by fees)"
+msgstr ""
+
+#: admin/admin-fee-report.php:230
+msgid "Transaction count"
+msgstr ""
+
+#: admin/admin-fee-report.php:231
+msgid "Gross total"
+msgstr ""
+
+#: admin/admin-fee-report.php:232
+msgid "Total fee"
+msgstr ""
+
+#. translators: %d: user ID
+#: admin/admin-fee-report.php:246
+#, php-format
+msgid "User #%d (deleted)"
+msgstr ""
+
+#: admin/admin-fee-report.php:253
+msgid "View"
+msgstr ""
+
+#: admin/admin-fee-report.php:261
+msgid "No fee-bearing transactions were recorded in this period."
+msgstr ""
+
+#: admin/admin-fee-report.php:288 admin/admin-manual-credit.php:449
+msgid "Enter username..."
+msgstr ""
+
+#: admin/admin-manual-credit.php:15 admin/admin-security-log.php:15
+#: admin/admin-settings.php:7 admin/admin-transaction-detail.php:15
+#: admin/admin-transaction-history.php:15 admin/admin-withdraw-requests.php:7
+#: admin/class-admin.php:210 admin/class-admin.php:217
+#: admin/class-admin.php:224 admin/class-admin.php:231
+#: admin/class-admin.php:238 admin/class-admin.php:245
+#: admin/class-admin.php:252 admin/class-admin.php:259
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: admin/admin-manual-credit.php:24
+msgid "Transaction recorded successfully."
+msgstr ""
+
+#: admin/admin-manual-credit.php:28
+msgid "Error recording transaction. Please try again."
+msgstr ""
+
+#: admin/admin-manual-credit.php:122 admin/class-admin.php:154
+msgid "Manual Wallet Top-up"
+msgstr ""
+
+#: admin/admin-manual-credit.php:132
+msgid "Record Manual Transaction"
+msgstr ""
+
+#: admin/admin-manual-credit.php:142
+msgid "Search User"
+msgstr ""
+
+#: admin/admin-manual-credit.php:151
+msgid "Enter the user's name, username, or email."
+msgstr ""
+
+#: admin/admin-manual-credit.php:156 admin/admin-transaction-detail.php:60
+msgid "User Information"
+msgstr ""
+
+#: admin/admin-manual-credit.php:160
+msgid "Current balance:"
+msgstr ""
+
+#: admin/admin-manual-credit.php:165 admin/admin-manual-credit.php:325
+#: admin/admin-transaction-detail.php:88 includes/class-ajax.php:417
+#: includes/helpers.php:531 includes/helpers.php:608
+msgid "Transaction Type"
+msgstr ""
+
+#: admin/admin-manual-credit.php:167
+msgid "Increase balance (Credit)"
+msgstr ""
+
+#: admin/admin-manual-credit.php:168
+msgid "Decrease balance (Debit)"
+msgstr ""
+
+#: admin/admin-manual-credit.php:182
+msgid ""
+"Enter the amount in the site's currency (automatic conversion applies)."
+msgstr ""
+
+#: admin/admin-manual-credit.php:186
+msgid "Fee (withdrawal only)"
+msgstr ""
+
+#: admin/admin-manual-credit.php:188
+msgid "Percentage (%)"
+msgstr ""
+
+#: admin/admin-manual-credit.php:189
+msgid "Fixed amount"
+msgstr ""
+
+#: admin/admin-manual-credit.php:192
+msgid ""
+"For percentage mode, enter a number between 0 and 100; for fixed-amount "
+"mode, enter the fee in the site's currency. The fee is deducted from the "
+"withdrawn amount, and the \"payable amount\" will be shown on the "
+"transaction details page."
+msgstr ""
+
+#: admin/admin-manual-credit.php:196
+msgid "Transaction Date"
+msgstr ""
+
+#: admin/admin-manual-credit.php:199
+msgid ""
+"Defaults to today; change the date to record entries for previous days."
+msgstr ""
+
+#: admin/admin-manual-credit.php:203
+msgid "Description (optional)"
+msgstr ""
+
+#: admin/admin-manual-credit.php:211
+msgid "Record Transaction"
+msgstr ""
+
+#. translators: %s: user display name
+#: admin/admin-manual-credit.php:222
+#, php-format
+msgid "History summary for %s"
+msgstr ""
+
+#: admin/admin-manual-credit.php:224
+msgid "Full Fee Report"
+msgstr ""
+
+#. translators: %s: user display name
+#: admin/admin-manual-credit.php:250
+#, php-format
+msgid "Transactions for user: %s"
+msgstr ""
+
+#: admin/admin-manual-credit.php:253 widgets/class-wallet-stats-widget.php:535
+#: widgets/class-wallet-stats-widget.php:548
+#: widgets/class-wallet-stats-widget.php:561
+msgid "Transaction"
+msgstr ""
+
+#: admin/admin-manual-credit.php:256
+msgid "View all in history"
+msgstr ""
+
+#: admin/admin-manual-credit.php:266 admin/admin-transaction-history.php:124
+msgid "All types"
+msgstr ""
+
+#: admin/admin-manual-credit.php:267 admin/admin-transaction-detail.php:93
+#: admin/admin-transaction-history.php:125
+#: admin/admin-transaction-history.php:180 admin/class-admin.php:634
+#: includes/helpers.php:347
+msgid "Credit"
+msgstr ""
+
+#: admin/admin-manual-credit.php:268 admin/admin-transaction-detail.php:95
+#: admin/admin-transaction-history.php:126
+#: admin/admin-transaction-history.php:182 admin/class-admin.php:634
+#: includes/helpers.php:335 includes/helpers.php:347
+#: widgets/class-wallet-transactions-widget.php:147
+#: widgets/class-wallet-transactions-widget.php:615
+#: widgets/class-wallet-transactions-widget.php:629
+#: widgets/class-wallet-widget.php:187
+msgid "Withdrawal"
+msgstr ""
+
+#: admin/admin-manual-credit.php:272 admin/admin-transaction-history.php:130
+#: admin/admin-withdraw-requests.php:157
+msgid "All statuses"
+msgstr ""
+
+#: admin/admin-manual-credit.php:284 admin/admin-security-log.php:111
+#: admin/admin-transaction-history.php:145
+#: admin/admin-withdraw-requests.php:172
+#: widgets/class-wallet-transactions-widget.php:648
+msgid "Filter"
+msgstr ""
+
+#: admin/admin-manual-credit.php:285 admin/admin-security-log.php:112
+#: admin/admin-transaction-history.php:146
+#: admin/admin-withdraw-requests.php:173
+msgid "Reset"
+msgstr ""
+
+#: admin/admin-manual-credit.php:323 includes/class-ajax.php:415
+#: includes/helpers.php:525 includes/helpers.php:600
+msgid "Row"
+msgstr ""
+
+#: admin/admin-manual-credit.php:328 admin/admin-transaction-detail.php:116
+#: includes/class-ajax.php:420 includes/helpers.php:540
+#: includes/helpers.php:628
+msgid "Balance before"
+msgstr ""
+
+#: admin/admin-manual-credit.php:329 admin/admin-transaction-detail.php:117
+#: includes/class-ajax.php:421 includes/helpers.php:543
+#: includes/helpers.php:633
+msgid "Balance after"
+msgstr ""
+
+#: admin/admin-manual-credit.php:331 admin/admin-transaction-detail.php:143
+#: admin/admin-transaction-detail.php:263 admin/class-admin.php:626
+#: includes/class-ajax.php:423 includes/class-privacy.php:84
+#: includes/helpers.php:549 includes/helpers.php:643
+#: widgets/class-wallet-widget.php:468
+msgid "Description"
+msgstr ""
+
+#: admin/admin-manual-credit.php:372
+msgid ""
+"This transaction will be permanently deleted and the user's balance will be "
+"adjusted accordingly. Are you sure?"
+msgstr ""
+
+#: admin/admin-manual-credit.php:378
+#: admin/settings-tabs/tab-gold-wallet.php:138
+msgid "Delete"
+msgstr ""
+
+#: admin/admin-manual-credit.php:408
+msgid "No transactions found for this user."
+msgstr ""
+
+#: admin/admin-security-log.php:72 widgets/class-wallet-topup-widget.php:744
+#: widgets/class-wallet-widget.php:606
+#: widgets/class-wallet-withdraw-widget.php:737
+msgid "Normal"
+msgstr ""
+
+#: admin/admin-security-log.php:73
+msgid "Medium"
+msgstr ""
+
+#: admin/admin-security-log.php:74
+msgid "Dangerous"
+msgstr ""
+
+#: admin/admin-security-log.php:75
+msgid "Critical"
+msgstr ""
+
+#: admin/admin-security-log.php:85
+msgid "Wallet Security Log"
+msgstr ""
+
+#: admin/admin-security-log.php:86
+msgid "Back to security settings"
+msgstr ""
+
+#: admin/admin-security-log.php:93
+msgid "All levels"
+msgstr ""
+
+#: admin/admin-security-log.php:100
+msgid "All events"
+msgstr ""
+
+#: admin/admin-security-log.php:109
+msgid "Search user / message / IP..."
+msgstr ""
+
+#: admin/admin-security-log.php:120 admin/admin-transaction-history.php:154
+#: admin/admin-withdraw-requests.php:41 admin/class-admin.php:319
+#: admin/class-admin.php:533 admin/class-admin.php:617
+msgid "ID"
+msgstr ""
+
+#: admin/admin-security-log.php:122 includes/class-privacy.php:107
+msgid "Event type"
+msgstr ""
+
+#: admin/admin-security-log.php:123
+msgid "Level"
+msgstr ""
+
+#: admin/admin-security-log.php:124 includes/class-privacy.php:108
+msgid "Message"
+msgstr ""
+
+#: admin/admin-security-log.php:125 admin/settings-tabs/tab-security.php:194
+msgid "IP"
+msgstr ""
+
+#: admin/admin-security-log.php:166
+msgid "No events found."
+msgstr ""
+
+#: admin/admin-settings.php:13
+msgid "General"
+msgstr ""
+
+#: admin/admin-settings.php:14 widgets/class-wallet-widget.php:29
+msgid "Wallet"
+msgstr ""
+
+#: admin/admin-settings.php:16 includes/helpers.php:338
+#: widgets/class-wallet-transactions-widget.php:154
+#: widgets/class-wallet-transactions-widget.php:632
+msgid "Cashback"
+msgstr ""
+
+#: admin/admin-settings.php:17 admin/settings-tabs/tab-security.php:23
+msgid "Security Settings"
+msgstr ""
+
+#: admin/admin-settings.php:25
+msgid "Golden Dashboard Settings"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:21 admin/class-admin.php:455
+msgid "Invalid transaction ID."
+msgstr ""
+
+#: admin/admin-transaction-detail.php:29
+msgid "Transaction not found."
+msgstr ""
+
+#. translators: %d: transaction ID
+#: admin/admin-transaction-detail.php:42
+#, php-format
+msgid "Transaction #%d details"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:46
+msgid "Back to the requests list"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:47
+msgid "Back to transaction history"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:49
+msgid "Print Receipt"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:55
+msgid "This request is awaiting review."
+msgstr ""
+
+#: admin/admin-transaction-detail.php:64
+msgid "Username"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:71
+msgid "User ID:"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:73
+msgid "Edit User"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:75
+msgid "User has been deleted"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:84
+msgid "Transaction Information"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:87
+msgid "Transaction ID"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:90
+msgid "Type (credit/debit)"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:99 admin/admin-withdraw-requests.php:43
+#: admin/class-admin.php:321 admin/class-admin.php:535
+#: includes/class-assets.php:101
+msgid "Requested amount"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:114
+#: admin/admin-transaction-detail.php:205 admin/admin-withdraw-requests.php:45
+#: admin/class-admin.php:323 admin/class-admin.php:537
+msgid "Payable amount"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:123 includes/class-wallet-topup.php:654
+#: includes/helpers.php:377 includes/helpers.php:499
+msgid "Awaiting payment"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:140
+#: admin/admin-transaction-detail.php:216
+#: admin/admin-transaction-history.php:161
+#: admin/admin-withdraw-requests.php:46 admin/class-admin.php:324
+#: admin/class-admin.php:539 admin/class-admin.php:624
+#: includes/class-assets.php:77 includes/class-privacy.php:85
+msgid "Tracking code"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:141 admin/class-admin.php:625
+msgid "Created date"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:142
+msgid "Updated date"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:149
+msgid "Bank Information & Notes"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:153
+#: admin/admin-transaction-detail.php:176
+#: admin/admin-transaction-detail.php:304
+msgid "Bank transaction number"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:157
+msgid "Editable after the request is approved."
+msgstr ""
+
+#: admin/admin-transaction-detail.php:166
+msgid "Save Changes"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:168
+msgid "Edit the transaction number, deposit date, and admin note."
+msgstr ""
+
+#: admin/admin-transaction-detail.php:173
+msgid "Admin note"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:179
+#: admin/admin-transaction-detail.php:308
+msgid "Bank deposit date"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:186
+msgid "Security Information"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:189 includes/class-privacy.php:86
+#: includes/class-privacy.php:109
+msgid "IP Address"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:190 includes/class-privacy.php:87
+#: includes/class-privacy.php:110
+msgid "Browser"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:191
+msgid "Reference ID"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:198
+msgid "Additional Data"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:203
+msgid "Fee percentage"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:204
+msgid "Fee amount"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:206
+msgid "Original requested amount"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:207
+msgid "Order ID"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:208
+#: admin/admin-transaction-detail.php:219 includes/class-cashback.php:60
+#: includes/class-wallet-topup.php:923 includes/class-wallet-topup.php:1139
+#: templates/wallet-card.php:11 widgets/class-wallet-topup-widget.php:20
+#: widgets/class-wallet-topup-widget.php:52
+#: widgets/class-wallet-widget.php:165
+msgid "Wallet Top-up"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:209
+msgid "Related to"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:210
+#: admin/settings-tabs/tab-cashback.php:31
+#: admin/settings-tabs/tab-cashback.php:48
+#: admin/settings-tabs/tab-cashback.php:66
+msgid "Cashback percentage"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:211
+msgid "Base amount for cashback calculation"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:212
+#: widgets/class-gold-wallet-widget.php:52
+msgid "Gold wallet type"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:213
+msgid "Quantity"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:214
+msgid "Price per unit"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:220 includes/class-cashback.php:61
+#: widgets/class-gold-wallet-widget.php:61
+msgid "Gold Purchase"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:221 includes/class-cashback.php:62
+msgid "Store Purchase"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:231
+msgid "Yes"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:231
+msgid "No"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:255
+msgid "Edit History"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:260
+msgid "Time"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:262
+msgid "Action"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:272
+msgid "Deleted user"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:275
+msgid "Approve"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:277
+msgid "Reject"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:279
+#: admin/settings-tabs/tab-gold-wallet.php:133
+msgid "Edit"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:295
+msgid "Manage Request"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:312
+msgid "Admin note (optional)"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:318
+msgid "Approve & Complete Request"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:319
+#: admin/admin-transaction-detail.php:324
+msgid "Reject Request"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:331
+msgid "Rejection reason"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:335
+msgid "Confirm Rejection"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:336
+#: admin/settings-tabs/tab-gold-wallet.php:96
+msgid "Cancel"
+msgstr ""
+
+#: admin/admin-transaction-detail.php:500
+msgid "Transaction receipt"
+msgstr ""
+
+#: admin/admin-transaction-history.php:103
+msgid "Full Transaction History"
+msgstr ""
+
+#: admin/admin-transaction-history.php:112
+#: admin/admin-withdraw-requests.php:145
+#: widgets/class-wallet-transactions-widget.php:651
+msgid "Export CSV"
+msgstr ""
+
+#: admin/admin-transaction-history.php:115
+#: admin/admin-withdraw-requests.php:148
+#: widgets/class-wallet-transactions-widget.php:655
+#: widgets/class-wallet-transactions-widget.php:657
+msgid "Print"
+msgstr ""
+
+#: admin/admin-transaction-history.php:143
+#: admin/admin-withdraw-requests.php:170
+msgid "Search user..."
+msgstr ""
+
+#: admin/admin-transaction-history.php:159 admin/class-admin.php:622
+msgid "Net amount"
+msgstr ""
+
+#: admin/admin-transaction-history.php:177
+#: admin/admin-withdraw-requests.php:61 admin/class-admin.php:339
+#: admin/class-admin.php:633 includes/class-withdraw-request.php:448
+msgid "Unknown"
+msgstr ""
+
+#: admin/admin-transaction-history.php:222 includes/class-ajax.php:313
+#: includes/class-shortcodes.php:77
+msgid "No transactions found."
+msgstr ""
+
+#: admin/admin-withdraw-requests.php:48 admin/class-admin.php:326
+#: admin/class-admin.php:540
+msgid "Request date"
+msgstr ""
+
+#: admin/admin-withdraw-requests.php:96 admin/admin-withdraw-requests.php:181
+#: admin/class-admin.php:303 admin/class-admin.php:372
+msgid "No requests found."
+msgstr ""
+
+#: admin/admin-withdraw-requests.php:119
+msgid "Wallet Withdrawal Requests"
+msgstr ""
+
+#: admin/admin-withdraw-requests.php:130
+msgid "The withdrawal request was approved successfully."
+msgstr ""
+
+#: admin/admin-withdraw-requests.php:134
+msgid ""
+"The withdrawal request was rejected and the amount was returned to the "
+"user's wallet."
+msgstr ""
+
+#: admin/class-admin.php:127 admin/class-admin.php:128
+msgid "Overview"
+msgstr ""
+
+#: admin/class-admin.php:136 admin/class-admin.php:137
+msgid "Wallet Withdrawal"
+msgstr ""
+
+#: admin/class-admin.php:145 admin/class-admin.php:146
+msgid "Transaction History"
+msgstr ""
+
+#: admin/class-admin.php:155
+msgid "Manual Top-up"
+msgstr ""
+
+#: admin/class-admin.php:181 admin/class-admin.php:182
+msgid "Transaction Details"
+msgstr ""
+
+#: admin/class-admin.php:190 admin/class-admin.php:191
+msgid "Security Log"
+msgstr ""
+
+#: admin/class-admin.php:290 admin/class-admin.php:392
+#: admin/class-admin.php:423 admin/class-admin.php:449
+#: admin/class-admin.php:490 admin/class-admin.php:564
+#: admin/class-admin.php:652 admin/class-admin.php:685
+#: admin/class-admin.php:717 admin/class-admin.php:739
+#: admin/class-admin.php:758 admin/class-admin.php:782
+#: admin/class-admin.php:804 admin/class-admin.php:823
+#: admin/class-admin.php:895 admin/class-admin.php:962
+#: includes/class-ajax.php:338
+msgid "Unauthorized access"
+msgstr ""
+
+#: admin/class-admin.php:348
+msgid "View & Manage"
+msgstr ""
+
+#: admin/class-admin.php:378
+msgid "Under review"
+msgstr ""
+
+#: admin/class-admin.php:379
+msgid "Approved"
+msgstr ""
+
+#: admin/class-admin.php:400 admin/class-admin.php:431
+msgid "Invalid request ID."
+msgstr ""
+
+#. translators: 1: bank transaction ID, 2: bank date, 3: admin note
+#: admin/class-admin.php:478
+#, php-format
+msgid "Updated: transaction number=%1$s, deposit date=%2$s, note=%3$s"
+msgstr ""
+
+#: admin/class-admin.php:677 admin/class-admin.php:1226
+msgid "Settings saved successfully."
+msgstr ""
+
+#: admin/class-admin.php:709
+msgid "Security settings saved successfully."
+msgstr ""
+
+#: admin/class-admin.php:722
+msgid "The gold wallet system is unavailable."
+msgstr ""
+
+#: admin/class-admin.php:731
+msgid "Gold wallet type saved."
+msgstr ""
+
+#: admin/class-admin.php:750
+msgid "Gold wallet type deleted."
+msgstr ""
+
+#: admin/class-admin.php:774
+msgid "Cashback settings saved successfully."
+msgstr ""
+
+#: admin/class-admin.php:796
+msgid "IP blocked."
+msgstr ""
+
+#: admin/class-admin.php:813
+msgid "Unblocked successfully."
+msgstr ""
+
+#: admin/class-admin.php:841
+msgid "Invalid user."
+msgstr ""
+
+#: admin/class-admin.php:844
+msgid "Invalid transaction type."
+msgstr ""
+
+#: admin/class-admin.php:847
+msgid "The amount must be greater than zero."
+msgstr ""
+
+#: admin/class-admin.php:908
+msgid "This transaction cannot be deleted."
+msgstr ""
+
+#: admin/class-admin.php:919
+msgid "This user's wallet was not found."
+msgstr ""
+
+#: admin/class-admin.php:924
+msgid "Deleting this transaction would make the user's balance negative."
+msgstr ""
+
+#. translators: 1: transaction ID, 2: amount, 3: user ID
+#: admin/class-admin.php:948
+#, php-format
+msgid "Manual transaction #%1$d deleted (amount: %2$s, user: %3$d) by admin"
+msgstr ""
+
+#: admin/class-admin.php:1005
+msgid "The submitted data is invalid."
+msgstr ""
+
+#: admin/class-admin.php:1010
+msgid "The user's balance is insufficient for this withdrawal."
+msgstr ""
+
+#: admin/class-admin.php:1061
+msgid "Manual top-up by admin"
+msgstr ""
+
+#: admin/class-admin.php:1061
+msgid "Manual withdrawal by admin"
+msgstr ""
+
+#. translators: 1: fee amount, 2: net amount
+#: admin/class-admin.php:1065
+#, php-format
+msgid "Fee: %1$s - Payable amount: %2$s"
+msgstr ""
+
+#. translators: %s: tracking code
+#: admin/class-admin.php:1071
+#, php-format
+msgid "Tracking code: %s"
+msgstr ""
+
+#: admin/class-admin.php:1224
+msgid "The request was approved successfully."
+msgstr ""
+
+#: admin/class-admin.php:1225
+msgid "The request was rejected successfully."
+msgstr ""
+
+#: admin/class-admin.php:1227
+msgid "Information updated successfully."
+msgstr ""
+
+#: admin/class-admin.php:1228
+msgid "Operation completed successfully."
+msgstr ""
+
+#: admin/settings-tabs/tab-cashback.php:19
+msgid "Wallet Top-up Cashback"
+msgstr ""
+
+#: admin/settings-tabs/tab-cashback.php:22
+#: admin/settings-tabs/tab-cashback.php:39
+#: admin/settings-tabs/tab-cashback.php:56
+msgid "Enable"
+msgstr ""
+
+#: admin/settings-tabs/tab-cashback.php:26
+msgid ""
+"After every successful wallet top-up, return a percentage to the user's "
+"wallet as a bonus"
+msgstr ""
+
+#: admin/settings-tabs/tab-cashback.php:36
+msgid "Gold Purchase Cashback"
+msgstr ""
+
+#: admin/settings-tabs/tab-cashback.php:43
+msgid ""
+"After every successful gold/metal purchase, return a percentage of the cash "
+"amount to the user's wallet"
+msgstr ""
+
+#: admin/settings-tabs/tab-cashback.php:53
+msgid "Regular WooCommerce Purchase Cashback"
+msgstr ""
+
+#: admin/settings-tabs/tab-cashback.php:60
+msgid ""
+"After every successful purchase (any regular completed store order), return "
+"a percentage of the order amount to the user's wallet"
+msgstr ""
+
+#: admin/settings-tabs/tab-cashback.php:62
+msgid ""
+"The plugin's own internal orders (wallet top-up, gold purchase) are excluded"
+" from this section, as each has its own dedicated cashback."
+msgstr ""
+
+#: admin/settings-tabs/tab-cashback.php:72
+#: admin/settings-tabs/tab-general.php:42
+#: admin/settings-tabs/tab-security.php:161
+#: admin/settings-tabs/tab-wallet.php:73
+msgid "Save Settings"
+msgstr ""
+
+#: admin/settings-tabs/tab-general.php:16
+msgid "Send email to admin"
+msgstr ""
+
+#: admin/settings-tabs/tab-general.php:18
+#: admin/settings-tabs/tab-general.php:26
+#: admin/settings-tabs/tab-gold-wallet.php:87
+#: admin/settings-tabs/tab-gold-wallet.php:131
+msgid "Active"
+msgstr ""
+
+#: admin/settings-tabs/tab-general.php:19
+#: admin/settings-tabs/tab-general.php:27
+#: admin/settings-tabs/tab-gold-wallet.php:88
+#: admin/settings-tabs/tab-gold-wallet.php:131
+msgid "Inactive"
+msgstr ""
+
+#: admin/settings-tabs/tab-general.php:20
+msgid ""
+"If enabled, an email is sent to the site admin when a withdrawal request is "
+"submitted."
+msgstr ""
+
+#: admin/settings-tabs/tab-general.php:24
+msgid "Send email to user"
+msgstr ""
+
+#: admin/settings-tabs/tab-general.php:28
+msgid ""
+"If enabled, an email is sent to the user when their withdrawal request is "
+"approved or rejected."
+msgstr ""
+
+#: admin/settings-tabs/tab-general.php:32
+msgid "Remove tables on plugin uninstall"
+msgstr ""
+
+#: admin/settings-tabs/tab-general.php:36
+msgid ""
+"If enabled, all tables and settings related to the wallet are removed when "
+"the plugin is uninstalled."
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:13
+msgid "Edit Gold Wallet Type"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:13
+msgid "Add New Type"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:22
+#: admin/settings-tabs/tab-gold-wallet.php:111
+msgid "Name"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:23
+msgid "e.g. 18-karat gold"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:26
+msgid "Unit of measurement"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:27
+#: includes/class-gold-wallet.php:75
+msgid "gram"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:28
+msgid "e.g. \"gram\" or \"mesghal\""
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:32
+msgid "WooCommerce Price Reference Product"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:36
+msgid "Select..."
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:43
+msgid ""
+"This product's price (updated by a rate-update plugin) is used as the price "
+"per unit."
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:45
+msgid "No product found in WooCommerce."
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:50
+#: widgets/class-gold-wallet-widget.php:113
+#: widgets/class-wallet-topup-widget.php:154
+#: widgets/class-wallet-topup-widget.php:439
+msgid "Suggested Amounts"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:53
+msgid ""
+"Several numbers separated by commas, in the same unit of measurement (e.g. "
+"grams)"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:57
+msgid "Minimum purchase amount"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:61
+msgid "Maximum purchase amount"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:63
+msgid "Zero means no limit"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:67
+#: widgets/class-wallet-topup-widget.php:112
+#: widgets/class-wallet-withdraw-widget.php:133
+msgid "Step increment"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:71
+#: admin/settings-tabs/tab-gold-wallet.php:115 includes/class-assets.php:83
+msgid "Payment Method"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:76
+msgid ""
+"Wallet balance only (if the balance is insufficient, show a \"please top "
+"up\" message)"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:80
+msgid ""
+"Wallet or direct gateway (if the balance is low, redirect directly to the "
+"payment gateway)"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:94
+msgid "Update"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:94
+msgid "Add"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:103
+msgid "Defined Types"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:106
+msgid "No type has been defined yet."
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:112
+msgid "Unit"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:113
+msgid "Reference Product"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:114
+msgid "Live Price"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:128
+msgid "Not found"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:130
+msgid "Wallet or Gateway"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:130
+msgid "Wallet only"
+msgstr ""
+
+#: admin/settings-tabs/tab-gold-wallet.php:138
+msgid ""
+"Delete this type? Users' balances will remain in the table, but it will no "
+"longer be purchasable."
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:27
+msgid "Visitor IP Detection"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:30
+msgid "IP header"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:33
+msgid "Direct connection address (REMOTE_ADDR) only - default"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:38
+msgid ""
+"If your site is behind a proxy or CDN (such as Cloudflare or ArvanCloud), "
+"all visitors may appear to have the same IP address. Only choose an option "
+"here if you are sure that only your proxy sets that header; otherwise a "
+"visitor can spoof their IP address."
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:42
+msgid "Request Rate Limiting"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:45
+msgid "Enable rate limiting"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:49
+msgid "Limit the number of user requests"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:51
+msgid "Prevent brute-force attacks and excessive use"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:55
+msgid "Time window (seconds)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:58
+msgid "Time window for counting attempts (suggested: 60 seconds)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:62
+msgid "Maximum attempts"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:65
+msgid "Maximum number of attempts within the time window (suggested: 5)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:69
+msgid "Block duration (seconds)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:72
+msgid ""
+"How long to block after exceeding attempts (suggested: 300 seconds = 5 "
+"minutes)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:77
+msgid "Detect Suspicious Transactions"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:80
+msgid "Suspicious amount threshold"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:84
+msgid ""
+"Transactions above this amount are flagged as suspicious. Zero means "
+"disabled."
+msgstr ""
+
+#. translators: %s: formatted amount
+#: admin/settings-tabs/tab-security.php:88
+#: admin/settings-tabs/tab-security.php:103
+#: admin/settings-tabs/tab-security.php:138
+#, php-format
+msgid "Current display equivalent: %s"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:95
+msgid "Require confirmation for amounts above"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:99
+msgid ""
+"Transactions above this amount are flagged as \"needs admin review\" (they "
+"can be viewed in the security log). Zero means disabled."
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:110
+msgid "Notify Admin"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:114
+msgid "Send an email to the admin when suspicious activity is detected"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:120
+msgid "Transaction Limits"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:123
+msgid "Maximum daily transactions"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:126
+msgid ""
+"The maximum number of transactions (top-up or withdrawal) per day per user. "
+"Zero means no limit."
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:130
+msgid "Maximum transaction amount"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:134
+msgid ""
+"The maximum allowed amount for each top-up or withdrawal transaction. Zero "
+"means no limit."
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:146
+msgid "Logging"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:149
+msgid "Log All Transactions"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:153
+msgid "Record all transactions in the security log (even normal ones)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:155
+msgid ""
+"Note: enabling this option increases database size. Genuinely security-"
+"related events (blocking, suspicious transactions, etc.) are always logged "
+"regardless of this setting."
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:167
+msgid "Manage Blocked IPs"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:174
+msgid "Block an IP"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:177
+msgid "Reason (optional)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:178
+msgid "Block"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:179
+msgid "Enter the IP address you want to block"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:189
+msgid "There are no blocked IPs."
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:195
+msgid "Reason"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:196
+msgid "Block date"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:211
+msgid "Are you sure?"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:211
+msgid "Unblock"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:222
+msgid "Security Statistics"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:229
+msgid "Critical events (24 hours)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:233
+msgid "Dangerous events (24 hours)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:237
+msgid "Total events (24 hours)"
+msgstr ""
+
+#: admin/settings-tabs/tab-security.php:243
+msgid "View full security log"
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:19
+msgid "Active WooCommerce currency"
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:22
+msgid ""
+"This value is informational only and is read from the WooCommerce settings "
+"(Store → Settings → General). All amounts throughout the plugin are "
+"automatically displayed in this currency."
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:26
+msgid "Withdrawal fee percentage"
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:31
+msgid "The percentage deducted from the requested withdrawal amount as a fee."
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:35
+msgid "Minimum top-up amount"
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:38 admin/settings-tabs/tab-wallet.php:45
+msgid ""
+"Based on the plugin's storage unit (Toman on Rial-based sites). Zero means "
+"no limit. A value set in the Elementor widget, if present, takes precedence "
+"over this value."
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:42
+msgid "Maximum top-up amount"
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:49
+msgid "WooCommerce Wallet Top-up Product"
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:55
+msgid "Automatic (created by the plugin itself)"
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:63
+msgid "Edit Product"
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:65
+msgid ""
+"The WooCommerce product used to record wallet top-up orders. In "
+"\"Automatic\" mode, the plugin creates and manages a hidden product on the "
+"first top-up."
+msgstr ""
+
+#: admin/settings-tabs/tab-wallet.php:67
+msgid "WooCommerce is not currently active."
+msgstr ""
+
+#: includes/class-ajax.php:34 includes/class-ajax.php:105
+#: includes/class-gold-wallet.php:682 includes/helpers.php:320
+msgid "Please log in to your account to view this section."
+msgstr ""
+
+#: includes/class-ajax.php:83 includes/helpers.php:494
+#: widgets/class-wallet-transactions-widget.php:677
+msgid "No transactions found matching these filters."
+msgstr ""
+
+#: includes/class-ajax.php:109 includes/class-gold-wallet.php:685
+msgid "WooCommerce is unavailable."
+msgstr ""
+
+#: includes/class-ajax.php:117 includes/class-gold-wallet.php:693
+msgid "Order not found."
+msgstr ""
+
+#: includes/class-ajax.php:120 includes/class-gold-wallet.php:696
+msgid "You do not have permission to access this order."
+msgstr ""
+
+#: includes/class-ajax.php:123
+msgid "This order is not related to a wallet top-up."
+msgstr ""
+
+#: includes/class-ajax.php:161 includes/class-ajax.php:269
+#: includes/class-ajax.php:399 includes/class-gold-wallet.php:170
+msgid "Please log in."
+msgstr ""
+
+#: includes/class-ajax.php:168
+msgid "Attempted wallet withdrawal from a blocked IP."
+msgstr ""
+
+#: includes/class-ajax.php:169 includes/class-gold-wallet.php:943
+#: includes/class-wallet-topup.php:99
+msgid "This action cannot be performed from this address."
+msgstr ""
+
+#: includes/class-ajax.php:180
+msgid "The entered amount is invalid."
+msgstr ""
+
+#. translators: %s: minimum withdrawal amount
+#: includes/class-ajax.php:201 includes/class-wallet-withdraw.php:35
+#: includes/class-withdraw-request.php:38
+#, php-format
+msgid "The minimum withdrawal amount is %s."
+msgstr ""
+
+#. translators: %s: maximum withdrawal amount
+#: includes/class-ajax.php:205 includes/class-wallet-withdraw.php:39
+#: includes/class-withdraw-request.php:43
+#, php-format
+msgid "The maximum withdrawal amount is %s."
+msgstr ""
+
+#: includes/class-ajax.php:220
+msgid "Your wallet balance is insufficient."
+msgstr ""
+
+#: includes/class-ajax.php:229 includes/class-assets.php:99
+#: includes/helpers.php:336 widgets/class-wallet-transactions-widget.php:148
+#: widgets/class-wallet-transactions-widget.php:630
+#: widgets/class-wallet-withdraw-widget.php:155
+msgid "Withdrawal request"
+msgstr ""
+
+#: includes/class-ajax.php:250
+msgid ""
+"Your withdrawal request was recorded successfully and is awaiting admin "
+"approval."
+msgstr ""
+
+#: includes/class-assets.php:75
+msgid "Close"
+msgstr ""
+
+#: includes/class-assets.php:76
+msgid "Got it"
+msgstr ""
+
+#: includes/class-assets.php:78
+msgid "Operation Successful"
+msgstr ""
+
+#: includes/class-assets.php:79
+msgid "Error"
+msgstr ""
+
+#: includes/class-assets.php:80
+msgid "Order Number"
+msgstr ""
+
+#: includes/class-assets.php:84
+msgid "Order Status"
+msgstr ""
+
+#: includes/class-assets.php:85
+msgid "Your Order Status"
+msgstr ""
+
+#: includes/class-assets.php:86
+msgid "Payment Completed Successfully"
+msgstr ""
+
+#: includes/class-assets.php:87
+msgid "Your wallet was topped up successfully."
+msgstr ""
+
+#: includes/class-assets.php:88
+msgid "Error retrieving order information."
+msgstr ""
+
+#: includes/class-assets.php:89
+msgid "Server connection error. Please refresh the page."
+msgstr ""
+
+#: includes/class-assets.php:90
+msgid "Server connection error. Please try again."
+msgstr ""
+
+#: includes/class-assets.php:91
+msgid "Gold Purchase Completed Successfully"
+msgstr ""
+
+#: includes/class-assets.php:92
+msgid "Quantity Purchased"
+msgstr ""
+
+#: includes/class-assets.php:93
+msgid "Paid from Wallet"
+msgstr ""
+
+#: includes/class-assets.php:94
+msgid "Paid via Gateway"
+msgstr ""
+
+#: includes/class-assets.php:95
+msgid "Total Amount"
+msgstr ""
+
+#: includes/class-assets.php:96
+msgid "Processing..."
+msgstr ""
+
+#: includes/class-assets.php:97
+msgid "Please enter a valid amount."
+msgstr ""
+
+#: includes/class-assets.php:98
+msgid "Please enter a valid quantity."
+msgstr ""
+
+#: includes/class-assets.php:100
+msgid "Withdrawal Request Submitted"
+msgstr ""
+
+#: includes/class-assets.php:102 widgets/class-wallet-stats-widget.php:574
+msgid "Current Balance"
+msgstr ""
+
+#: includes/class-assets.php:104
+msgid "Awaiting Approval"
+msgstr ""
+
+#: includes/class-assets.php:105 includes/class-wallet-topup.php:658
+#: templates/wallet-withdraw.php:79
+msgid "Awaiting review"
+msgstr ""
+
+#: includes/class-assets.php:106
+msgid "Error processing the withdrawal."
+msgstr ""
+
+#: includes/class-assets.php:107
+msgid "Error processing the request."
+msgstr ""
+
+#: includes/class-assets.php:108
+msgid "Error recording the purchase."
+msgstr ""
+
+#: includes/class-assets.php:109 templates/wallet-withdraw.php:32
+msgid ""
+"You have withdrawal requests under review. The amount will be deducted from "
+"your wallet once approved by the admin."
+msgstr ""
+
+#. translators: %s: maximum allowed quantity, used from JavaScript
+#: includes/class-assets.php:111
+#, php-format
+msgid "The maximum allowed quantity is %s."
+msgstr ""
+
+#. translators: %s: minimum allowed quantity, used from JavaScript
+#: includes/class-assets.php:113
+#, php-format
+msgid "The minimum allowed quantity is %s."
+msgstr ""
+
+#. translators: 1: wallet portion amount, 2: gateway portion amount, used from
+#. JavaScript
+#: includes/class-assets.php:115
+#, php-format
+msgid "From wallet: %1$s — From gateway: %2$s"
+msgstr ""
+
+#: includes/class-assets.php:116
+msgid "Purchase Completed Successfully"
+msgstr ""
+
+#: includes/class-assets.php:117
+msgid "Your wallet purchase was recorded and completed successfully."
+msgstr ""
+
+#: includes/class-assets.php:118
+msgid "Amount Paid"
+msgstr ""
+
+#: includes/class-assets.php:146 templates/wallet-withdraw.php:97
+msgid "Toman"
+msgstr ""
+
+#: includes/class-base-widget.php:116
+#: widgets/class-wallet-topup-widget.php:222
+#: widgets/class-wallet-topup-widget.php:751
+#: widgets/class-wallet-transactions-widget.php:300
+#: widgets/class-wallet-transactions-widget.php:385
+#: widgets/class-wallet-transactions-widget.php:458
+#: widgets/class-wallet-widget.php:219
+#: widgets/class-wallet-withdraw-widget.php:193
+#: widgets/class-wallet-withdraw-widget.php:621
+#: widgets/class-wallet-withdraw-widget.php:744
+msgid "Background color"
+msgstr ""
+
+#: includes/class-base-widget.php:135
+#: widgets/class-wallet-topup-widget.php:250
+#: widgets/class-wallet-widget.php:247
+#: widgets/class-wallet-withdraw-widget.php:221
+msgid "Rounded corners"
+msgstr ""
+
+#: includes/class-base-widget.php:157
+#: widgets/class-wallet-topup-widget.php:269
+#: widgets/class-wallet-topup-widget.php:839
+#: widgets/class-wallet-transactions-widget.php:176
+#: widgets/class-wallet-transactions-widget.php:312
+#: widgets/class-wallet-transactions-widget.php:521
+#: widgets/class-wallet-widget.php:266 widgets/class-wallet-widget.php:726
+#: widgets/class-wallet-withdraw-widget.php:240
+#: widgets/class-wallet-withdraw-widget.php:677
+#: widgets/class-wallet-withdraw-widget.php:832
+msgid "Padding"
+msgstr ""
+
+#: includes/class-base-widget.php:178 includes/class-base-widget.php:227
+#: widgets/class-wallet-topup-widget.php:396
+#: widgets/class-wallet-widget.php:374 widgets/class-wallet-widget.php:477
+#: widgets/class-wallet-withdraw-widget.php:367
+msgid "Color"
+msgstr ""
+
+#: includes/class-base-widget.php:179 includes/class-base-widget.php:228
+#: includes/class-base-widget.php:243 widgets/class-gold-wallet-widget.php:117
+#: widgets/class-gold-wallet-widget.php:128
+msgid "Typography"
+msgstr ""
+
+#: includes/class-base-widget.php:208
+#: widgets/class-wallet-topup-widget.php:214
+#: widgets/class-wallet-widget.php:211
+#: widgets/class-wallet-withdraw-widget.php:185
+msgid "Card"
+msgstr ""
+
+#: includes/class-base-widget.php:222 widgets/class-gold-balance-widget.php:34
+#: widgets/class-gold-wallet-widget.php:61
+#: widgets/class-wallet-topup-widget.php:50
+#: widgets/class-wallet-topup-widget.php:387
+#: widgets/class-wallet-widget.php:74 widgets/class-wallet-widget.php:365
+#: widgets/class-wallet-withdraw-widget.php:48
+#: widgets/class-wallet-withdraw-widget.php:358
+msgid "Title"
+msgstr ""
+
+#: includes/class-base-widget.php:242
+msgid "Amount color"
+msgstr ""
+
+#. translators: 1: cashback percent, 2: context label, 3: reference ID, 4:
+#. tracking code
+#: includes/class-cashback.php:67
+#, php-format
+msgid "Cashback %1$s%% for %2$s (ref #%3$d) - Tracking code: %4$s"
+msgstr ""
+
+#. translators: 1: order ID, 2: tracking code
+#: includes/class-cashback.php:167
+#, php-format
+msgid ""
+"Cashback reversed due to cancellation/failure of order #%1$d - Tracking "
+"code: %2$s"
+msgstr ""
+
+#. translators: 1: cashback amount, 2: order ID
+#: includes/class-cashback.php:191
+#, php-format
+msgid ""
+"Cashback of %1$s Toman was deducted from the user's wallet because order "
+"#%2$d was cancelled."
+msgstr ""
+
+#: includes/class-gold-wallet.php:142 widgets/class-gold-balance-widget.php:35
+msgid "You have not purchased any gold yet."
+msgstr ""
+
+#: includes/class-gold-wallet.php:156
+msgid "Current cash equivalent:"
+msgstr ""
+
+#: includes/class-gold-wallet.php:208
+msgid "Your wallet balance is insufficient for this purchase."
+msgstr ""
+
+#. translators: 1: quantity, 2: unit label, 3: gold type name, 4: tracking
+#. code
+#: includes/class-gold-wallet.php:225
+#, php-format
+msgid ""
+"Purchase of %1$s %2$s of gold (%3$s) from wallet balance - Tracking code: "
+"%4$s"
+msgstr ""
+
+#: includes/class-gold-wallet.php:293
+msgid "Gold purchase from wallet"
+msgstr ""
+
+#: includes/class-gold-wallet.php:313
+msgid "Error recording the purchase. Please try again."
+msgstr ""
+
+#: includes/class-gold-wallet.php:327
+msgid "The wallet balance is insufficient for the selected portion."
+msgstr ""
+
+#. translators: 1: quantity, 2: unit label, 3: gold type name, 4: order ID, 5:
+#. wallet portion, 6: gateway portion
+#: includes/class-gold-wallet.php:339
+#, php-format
+msgid ""
+"Partial deduction for purchase of %1$s %2$s of gold (%3$s) from wallet - "
+"order #%4$d - split payment: %5$s from wallet + %6$s from gateway"
+msgstr ""
+
+#: includes/class-gold-wallet.php:374
+msgid "Error deducting the amount from the wallet."
+msgstr ""
+
+#. translators: 1: quantity, 2: unit label, 3: order ID
+#: includes/class-gold-wallet.php:422
+#, php-format
+msgid "Refund of %1$s %2$s of gold due to cancellation/failure of order #%3$d"
+msgstr ""
+
+#. translators: 1: quantity, 2: unit label, 3: order ID
+#: includes/class-gold-wallet.php:439
+#, php-format
+msgid "Refund of %1$s %2$s of gold due to cancellation of order #%3$d"
+msgstr ""
+
+#. translators: 1: order ID, 2: tracking code
+#: includes/class-gold-wallet.php:474
+#, php-format
+msgid ""
+"Refund of the amount paid via gateway to the wallet, due to "
+"cancellation/return of gold purchase order #%1$d - Tracking code: %2$s"
+msgstr ""
+
+#. translators: 1: gateway amount, 2: order ID
+#: includes/class-gold-wallet.php:494
+#, php-format
+msgid ""
+"Refund of %1$s Toman paid via the gateway to the wallet, due to cancellation"
+" of order #%2$d"
+msgstr ""
+
+#. translators: 1: order ID, 2: tracking code
+#: includes/class-gold-wallet.php:529
+#, php-format
+msgid ""
+"Refund of the amount deducted from the wallet due to cancellation/failure of"
+" order #%1$d - Tracking code: %2$s"
+msgstr ""
+
+#. translators: 1: wallet amount, 2: order ID
+#: includes/class-gold-wallet.php:549
+#, php-format
+msgid ""
+"Refund of %1$s Toman deducted from the wallet due to cancellation of order "
+"#%2$d"
+msgstr ""
+
+#: includes/class-gold-wallet.php:566 includes/class-wallet-topup.php:367
+msgid "was cancelled"
+msgstr ""
+
+#: includes/class-gold-wallet.php:567 includes/class-wallet-topup.php:368
+msgid "failed"
+msgstr ""
+
+#: includes/class-gold-wallet.php:568 includes/class-wallet-topup.php:369
+msgid "was refunded"
+msgstr ""
+
+#. translators: 1: order ID, 2: status action label, 3: tracking code
+#: includes/class-gold-wallet.php:582
+#, php-format
+msgid "Gold purchase order #%1$d %2$s - Tracking code: %3$s"
+msgstr ""
+
+#: includes/class-gold-wallet.php:603 includes/class-wallet-topup.php:145
+msgid "WooCommerce is currently unavailable."
+msgstr ""
+
+#: includes/class-gold-wallet.php:608
+msgid "Price reference product not found."
+msgstr ""
+
+#: includes/class-gold-wallet.php:642
+msgid "The gold purchase order was created and is awaiting payment."
+msgstr ""
+
+#: includes/class-gold-wallet.php:647
+msgid "Error creating the gold purchase order."
+msgstr ""
+
+#: includes/class-gold-wallet.php:699
+msgid "This order is not related to a gold purchase."
+msgstr ""
+
+#. translators: 1: quantity, 2: unit label, 3: gold type name, 4: order ID, 5:
+#. wallet portion, 6: gateway portion, 7: tracking code
+#: includes/class-gold-wallet.php:765
+#, php-format
+msgid ""
+"Purchase of %1$s %2$s of gold (%3$s) - order #%4$d - split payment: %5$s "
+"from wallet + %6$s from gateway - Tracking code: %7$s"
+msgstr ""
+
+#. translators: 1: quantity, 2: unit label, 3: gold type name, 4: order ID, 5:
+#. tracking code
+#: includes/class-gold-wallet.php:777
+#, php-format
+msgid ""
+"Purchase of %1$s %2$s of gold (%3$s) via payment gateway - order #%4$d - "
+"Tracking code: %5$s"
+msgstr ""
+
+#. translators: 1: gateway amount, 2: quantity, 3: unit label, 4: gold type
+#. name, 5: order ID, 6: tracking code
+#: includes/class-gold-wallet.php:826
+#, php-format
+msgid ""
+"Payment of %1$s via gateway for the purchase of %2$s %3$s of gold (%4$s) - "
+"order #%5$d - Tracking code: %6$s"
+msgstr ""
+
+#. translators: 1: quantity, 2: unit label, 3: tracking code
+#: includes/class-gold-wallet.php:847
+#, php-format
+msgid ""
+"The user's gold wallet was credited with %1$s %2$s. Tracking code: %3$s"
+msgstr ""
+
+#: includes/class-gold-wallet.php:854
+msgid "Gold purchase via payment gateway"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-gold-wallet.php:864
+#, php-format
+msgid "Error completing the gold purchase: %s"
+msgstr ""
+
+#: includes/class-gold-wallet.php:881 includes/class-gold-wallet.php:905
+msgid "The security token is invalid."
+msgstr ""
+
+#: includes/class-gold-wallet.php:889 includes/class-gold-wallet.php:918
+msgid "This gold wallet type is unavailable."
+msgstr ""
+
+#: includes/class-gold-wallet.php:909
+msgid "Please log in to your account to purchase gold."
+msgstr ""
+
+#: includes/class-gold-wallet.php:922
+msgid "The entered quantity is invalid."
+msgstr ""
+
+#. translators: 1: minimum amount, 2: unit label
+#: includes/class-gold-wallet.php:927
+#, php-format
+msgid "The minimum purchase amount is %1$s %2$s."
+msgstr ""
+
+#. translators: 1: maximum amount, 2: unit label
+#: includes/class-gold-wallet.php:935
+#, php-format
+msgid "The maximum purchase amount is %1$s %2$s."
+msgstr ""
+
+#: includes/class-gold-wallet.php:942
+msgid "Attempted gold purchase from a blocked IP."
+msgstr ""
+
+#: includes/class-gold-wallet.php:958
+msgid "The live price for this product is unavailable."
+msgstr ""
+
+#. translators: 1: required amount, 2: current balance
+#: includes/class-gold-wallet.php:976
+#, php-format
+msgid ""
+"Your wallet balance is insufficient. Required amount: %1$s, current balance:"
+" %2$s. Please top up your wallet first."
+msgstr ""
+
+#: includes/class-gold-wallet.php:1020
+msgid "Deducting the amount from the wallet failed."
+msgstr ""
+
+#: includes/class-loader.php:152
+msgid ""
+"Golden Dashboard needs WooCommerce for wallet top-ups, gold purchases and "
+"cashback. Please install and activate WooCommerce."
+msgstr ""
+
+#. translators: %s: database table name
+#: includes/class-migrator.php:158
+#, php-format
+msgid ""
+"Golden Dashboard could not finish upgrading its database tables (\"%s\"). "
+"Please back up your database, make sure the database user is allowed to "
+"ALTER, CREATE and DROP tables, then reload this page. The plugin stays "
+"disabled until the upgrade succeeds."
+msgstr ""
+
+#: includes/class-privacy.php:26
+msgid ""
+"For every wallet transaction and security event, Golden Dashboard stores the"
+" user's IP address, browser information (user agent) and the transaction "
+"details (amount, status, description and tracking code). This data is used "
+"to keep wallets secure, detect suspicious activity and keep accounting "
+"records. Financial records are retained for accounting purposes; the IP "
+"address and browser information can be erased on request."
+msgstr ""
+
+#: includes/class-privacy.php:77
+#: widgets/class-wallet-transactions-widget.php:21
+msgid "Wallet Transactions"
+msgstr ""
+
+#: includes/class-privacy.php:103
+msgid "Wallet security events"
+msgstr ""
+
+#: includes/class-privacy.php:149
+msgid ""
+"Wallet financial records are retained for accounting purposes; only their IP"
+" address and browser information were erased."
+msgstr ""
+
+#. translators: %d: seconds remaining until unblocked
+#: includes/class-security.php:88
+#, php-format
+msgid ""
+"You have exceeded the allowed number of attempts. Please try again in %d "
+"seconds."
+msgstr ""
+
+#. translators: 1: identifier, 2: action type, 3: attempts, 4: time window in
+#. seconds, 5: block duration in seconds
+#: includes/class-security.php:131
+#, php-format
+msgid ""
+"%1$s was blocked for %2$s for %5$d seconds after exceeding the allowed "
+"number of attempts (%3$d times in %4$d seconds)."
+msgstr ""
+
+#. translators: %d: seconds remaining until unblocked
+#: includes/class-security.php:138
+#, php-format
+msgid ""
+"You exceeded the allowed number of attempts. Please try again in %d seconds."
+msgstr ""
+
+#. translators: %s: IP address
+#: includes/class-security.php:174
+#, php-format
+msgid "IP address %s was blocked by an admin."
+msgstr ""
+
+#. translators: %s: IP address
+#: includes/class-security.php:189
+#, php-format
+msgid "IP address %s was unblocked."
+msgstr ""
+
+#. translators: %s: maximum allowed transaction amount
+#: includes/class-security.php:219
+#, php-format
+msgid "The transaction amount exceeds the maximum allowed (%s)."
+msgstr ""
+
+#. translators: %d: maximum allowed daily transaction count
+#: includes/class-security.php:243
+#, php-format
+msgid ""
+"You have reached the allowed daily transaction limit (%d transactions). "
+"Please try again tomorrow."
+msgstr ""
+
+#. translators: 1: transaction ID, 2: context, 3: amount
+#: includes/class-security.php:264
+#, php-format
+msgid ""
+"Transaction #%1$d (%2$s) was flagged as suspicious because of its high "
+"amount (%3$s)."
+msgstr ""
+
+#: includes/class-security.php:285
+msgid "Warning: Suspicious Wallet Transaction"
+msgstr ""
+
+#. translators: 1: user name, 2: user ID, 3: amount, 4: context, 5:
+#. transaction ID
+#: includes/class-security.php:288
+#, php-format
+msgid ""
+"A high-amount transaction was detected:\n"
+"\n"
+"User: %1$s (ID %2$d)\n"
+"Amount: %3$s\n"
+"Type: %4$s\n"
+"Transaction ID: %5$d\n"
+"\n"
+"Please review it from the admin panel."
+msgstr ""
+
+#: includes/class-shortcodes.php:34 includes/class-shortcodes.php:62
+msgid "Please log in to your account first."
+msgstr ""
+
+#: includes/class-wallet-topup.php:58
+msgid ""
+"The security token is invalid or has expired. Please refresh the page and "
+"try again."
+msgstr ""
+
+#: includes/class-wallet-topup.php:62
+msgid "You must log in to your account first to top up your wallet."
+msgstr ""
+
+#: includes/class-wallet-topup.php:84 includes/class-wallet-topup.php:91
+msgid "The entered top-up amount is invalid."
+msgstr ""
+
+#: includes/class-wallet-topup.php:98
+msgid "Attempted wallet top-up from a blocked IP."
+msgstr ""
+
+#. translators: %s: minimum top-up amount
+#: includes/class-wallet-topup.php:127
+#, php-format
+msgid "The minimum top-up amount is %s."
+msgstr ""
+
+#. translators: %s: maximum top-up amount
+#: includes/class-wallet-topup.php:137
+#, php-format
+msgid "The maximum top-up amount is %s."
+msgstr ""
+
+#: includes/class-wallet-topup.php:152
+msgid ""
+"The system is unable to create a virtual product for the top-up operation."
+msgstr ""
+
+#: includes/class-wallet-topup.php:158
+msgid "Wallet top-up product not found."
+msgstr ""
+
+#: includes/class-wallet-topup.php:199
+msgid "The wallet top-up order was created and is awaiting payment."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-wallet-topup.php:211
+#, php-format
+msgid "Creating the wallet top-up order failed: %s"
+msgstr ""
+
+#: includes/class-wallet-topup.php:216
+msgid ""
+"There was a problem creating the wallet top-up order. Please try again."
+msgstr ""
+
+#. translators: 1: order ID, 2: tracking code
+#: includes/class-wallet-topup.php:240
+#, php-format
+msgid "Wallet top-up order #%1$d - Tracking code: %2$s (awaiting payment)"
+msgstr ""
+
+#: includes/class-wallet-topup.php:370
+msgid "Set to awaiting review"
+msgstr ""
+
+#: includes/class-wallet-topup.php:371
+msgid "Reverted to pending"
+msgstr ""
+
+#. translators: 1: order ID, 2: new status label, 3: tracking code
+#: includes/class-wallet-topup.php:385
+#, php-format
+msgid ""
+"The status of wallet top-up order #%1$d changed to \"%2$s\"; since this is "
+"only a status change (not a formal WooCommerce refund), the wallet balance "
+"remained unchanged - Tracking code: %3$s"
+msgstr ""
+
+#: includes/class-wallet-topup.php:479 includes/class-wallet-withdraw.php:56
+#: includes/class-withdraw-request.php:74
+#: includes/class-withdraw-request.php:236
+msgid "User's wallet not found."
+msgstr ""
+
+#. translators: 1: order ID, 2: tracking code
+#: includes/class-wallet-topup.php:530
+#, php-format
+msgid ""
+"Wallet debit due to cancellation/refund of order #%1$d - Tracking code: %2$s"
+msgstr ""
+
+#. translators: %d: order ID
+#: includes/class-wallet-topup.php:563
+#, php-format
+msgid "Wallet debit due to cancellation/refund of order #%d"
+msgstr ""
+
+#. translators: %s: deducted amount
+#: includes/class-wallet-topup.php:588
+#, php-format
+msgid ""
+"%s was deducted from the user's wallet (because the order was "
+"cancelled/refunded)."
+msgstr ""
+
+#. translators: %s: the resulting (negative) wallet balance
+#: includes/class-wallet-topup.php:601
+#, php-format
+msgid ""
+"After the refund, the wallet balance became negative (%s): the user had "
+"already spent or withdrawn part of the amount."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-wallet-topup.php:620
+#, php-format
+msgid "Error deducting from the wallet: %s"
+msgstr ""
+
+#. translators: 1: order ID, 2: error message
+#: includes/class-wallet-topup.php:628
+#, php-format
+msgid "Deducting from the wallet for order #%1$d failed: %2$s"
+msgstr ""
+
+#: includes/class-wallet-topup.php:655
+msgid "Payment completed and the order is under review."
+msgstr ""
+
+#: includes/class-wallet-topup.php:656
+msgid "The order was cancelled."
+msgstr ""
+
+#: includes/class-wallet-topup.php:657
+msgid "The payment failed."
+msgstr ""
+
+#: includes/class-wallet-topup.php:659
+msgid "The order was refunded."
+msgstr ""
+
+#. translators: 1: order status text, 2: tracking code
+#: includes/class-wallet-topup.php:664
+#, php-format
+msgid "%1$s - Tracking code: %2$s"
+msgstr ""
+
+#. translators: 1: order ID, 2: tracking code
+#: includes/class-wallet-topup.php:850
+#, php-format
+msgid "Wallet top-up from order #%1$d - Tracking code: %2$s (approved)"
+msgstr ""
+
+#. translators: 1: order ID, 2: tracking code
+#: includes/class-wallet-topup.php:913
+#, php-format
+msgid "Wallet top-up from order #%1$d - Tracking code: %2$s"
+msgstr ""
+
+#. translators: 1: top-up amount, 2: tracking code
+#: includes/class-wallet-topup.php:938
+#, php-format
+msgid "The user's wallet was credited with %1$s. Tracking code: %2$s"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-wallet-topup.php:952
+#, php-format
+msgid "Error topping up the wallet: %s"
+msgstr ""
+
+#. translators: 1: order ID, 2: error message
+#: includes/class-wallet-topup.php:960
+#, php-format
+msgid "Wallet top-up for order #%1$d failed: %2$s"
+msgstr ""
+
+#: includes/class-wallet-withdraw.php:27
+#: includes/class-withdraw-request.php:26
+msgid "Invalid amount or user."
+msgstr ""
+
+#: includes/class-wallet-withdraw.php:44 includes/class-wallet-withdraw.php:62
+#: includes/class-withdraw-request.php:48
+#: includes/class-withdraw-request.php:78
+msgid "Insufficient balance."
+msgstr ""
+
+#. translators: %s: withdrawal amount
+#: includes/class-wallet-withdraw.php:77
+#: includes/class-wallet-withdraw.php:112
+#, php-format
+msgid "Direct wallet withdrawal of %s"
+msgstr ""
+
+#: includes/class-wallet-withdraw.php:130
+msgid "The withdrawal was completed successfully."
+msgstr ""
+
+#. translators: 1: user ID, 2: error message
+#: includes/class-wallet-withdraw.php:138
+#, php-format
+msgid "Wallet withdrawal error (user %1$d): %2$s"
+msgstr ""
+
+#. translators: 1: amount, 2: fee amount, 3: net amount, 4: tracking code
+#: includes/class-withdraw-request.php:104
+#, php-format
+msgid ""
+"Withdrawal request for %1$s (fee: %2$s - payable amount: %3$s) - Tracking "
+"code: %4$s"
+msgstr ""
+
+#: includes/class-withdraw-request.php:132
+msgid "Error recording the withdrawal request."
+msgstr ""
+
+#: includes/class-withdraw-request.php:162
+#: includes/class-withdraw-request.php:200
+#: includes/class-withdraw-request.php:224
+#: includes/class-withdraw-request.php:327
+msgid "The request is invalid or has already been processed."
+msgstr ""
+
+#. translators: 1: amount, 2: fee amount, 3: net amount, 4: tracking code
+#: includes/class-withdraw-request.php:182
+#, php-format
+msgid ""
+"Approved withdrawal of %1$s (fee: %2$s - deposited amount: %3$s) - Tracking "
+"code: %4$s"
+msgstr ""
+
+#: includes/class-withdraw-request.php:196
+msgid "Error recording the withdrawal approval."
+msgstr ""
+
+#. translators: 1: amount, 2: tracking code
+#: includes/class-withdraw-request.php:265
+#, php-format
+msgid ""
+"Withdrawal request for %1$s was rejected and returned to the wallet - "
+"Tracking code: %2$s"
+msgstr ""
+
+#. translators: %s: tracking code
+#: includes/class-withdraw-request.php:295
+#, php-format
+msgid "Refund due to rejected withdrawal request - Tracking code: %s"
+msgstr ""
+
+#: includes/class-withdraw-request.php:320
+msgid "Error recording the refund entry."
+msgstr ""
+
+#: includes/class-withdraw-request.php:329
+msgid "Error rejecting the request."
+msgstr ""
+
+#. translators: %s: tracking code
+#: includes/class-withdraw-request.php:420
+#, php-format
+msgid "New withdrawal request #%s"
+msgstr ""
+
+#. translators: 1: user display name, 2: amount, 3: tracking code
+#: includes/class-withdraw-request.php:423
+#, php-format
+msgid ""
+"User %1$s submitted a withdrawal request for %2$s. Tracking code: %3$s\n"
+"Please visit the admin dashboard to review and manage it."
+msgstr ""
+
+#: includes/class-withdraw-request.php:442
+msgid "Your withdrawal request was approved"
+msgstr ""
+
+#: includes/class-withdraw-request.php:443
+msgid ""
+"Your withdrawal request was approved successfully and the amount was "
+"deposited to your account."
+msgstr ""
+
+#: includes/class-withdraw-request.php:446
+msgid "Your withdrawal request was rejected"
+msgstr ""
+
+#. translators: %s: rejection reason
+#: includes/class-withdraw-request.php:448
+#, php-format
+msgid "Your withdrawal request was rejected. Reason: %s"
+msgstr ""
+
+#: includes/helpers.php:307
+msgid "No information to display."
+msgstr ""
+
+#: includes/helpers.php:331 widgets/class-wallet-transactions-widget.php:143
+#: widgets/class-wallet-transactions-widget.php:625
+msgid "Top-up by admin"
+msgstr ""
+
+#: includes/helpers.php:332 widgets/class-wallet-transactions-widget.php:144
+#: widgets/class-wallet-transactions-widget.php:626
+msgid "Withdrawal by admin"
+msgstr ""
+
+#: includes/helpers.php:333 widgets/class-wallet-transactions-widget.php:145
+#: widgets/class-wallet-transactions-widget.php:627
+msgid "Order payment"
+msgstr ""
+
+#: includes/helpers.php:337 widgets/class-wallet-transactions-widget.php:153
+#: widgets/class-wallet-transactions-widget.php:631
+msgid "Gold/metal purchase"
+msgstr ""
+
+#: includes/helpers.php:339 widgets/class-wallet-transactions-widget.php:155
+#: widgets/class-wallet-transactions-widget.php:633
+msgid "Cashback reversal"
+msgstr ""
+
+#: includes/helpers.php:340
+msgid "Refund (rejected withdrawal request)"
+msgstr ""
+
+#. translators: %s: bank transaction ID
+#: includes/helpers.php:409 includes/helpers.php:584
+#, php-format
+msgid "Transaction number: %s"
+msgstr ""
+
+#. translators: %s: bank deposit date
+#: includes/helpers.php:415 includes/helpers.php:590
+#, php-format
+msgid "Deposit date: %s"
+msgstr ""
+
+#. translators: 1: fee amount, 2: fee percent
+#: includes/helpers.php:427
+#, php-format
+msgid "Fee: %1$s (%2$.2f%%)"
+msgstr ""
+
+#: includes/helpers.php:461
+msgid "Balance after:"
+msgstr ""
+
+#: includes/helpers.php:828
+msgid "Card to Card"
+msgstr ""
+
+#: includes/helpers.php:829
+msgid "Online payment"
+msgstr ""
+
+#: includes/helpers.php:830
+msgid "Internet payment"
+msgstr ""
+
+#: includes/helpers.php:831
+msgid "Payment gateway"
+msgstr ""
+
+#: includes/helpers.php:832
+msgid "Pay with wallet"
+msgstr ""
+
+#: includes/helpers.php:833
+msgid "Cash on delivery"
+msgstr ""
+
+#: includes/helpers.php:834
+msgid "Cash payment"
+msgstr ""
+
+#: includes/helpers.php:835
+msgid "Direct bank transfer"
+msgstr ""
+
+#: includes/helpers.php:836
+msgid "Bank deposit"
+msgstr ""
+
+#: templates/wallet-card.php:9
+msgid "Current Wallet Balance"
+msgstr ""
+
+#: templates/wallet-card.php:10
+msgid "You can use this balance when making a purchase."
+msgstr ""
+
+#. translators: 1: tracking code, 2: formatted amount
+#: templates/wallet-withdraw.php:36
+#, php-format
+msgid "Tracking code: %1$s - Amount: %2$s"
+msgstr ""
+
+#: templates/wallet-withdraw.php:48
+msgid "Withdrawal amount:"
+msgstr ""
+
+#. translators: %.2f: withdrawal fee percentage
+#: templates/wallet-withdraw.php:66
+#, php-format
+msgid "Fee (%.2f%%):"
+msgstr ""
+
+#: templates/wallet-withdraw.php:71
+msgid "Amount to be deposited:"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:16
+msgid "Gold Wallet - Balance"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:32
+#: widgets/class-gold-wallet-widget.php:38
+msgid "Content"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:33
+#: widgets/class-gold-wallet-widget.php:60
+#: widgets/class-wallet-topup-widget.php:59 widgets/class-wallet-widget.php:65
+#: widgets/class-wallet-withdraw-widget.php:57
+msgid "Show title"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:34
+msgid "Gold Wallet Balance"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:35
+msgid "Empty state text"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:40
+msgid "Balance Items"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:42
+#: widgets/class-wallet-widget.php:551
+msgid "Spacing between items"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:47
+msgid "Texts"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:49
+msgid "Type name"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:50
+msgid "Balance quantity"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:51
+msgid "Cash equivalent"
+msgstr ""
+
+#: widgets/class-gold-balance-widget.php:52
+msgid "Empty state"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:19
+msgid "Gold Wallet - Purchase"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:44
+msgid "-- Select --"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:56
+msgid "Types are defined from the \"Gold Wallet\" tab in the admin settings."
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:63
+msgid "Field helper text"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:63
+msgid "Enter the quantity"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:64
+msgid "Purchase button text"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:64
+msgid "Purchase"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:70
+msgid "Price & Balance Rows"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:74
+msgid "Labels"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:79
+msgid "Values"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:85 widgets/class-wallet-widget.php:570
+msgid "Divider color"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:97
+msgid "Quantity Field"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:99
+msgid "Field label"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:103
+msgid "Quantity input"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:108
+#: widgets/class-gold-wallet-widget.php:126
+#: widgets/class-wallet-topup-widget.php:763
+#: widgets/class-wallet-transactions-widget.php:397
+#: widgets/class-wallet-widget.php:510
+#: widgets/class-wallet-withdraw-widget.php:756
+msgid "Text color"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:116
+#: widgets/class-wallet-topup-widget.php:503
+msgid "Buttons text color"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:118
+#: widgets/class-wallet-topup-widget.php:479
+msgid "Buttons background color (hover)"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:119
+#: widgets/class-wallet-topup-widget.php:491
+msgid "Selected button background color"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:120
+#: widgets/class-wallet-topup-widget.php:515
+msgid "Selected button text color"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:124
+msgid "Purchase Button"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:129
+#: widgets/class-wallet-topup-widget.php:784
+#: widgets/class-wallet-withdraw-widget.php:777
+msgid "Background color (hover)"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:130
+#: widgets/class-wallet-topup-widget.php:796
+#: widgets/class-wallet-withdraw-widget.php:789
+msgid "Text color (hover)"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:134
+msgid "Split Payment"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:136
+msgid "Use-balance option"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:137
+msgid "Split amount note"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:147
+msgid "Please select a gold wallet type from the widget settings."
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:153
+msgid "This gold wallet type is currently unavailable."
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:168
+msgid "Live price per"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:174
+msgid "Your current balance:"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:212
+msgid "Amount to pay:"
+msgstr ""
+
+#: widgets/class-gold-wallet-widget.php:222
+msgid ""
+"Pay part of this order from my wallet balance and the rest through the "
+"gateway"
+msgstr ""
+
+#. translators: %s: current wallet balance
+#: widgets/class-gold-wallet-widget.php:226
+#, php-format
+msgid "Current balance: %s"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:30
+#: widgets/class-wallet-stats-widget.php:225
+msgid "Wallet Stats"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:53
+msgid "Number of columns"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:57
+msgid "1 column"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:58
+msgid "2 columns"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:59
+msgid "3 columns"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:60
+msgid "4 columns"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:71
+msgid "Display direction"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:75
+msgid "Horizontal (Grid)"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:76
+msgid "Vertical (List)"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:77
+msgid "Automatic (vertical on mobile)"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:87
+msgid "Show total top-ups"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:96
+msgid "Total top-ups title"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:98
+#: widgets/class-wallet-widget.php:141 widgets/class-wallet-widget.php:807
+msgid "Total top-ups"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:106
+msgid "Total top-ups icon"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:121
+msgid "Show total withdrawals"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:130
+msgid "Total withdrawals title"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:132
+#: widgets/class-wallet-widget.php:142 widgets/class-wallet-widget.php:813
+msgid "Total withdrawals"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:140
+msgid "Total withdrawals icon"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:155
+msgid "Show transaction count"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:164
+msgid "Transaction count title"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:174
+msgid "Transaction count icon"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:189
+#: widgets/class-wallet-withdraw-widget.php:88
+msgid "Show current balance"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:198
+msgid "Balance title"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:200
+#: widgets/class-wallet-widget.php:76
+msgid "Wallet Balance"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:208
+msgid "Balance icon"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:233
+msgid "Spacing between cards"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:253
+msgid "Credit icon color"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:265
+msgid "Credit icon background"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:277
+msgid "Withdrawal icon color"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:289
+msgid "Withdrawal icon background"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:301
+msgid "Total transactions icon color"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:313
+msgid "Total transactions icon background"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:325
+msgid "Balance icon color"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:338
+msgid "Balance icon background"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:351
+msgid "Title color"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:363
+msgid "Amount/number color"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:375
+msgid "Transaction count color"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:387
+#: widgets/class-wallet-topup-widget.php:325
+#: widgets/class-wallet-widget.php:322
+#: widgets/class-wallet-withdraw-widget.php:296
+msgid "Icon size"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:406
+#: widgets/class-wallet-topup-widget.php:345
+#: widgets/class-wallet-widget.php:342
+#: widgets/class-wallet-withdraw-widget.php:316
+msgid "Icon box size"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:425
+msgid "Stat Card"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:428
+msgid "Title typography"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:429
+#: widgets/class-wallet-widget.php:543
+msgid "Value typography"
+msgstr ""
+
+#: widgets/class-wallet-stats-widget.php:430
+msgid "Count typography"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:42
+#: widgets/class-wallet-withdraw-widget.php:40
+msgid "Style Settings"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:68 widgets/class-wallet-widget.php:84
+#: widgets/class-wallet-withdraw-widget.php:66
+msgid "Show icon"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:77
+#: widgets/class-wallet-topup-widget.php:292
+#: widgets/class-wallet-widget.php:93 widgets/class-wallet-widget.php:289
+#: widgets/class-wallet-withdraw-widget.php:75
+#: widgets/class-wallet-withdraw-widget.php:263
+msgid "Icon"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:90
+msgid "Minimum amount"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:101
+msgid "Maximum amount"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:123
+#: widgets/class-wallet-withdraw-widget.php:144
+msgid "Helper text"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:125
+msgid "Enter the desired amount"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:132
+msgid "Payment button text"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:134
+msgid "Continue & Pay"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:143
+msgid "Suggested Amount"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:173
+msgid "Show suggested amounts label"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:182
+msgid "Suggested amounts label"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:184
+msgid "Suggested amounts:"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:192
+msgid "Amount input label"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:194
+msgid "Or a custom amount:"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:201
+#: widgets/class-wallet-withdraw-widget.php:162
+msgid "Min/max text"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:203
+#: widgets/class-wallet-withdraw-widget.php:164
+msgid "Min: {min} - Max: {max}"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:301
+#: widgets/class-wallet-widget.php:298
+#: widgets/class-wallet-withdraw-widget.php:272
+msgid "Icon color"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:313
+#: widgets/class-wallet-widget.php:310
+#: widgets/class-wallet-withdraw-widget.php:284
+msgid "Icon background color"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:364
+#: widgets/class-wallet-topup-widget.php:416
+#: widgets/class-wallet-widget.php:394 widgets/class-wallet-widget.php:445
+#: widgets/class-wallet-withdraw-widget.php:335
+#: widgets/class-wallet-withdraw-widget.php:387
+#: widgets/class-wallet-withdraw-widget.php:459
+msgid "Bottom spacing"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:447
+#: widgets/class-wallet-topup-widget.php:604
+#: widgets/class-wallet-withdraw-widget.php:490
+msgid "Label color"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:467
+msgid "Buttons background color"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:535
+msgid "Buttons corner radius"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:554
+msgid "Buttons padding"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:573
+#: widgets/class-wallet-widget.php:745
+msgid "Spacing between buttons"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:596
+#: widgets/class-wallet-withdraw-widget.php:482
+msgid "Amount Input"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:624
+#: widgets/class-wallet-withdraw-widget.php:510
+msgid "Input background color"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:636
+#: widgets/class-wallet-withdraw-widget.php:522
+msgid "Input text color"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:656
+#: widgets/class-wallet-withdraw-widget.php:542
+msgid "Input corner radius"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:675
+#: widgets/class-wallet-withdraw-widget.php:561
+msgid "Input padding"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:702
+#: widgets/class-wallet-withdraw-widget.php:588
+msgid "Helper text color"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:726
+msgid "Payment Button"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:777
+#: widgets/class-wallet-widget.php:664
+#: widgets/class-wallet-withdraw-widget.php:770
+msgid "Hover"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:820
+#: widgets/class-wallet-transactions-widget.php:429
+#: widgets/class-wallet-transactions-widget.php:502
+#: widgets/class-wallet-widget.php:707
+#: widgets/class-wallet-withdraw-widget.php:813
+msgid "Corner radius"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:858
+#: widgets/class-wallet-widget.php:764
+#: widgets/class-wallet-withdraw-widget.php:696
+#: widgets/class-wallet-withdraw-widget.php:851
+msgid "Top spacing"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:877
+#: widgets/class-wallet-withdraw-widget.php:870
+msgid "Width"
+msgstr ""
+
+#: widgets/class-wallet-topup-widget.php:905
+msgid "You must log in first to top up your wallet."
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:48
+msgid "Transactions per page"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:52
+msgid "5"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:53
+msgid "10"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:54
+msgid "20"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:55
+msgid "30"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:56
+msgid "50"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:57
+msgid "100"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:59
+msgid "The number of records shown per page."
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:67
+msgid "Show row number"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:76
+msgid "Show date column"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:85
+msgid "Show transaction type column"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:94
+msgid "Show amount column"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:103
+msgid "Show balance-before column"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:112
+msgid "Show balance-after column"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:121
+msgid "Show status column"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:130
+msgid "Show description column"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:139
+msgid "Categories Shown in Filter"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:146
+#: widgets/class-wallet-transactions-widget.php:628
+msgid "Refund"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:158
+msgid "The categories shown in the filter menu."
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:168
+msgid "Container"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:191
+msgid "Table"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:199
+msgid "Header background color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:211
+msgid "Header text color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:231
+msgid "Cells text color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:251
+msgid "Row hover background color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:263
+msgid "Table border color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:276
+msgid "Pending row background color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:282
+msgid "Color of rows whose status is not completed or refunded."
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:292
+msgid "Filters & Buttons"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:331
+#: widgets/class-wallet-withdraw-widget.php:633
+msgid "Labels color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:343
+msgid "Selects background color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:355
+msgid "Selects text color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:376
+msgid "Filter Button"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:409
+#: widgets/class-wallet-transactions-widget.php:482
+msgid "Hover background color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:449
+msgid "Export Buttons"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:470
+msgid "Text/icon color"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:611
+msgid "Type:"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:614
+msgid "Top-up"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:620
+msgid "Category:"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:653
+msgid "CSV"
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:859
+msgid "There is no data to print."
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:865
+msgid ""
+"Permission to open the print window was denied. Please disable your "
+"browser's pop-up blocker."
+msgstr ""
+
+#: widgets/class-wallet-transactions-widget.php:870
+msgid "Transactions Report"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:106
+msgid "Show description"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:115
+msgid "Description text"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:117
+msgid "You can use your wallet balance when paying for orders."
+msgstr ""
+
+#: widgets/class-wallet-widget.php:127
+msgid "Show quick stats"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:136
+msgid "Stat Items"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:143 widgets/class-wallet-widget.php:819
+msgid "Number of transactions"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:154
+msgid "Show action buttons"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:163
+msgid "Top-up button text"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:173
+msgid "Top-up button link"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:185
+#: widgets/class-wallet-withdraw-widget.php:153
+msgid "Withdraw button text"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:195
+msgid "Withdraw button link"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:417
+#: widgets/class-wallet-withdraw-widget.php:410
+msgid "Balance"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:425
+msgid "Balance color"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:501
+msgid "Quick Stats"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:522
+msgid "Values color"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:586
+msgid "Buttons"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:613
+msgid "Top-up background color"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:625
+msgid "Top-up text color"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:637
+msgid "Withdrawal background color"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:649
+msgid "Withdrawal text color"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:671
+msgid "Top-up background color (hover)"
+msgstr ""
+
+#: widgets/class-wallet-widget.php:683
+msgid "Withdrawal background color (hover)"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:20
+#: widgets/class-wallet-withdraw-widget.php:50
+msgid "Withdraw from Wallet"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:97
+msgid "Balance label"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:99
+msgid "Withdrawable balance:"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:111
+msgid "Minimum withdrawal amount"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:122
+msgid "Maximum withdrawal amount"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:146
+msgid "Enter the amount you want to withdraw"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:171
+msgid "Show fee information"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:174
+msgid ""
+"If enabled and a fee is configured in settings, the fee amount and payable "
+"amount are shown to the user."
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:419
+msgid "Balance label color"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:439
+msgid "Balance amount color"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:612
+msgid "Fee Information"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:645
+msgid "Fee amount color"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:657
+msgid "Payable amount color"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:719
+msgid "Withdraw Button"
+msgstr ""
+
+#: widgets/class-wallet-withdraw-widget.php:898
+msgid "You must log in first to withdraw from your wallet."
+msgstr ""
