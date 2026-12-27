@@ -1,7 +1,7 @@
 <?php
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 // This file works directly with Golden Dashboard's own custom database tables
-// (gd_user_wallet, gd_wallet_transactions, etc.), which have no WordPress core
+// (goldash_user_wallet, goldash_wallet_transactions, etc.), which have no WordPress core
 // API equivalent, so direct $wpdb queries are required throughout. Every value
 // that varies by request is passed through $wpdb->prepare() with %d/%s/%f
 // placeholders (manually audited); object caching is intentionally not applied
@@ -12,69 +12,69 @@ if (!defined('ABSPATH')) {
 }
 
 if (!current_user_can('manage_options')) {
-    wp_die(esc_html__('شما اجازه دسترسی به این صفحه را ندارید.', 'golden-dashboard'));
+    wp_die(esc_html__('You do not have permission to access this page.', 'golden-dashboard'));
 }
 
 global $wpdb;
-$table = $wpdb->prefix . 'gd_wallet_security_log';
+$goldash_table = $wpdb->prefix . 'goldash_wallet_security_log';
 
 // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only admin list filtering/pagination; no data is written or changed here.
-$severity  = isset($_GET['severity']) ? sanitize_text_field(wp_unslash($_GET['severity'])) : '';
-$event_type = isset($_GET['event_type']) ? sanitize_text_field(wp_unslash($_GET['event_type'])) : '';
-$date_from = isset($_GET['date_from']) ? gdb_normalize_admin_date_input(sanitize_text_field(wp_unslash($_GET['date_from']))) : '';
-$date_to   = isset($_GET['date_to']) ? gdb_normalize_admin_date_input(sanitize_text_field(wp_unslash($_GET['date_to']))) : '';
+$goldash_severity  = isset($_GET['severity']) ? sanitize_text_field(wp_unslash($_GET['severity'])) : '';
+$goldash_event_type = isset($_GET['event_type']) ? sanitize_text_field(wp_unslash($_GET['event_type'])) : '';
+$goldash_date_from = isset($_GET['date_from']) ? goldash_normalize_admin_date_input(sanitize_text_field(wp_unslash($_GET['date_from']))) : '';
+$goldash_date_to   = isset($_GET['date_to']) ? goldash_normalize_admin_date_input(sanitize_text_field(wp_unslash($_GET['date_to']))) : '';
 $search    = isset($_GET['search']) ? sanitize_text_field(wp_unslash($_GET['search'])) : '';
 
 $per_page = 50;
 $page = isset($_GET['paged']) ? max(1, absint(wp_unslash($_GET['paged']))) : 1;
-$offset = ($page - 1) * $per_page;
+$goldash_offset = ($page - 1) * $per_page;
 // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-$where = ['1=1'];
-$params = [];
+$goldash_where = ['1=1'];
+$goldash_params = [];
 
-if ($severity && in_array($severity, ['low', 'medium', 'high', 'critical'])) {
-    $where[] = 'severity = %s';
-    $params[] = $severity;
+if ($goldash_severity && in_array($goldash_severity, ['low', 'medium', 'high', 'critical'])) {
+    $goldash_where[] = 'severity = %s';
+    $goldash_params[] = $goldash_severity;
 }
-if ($event_type) {
-    $where[] = 'event_type = %s';
-    $params[] = $event_type;
+if ($goldash_event_type) {
+    $goldash_where[] = 'event_type = %s';
+    $goldash_params[] = $goldash_event_type;
 }
-if ($date_from) {
-    $where[] = 'DATE(created_at) >= %s';
-    $params[] = $date_from;
+if ($goldash_date_from) {
+    $goldash_where[] = 'DATE(created_at) >= %s';
+    $goldash_params[] = $goldash_date_from;
 }
-if ($date_to) {
-    $where[] = 'DATE(created_at) <= %s';
-    $params[] = $date_to;
+if ($goldash_date_to) {
+    $goldash_where[] = 'DATE(created_at) <= %s';
+    $goldash_params[] = $goldash_date_to;
 }
 if ($search) {
-    $where[] = '(message LIKE %s OR ip_address LIKE %s OR user_id IN (SELECT ID FROM ' . $wpdb->users . ' WHERE display_name LIKE %s OR user_login LIKE %s))';
-    $search_like = '%' . $wpdb->esc_like($search) . '%';
-    $params = array_merge($params, [$search_like, $search_like, $search_like, $search_like]);
+    $goldash_where[] = '(message LIKE %s OR ip_address LIKE %s OR user_id IN (SELECT ID FROM ' . $wpdb->users . ' WHERE display_name LIKE %s OR user_login LIKE %s))';
+    $goldash_search_like = '%' . $wpdb->esc_like($search) . '%';
+    $goldash_params = array_merge($goldash_params, [$goldash_search_like, $goldash_search_like, $goldash_search_like, $goldash_search_like]);
 }
 
-$where_sql = implode(' AND ', $where);
+$goldash_where_sql = implode(' AND ', $goldash_where);
 // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $where_sql/$params are built dynamically from a fixed set of %s placeholders always pushed together in the same order and count; manually verified to match at every branch (and prepare() is skipped entirely when $params is empty).
-$count_sql = $params ? $wpdb->prepare("SELECT COUNT(*) FROM {$table} WHERE {$where_sql}", $params) : "SELECT COUNT(*) FROM {$table} WHERE {$where_sql}";
-$total = (int) $wpdb->get_var($count_sql);
+$goldash_count_sql = $goldash_params ? $wpdb->prepare("SELECT COUNT(*) FROM {$goldash_table} WHERE {$goldash_where_sql}", $goldash_params) : "SELECT COUNT(*) FROM {$goldash_table} WHERE {$goldash_where_sql}";
+$goldash_total = (int) $wpdb->get_var($goldash_count_sql);
 
-$sql_params = array_merge($params, [$per_page, $offset]);
+$goldash_sql_params = array_merge($goldash_params, [$per_page, $goldash_offset]);
 // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where_sql/$params counts always match (see above); combined with the 2 literal LIMIT/OFFSET placeholders, counts always match. Manually verified.
-$sql = $wpdb->prepare("SELECT * FROM {$table} WHERE {$where_sql} ORDER BY id DESC LIMIT %d OFFSET %d", $sql_params);
-$logs = $wpdb->get_results($sql);
-$pages = ceil($total / $per_page);
+$goldash_sql = $wpdb->prepare("SELECT * FROM {$goldash_table} WHERE {$goldash_where_sql} ORDER BY id DESC LIMIT %d OFFSET %d", $goldash_sql_params);
+$goldash_logs = $wpdb->get_results($goldash_sql);
+$pages = ceil($goldash_total / $per_page);
 
-$event_types = $wpdb->get_col("SELECT DISTINCT event_type FROM {$table} ORDER BY event_type ASC");
+$goldash_event_types = $wpdb->get_col("SELECT DISTINCT event_type FROM {$goldash_table} ORDER BY event_type ASC");
 
-$severity_labels = [
-    'low'      => __('عادی', 'golden-dashboard'),
-    'medium'   => __('متوسط', 'golden-dashboard'),
-    'high'     => __('خطرناک', 'golden-dashboard'),
-    'critical' => __('بحرانی', 'golden-dashboard'),
+$goldash_severity_labels = [
+    'low'      => __('Normal', 'golden-dashboard'),
+    'medium'   => __('Medium', 'golden-dashboard'),
+    'high'     => __('Dangerous', 'golden-dashboard'),
+    'critical' => __('Critical', 'golden-dashboard'),
 ];
-$severity_classes = [
+$goldash_severity_classes = [
     'low'      => 'gdb-sev-low',
     'medium'   => 'gdb-sev-medium',
     'high'     => 'gdb-sev-high',
@@ -82,65 +82,65 @@ $severity_classes = [
 ];
 ?>
 <div class="wrap">
-    <h1 class="wp-heading-inline"><?php esc_html_e('لاگ امنیتی کیف پول', 'golden-dashboard'); ?></h1>
-    <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-settings&tab=security')); ?>" class="page-title-action"><?php esc_html_e('بازگشت به تنظیمات امنیتی', 'golden-dashboard'); ?></a>
+    <h1 class="wp-heading-inline"><?php esc_html_e('Wallet Security Log', 'golden-dashboard'); ?></h1>
+    <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-settings&tab=security')); ?>" class="page-title-action"><?php esc_html_e('Back to security settings', 'golden-dashboard'); ?></a>
     <hr class="wp-header-end">
 
     <form method="get" action="" style="margin:20px 0; background:#f8fafc; padding:15px; border-radius:8px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
         <input type="hidden" name="page" value="gdb-security-log">
 
         <select name="severity">
-            <option value=""><?php esc_html_e('همه سطوح', 'golden-dashboard'); ?></option>
-            <?php foreach ($severity_labels as $key => $label) : ?>
-                <option value="<?php echo esc_attr($key); ?>" <?php selected($severity, $key); ?>><?php echo esc_html($label); ?></option>
+            <option value=""><?php esc_html_e('All levels', 'golden-dashboard'); ?></option>
+            <?php foreach ($goldash_severity_labels as $goldash_key => $goldash_label) : ?>
+                <option value="<?php echo esc_attr($goldash_key); ?>" <?php selected($goldash_severity, $goldash_key); ?>><?php echo esc_html($goldash_label); ?></option>
             <?php endforeach; ?>
         </select>
 
         <select name="event_type">
-            <option value=""><?php esc_html_e('همه رویدادها', 'golden-dashboard'); ?></option>
-            <?php foreach ($event_types as $et) : ?>
-                <option value="<?php echo esc_attr($et); ?>" <?php selected($event_type, $et); ?>><?php echo esc_html($et); ?></option>
+            <option value=""><?php esc_html_e('All events', 'golden-dashboard'); ?></option>
+            <?php foreach ($goldash_event_types as $goldash_et) : ?>
+                <option value="<?php echo esc_attr($goldash_et); ?>" <?php selected($goldash_event_type, $goldash_et); ?>><?php echo esc_html($goldash_et); ?></option>
             <?php endforeach; ?>
         </select>
 
-        <input type="text" class="date-picker" autocomplete="off" name="date_from" value="<?php echo esc_attr(gdb_display_admin_date_input($date_from)); ?>" placeholder="<?php esc_attr_e('از تاریخ', 'golden-dashboard'); ?>">
-        <input type="text" class="date-picker" autocomplete="off" name="date_to" value="<?php echo esc_attr(gdb_display_admin_date_input($date_to)); ?>" placeholder="<?php esc_attr_e('تا تاریخ', 'golden-dashboard'); ?>">
+        <input type="text" class="date-picker" autocomplete="off" name="date_from" value="<?php echo esc_attr(goldash_display_admin_date_input($goldash_date_from)); ?>" placeholder="<?php esc_attr_e('From date', 'golden-dashboard'); ?>">
+        <input type="text" class="date-picker" autocomplete="off" name="date_to" value="<?php echo esc_attr(goldash_display_admin_date_input($goldash_date_to)); ?>" placeholder="<?php esc_attr_e('To date', 'golden-dashboard'); ?>">
 
-        <input type="text" name="search" value="<?php echo esc_attr($search); ?>" placeholder="<?php esc_attr_e('جستجوی کاربر / پیام / IP...', 'golden-dashboard'); ?>" style="min-width:180px;">
+        <input type="text" name="search" value="<?php echo esc_attr($search); ?>" placeholder="<?php esc_attr_e('Search user / message / IP...', 'golden-dashboard'); ?>" style="min-width:180px;">
 
-        <button type="submit" class="button"><?php esc_html_e('فیلتر', 'golden-dashboard'); ?></button>
-        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-security-log')); ?>" class="button"><?php esc_html_e('بازنشانی', 'golden-dashboard'); ?></a>
+        <button type="submit" class="button"><?php esc_html_e('Filter', 'golden-dashboard'); ?></button>
+        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-security-log')); ?>" class="button"><?php esc_html_e('Reset', 'golden-dashboard'); ?></a>
     </form>
 
-    <?php if ($logs) : ?>
+    <?php if ($goldash_logs) : ?>
         <div style="overflow-x:auto;">
             <table class="wp-list-table widefat fixed striped">
                 <thead>
                     <tr>
-                        <th style="width:60px;"><?php esc_html_e('شناسه', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('کاربر', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('نوع رویداد', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('سطح', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('پیام', 'golden-dashboard'); ?></th>
+                        <th style="width:60px;"><?php esc_html_e('ID', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('User', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Event type', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Level', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Message', 'golden-dashboard'); ?></th>
                         <th><?php esc_html_e('IP', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('تاریخ', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Date', 'golden-dashboard'); ?></th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($logs as $log) :
-                        $user = $log->user_id ? get_userdata($log->user_id) : null;
-                        $sev = $log->severity ?: 'low';
-                        $sev_label = $severity_labels[$sev] ?? $sev;
-                        $sev_class = $severity_classes[$sev] ?? '';
+                    <?php foreach ($goldash_logs as $goldash_log) :
+                        $goldash_user = $goldash_log->user_id ? get_userdata($goldash_log->user_id) : null;
+                        $goldash_sev = $goldash_log->severity ?: 'low';
+                        $goldash_sev_label = $goldash_severity_labels[$goldash_sev] ?? $goldash_sev;
+                        $goldash_sev_class = $goldash_severity_classes[$goldash_sev] ?? '';
                     ?>
                         <tr>
-                            <td><?php echo (int) $log->id; ?></td>
-                            <td><?php echo $user ? esc_html($user->display_name) : ($log->user_id ? '#' . (int) $log->user_id : '-'); ?></td>
-                            <td><code><?php echo esc_html($log->event_type); ?></code></td>
-                            <td><span class="gdb-sev-badge <?php echo esc_attr($sev_class); ?>"><?php echo esc_html($sev_label); ?></span></td>
-                            <td><?php echo esc_html($log->message); ?></td>
-                            <td><code><?php echo esc_html($log->ip_address); ?></code></td>
-                            <td><?php echo esc_html(function_exists('gdb_date_jalali') ? gdb_date_jalali($log->created_at, true) : $log->created_at); ?></td>
+                            <td><?php echo (int) $goldash_log->id; ?></td>
+                            <td><?php echo $goldash_user ? esc_html($goldash_user->display_name) : ($goldash_log->user_id ? '#' . (int) $goldash_log->user_id : '-'); ?></td>
+                            <td><code><?php echo esc_html($goldash_log->event_type); ?></code></td>
+                            <td><span class="gdb-sev-badge <?php echo esc_attr($goldash_sev_class); ?>"><?php echo esc_html($goldash_sev_label); ?></span></td>
+                            <td><?php echo esc_html($goldash_log->message); ?></td>
+                            <td><code><?php echo esc_html($goldash_log->ip_address); ?></code></td>
+                            <td><?php echo esc_html(function_exists('goldash_date_jalali') ? goldash_date_jalali($goldash_log->created_at, true) : $goldash_log->created_at); ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -150,9 +150,9 @@ $severity_classes = [
         <div class="tablenav">
             <div class="tablenav-pages">
                 <?php
-                $base_url = admin_url('admin.php?page=gdb-security-log');
+                $goldash_base_url = admin_url('admin.php?page=gdb-security-log');
                 echo wp_kses_post(paginate_links([
-                    'base'      => add_query_arg('paged', '%#%', $base_url),
+                    'base'      => add_query_arg('paged', '%#%', $goldash_base_url),
                     'format'    => '',
                     'prev_text' => '&laquo;',
                     'next_text' => '&raquo;',
@@ -163,7 +163,7 @@ $severity_classes = [
             </div>
         </div>
     <?php else : ?>
-        <p><?php esc_html_e('هیچ رویدادی یافت نشد.', 'golden-dashboard'); ?></p>
+        <p><?php esc_html_e('No events found.', 'golden-dashboard'); ?></p>
     <?php endif; ?>
 </div>
 

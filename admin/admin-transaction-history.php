@@ -1,7 +1,7 @@
 <?php
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 // This file works directly with Golden Dashboard's own custom database tables
-// (gd_user_wallet, gd_wallet_transactions, etc.), which have no WordPress core
+// (goldash_user_wallet, goldash_wallet_transactions, etc.), which have no WordPress core
 // API equivalent, so direct $wpdb queries are required throughout. Every value
 // that varies by request is passed through $wpdb->prepare() with %d/%s/%f
 // placeholders (manually audited); object caching is intentionally not applied
@@ -12,82 +12,82 @@ if (!defined('ABSPATH')) {
 }
 
 if (!current_user_can('manage_options')) {
-    wp_die(esc_html__('شما اجازه دسترسی به این صفحه را ندارید.', 'golden-dashboard'));
+    wp_die(esc_html__('You do not have permission to access this page.', 'golden-dashboard'));
 }
 
 global $wpdb;
-$table = $wpdb->prefix . 'gd_wallet_transactions';
+$goldash_table = $wpdb->prefix . 'goldash_wallet_transactions';
 
 
 // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only admin list filtering/pagination; no data is written or changed here.
 $type = isset($_GET['type']) ? sanitize_text_field(wp_unslash($_GET['type'])) : '';
 $status = isset($_GET['status']) ? sanitize_text_field(wp_unslash($_GET['status'])) : '';
-$date_from = isset($_GET['date_from']) ? gdb_normalize_admin_date_input(sanitize_text_field(wp_unslash($_GET['date_from']))) : '';
-$date_to = isset($_GET['date_to']) ? gdb_normalize_admin_date_input(sanitize_text_field(wp_unslash($_GET['date_to']))) : '';
+$goldash_date_from = isset($_GET['date_from']) ? goldash_normalize_admin_date_input(sanitize_text_field(wp_unslash($_GET['date_from']))) : '';
+$goldash_date_to = isset($_GET['date_to']) ? goldash_normalize_admin_date_input(sanitize_text_field(wp_unslash($_GET['date_to']))) : '';
 $search = isset($_GET['search']) ? sanitize_text_field(wp_unslash($_GET['search'])) : '';
 
 $per_page = 50;
 $page = isset($_GET['paged']) ? max(1, absint(wp_unslash($_GET['paged']))) : 1;
-$offset = ($page - 1) * $per_page;
+$goldash_offset = ($page - 1) * $per_page;
 // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-$where = ['1=1'];
-$params = [];
+$goldash_where = ['1=1'];
+$goldash_params = [];
 
 
 
 if ($type && in_array($type, ['credit', 'debit'])) {
-    $where[] = 'type = %s';
-    $params[] = $type;
+    $goldash_where[] = 'type = %s';
+    $goldash_params[] = $type;
 }
 if ($status) {
-    $where[] = 'status = %s';
-    $params[] = $status;
+    $goldash_where[] = 'status = %s';
+    $goldash_params[] = $status;
 }
-if ($date_from) {
-    $where[] = 'DATE(created_at) >= %s';
-    $params[] = $date_from;
+if ($goldash_date_from) {
+    $goldash_where[] = 'DATE(created_at) >= %s';
+    $goldash_params[] = $goldash_date_from;
 }
-if ($date_to) {
-    $where[] = 'DATE(created_at) <= %s';
-    $params[] = $date_to;
+if ($goldash_date_to) {
+    $goldash_where[] = 'DATE(created_at) <= %s';
+    $goldash_params[] = $goldash_date_to;
 }
 if ($search) {
-    $where[] = '(description LIKE %s OR tracking_code LIKE %s OR transaction_type LIKE %s OR user_id IN (SELECT ID FROM ' . $wpdb->users . ' WHERE display_name LIKE %s OR user_login LIKE %s OR user_email LIKE %s))';
-    $search_like = '%' . $wpdb->esc_like($search) . '%';
-    $params = array_merge($params, [$search_like, $search_like, $search_like, $search_like, $search_like, $search_like]);
+    $goldash_where[] = '(description LIKE %s OR tracking_code LIKE %s OR transaction_type LIKE %s OR user_id IN (SELECT ID FROM ' . $wpdb->users . ' WHERE display_name LIKE %s OR user_login LIKE %s OR user_email LIKE %s))';
+    $goldash_search_like = '%' . $wpdb->esc_like($search) . '%';
+    $goldash_params = array_merge($goldash_params, [$goldash_search_like, $goldash_search_like, $goldash_search_like, $goldash_search_like, $goldash_search_like, $goldash_search_like]);
 }
 
-$where_sql = implode(' AND ', $where);
+$goldash_where_sql = implode(' AND ', $goldash_where);
 // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $where_sql/$params are built dynamically from a fixed set of %d/%s placeholders always pushed together in the same order and count; manually verified to match at every branch.
-$count_sql = $wpdb->prepare("SELECT COUNT(*) FROM {$table} WHERE {$where_sql}", $params);
-$total = (int) $wpdb->get_var($count_sql);
+$goldash_count_sql = $wpdb->prepare("SELECT COUNT(*) FROM {$goldash_table} WHERE {$goldash_where_sql}", $goldash_params);
+$goldash_total = (int) $wpdb->get_var($goldash_count_sql);
 
 // phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where_sql/$params counts always match (see above); combined with the 2 literal LIMIT/OFFSET placeholders and array_merge($params, [$per_page, $offset]), counts always match. Manually verified.
-$sql = $wpdb->prepare(
-    "SELECT * FROM {$table} WHERE {$where_sql} ORDER BY id DESC LIMIT %d OFFSET %d",
-    array_merge($params, [$per_page, $offset])
+$goldash_sql = $wpdb->prepare(
+    "SELECT * FROM {$goldash_table} WHERE {$goldash_where_sql} ORDER BY id DESC LIMIT %d OFFSET %d",
+    array_merge($goldash_params, [$per_page, $goldash_offset])
 );
 // phpcs:enable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
-$transactions = $wpdb->get_results($sql);
-$pages = ceil($total / $per_page);
+$goldash_transactions = $wpdb->get_results($goldash_sql);
+$pages = ceil($goldash_total / $per_page);
 
 
 
 
 
-$status_labels = [
-    'pending'    => __('در انتظار', 'golden-dashboard'),
-    'processing' => __('در حال پردازش', 'golden-dashboard'),
-    'completed'  => __('تکمیل شده', 'golden-dashboard'),
-    'on-hold'    => __('در انتظار', 'golden-dashboard'),
-    'cancelled'  => __('لغو شده', 'golden-dashboard'),
-    'refunded'   => __('بازگشت وجه', 'golden-dashboard'),
-    'failed'     => __('ناموفق', 'golden-dashboard'),
-    'rejected'   => __('رد شده', 'golden-dashboard'),
+$goldash_status_labels = [
+    'pending'    => __('Pending', 'golden-dashboard'),
+    'processing' => __('Processing', 'golden-dashboard'),
+    'completed'  => __('Completed', 'golden-dashboard'),
+    'on-hold'    => __('Pending', 'golden-dashboard'),
+    'cancelled'  => __('Cancelled', 'golden-dashboard'),
+    'refunded'   => __('Refunded', 'golden-dashboard'),
+    'failed'     => __('Failed', 'golden-dashboard'),
+    'rejected'   => __('Rejected', 'golden-dashboard'),
 ];
 
-$status_classes = [
+$goldash_status_classes = [
     'pending'    => 'gdb-status-pending',
     'processing' => 'gdb-status-processing',
     'completed'  => 'gdb-status-completed',
@@ -100,19 +100,19 @@ $status_classes = [
 
 ?>
 <div class="wrap">
-    <h1><?php esc_html_e('تاریخچه کامل تراکنش‌ها', 'golden-dashboard'); ?></h1>
+    <h1><?php esc_html_e('Full Transaction History', 'golden-dashboard'); ?></h1>
     
 <?php
     // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only CSV export link that reflects the current page's own GET filters back into the URL; no data is written or changed here.
-    $export_url = esc_url(admin_url('admin-post.php?action=gdb_export_transactions_csv&' . http_build_query(wp_unslash($_GET))));
+    $goldash_export_url = esc_url(admin_url('admin-post.php?action=goldash_export_transactions_csv&' . http_build_query(wp_unslash($_GET))));
     // phpcs:enable WordPress.Security.NonceVerification.Recommended
     ?>
     <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
-        <a href="<?php echo esc_url($export_url); ?>" class="button button-primary">
-            <span class="dashicons dashicons-download" style="margin-top:4px;"></span> <?php esc_html_e('خروجی CSV', 'golden-dashboard'); ?>
+        <a href="<?php echo esc_url($goldash_export_url); ?>" class="button button-primary">
+            <span class="dashicons dashicons-download" style="margin-top:4px;"></span> <?php esc_html_e('Export CSV', 'golden-dashboard'); ?>
         </a>
         <button type="button" class="button" onclick="window.print();">
-            <span class="dashicons dashicons-printer" style="margin-top:4px;"></span> <?php esc_html_e('چاپ', 'golden-dashboard'); ?>
+            <span class="dashicons dashicons-printer" style="margin-top:4px;"></span> <?php esc_html_e('Print', 'golden-dashboard'); ?>
         </button>
     </div>
 
@@ -121,80 +121,80 @@ $status_classes = [
 
 
         <select name="type">
-            <option value=""><?php esc_html_e('همه انواع', 'golden-dashboard'); ?></option>
-            <option value="credit" <?php selected($type, 'credit'); ?>><?php esc_html_e('واریز', 'golden-dashboard'); ?></option>
-            <option value="debit" <?php selected($type, 'debit'); ?>><?php esc_html_e('برداشت', 'golden-dashboard'); ?></option>
+            <option value=""><?php esc_html_e('All types', 'golden-dashboard'); ?></option>
+            <option value="credit" <?php selected($type, 'credit'); ?>><?php esc_html_e('Credit', 'golden-dashboard'); ?></option>
+            <option value="debit" <?php selected($type, 'debit'); ?>><?php esc_html_e('Withdrawal', 'golden-dashboard'); ?></option>
         </select>
 
         <select name="status">
-            <option value=""><?php esc_html_e('همه وضعیت‌ها', 'golden-dashboard'); ?></option>
-            <option value="pending" <?php selected($status, 'pending'); ?>><?php esc_html_e('در انتظار', 'golden-dashboard'); ?></option>
-            <option value="completed" <?php selected($status, 'completed'); ?>><?php esc_html_e('تکمیل شده', 'golden-dashboard'); ?></option>
-            <option value="on-hold" <?php selected($status, 'on-hold'); ?>><?php esc_html_e('در انتظار', 'golden-dashboard'); ?></option>
-            <option value="rejected" <?php selected($status, 'rejected'); ?>><?php esc_html_e('رد شده', 'golden-dashboard'); ?></option>
-            <option value="cancelled" <?php selected($status, 'cancelled'); ?>><?php esc_html_e('لغو شده', 'golden-dashboard'); ?></option>
-            <option value="refunded" <?php selected($status, 'refunded'); ?>><?php esc_html_e('بازگشت وجه', 'golden-dashboard'); ?></option>
-            <option value="failed" <?php selected($status, 'failed'); ?>><?php esc_html_e('ناموفق', 'golden-dashboard'); ?></option>
+            <option value=""><?php esc_html_e('All statuses', 'golden-dashboard'); ?></option>
+            <option value="pending" <?php selected($status, 'pending'); ?>><?php esc_html_e('Pending', 'golden-dashboard'); ?></option>
+            <option value="completed" <?php selected($status, 'completed'); ?>><?php esc_html_e('Completed', 'golden-dashboard'); ?></option>
+            <option value="on-hold" <?php selected($status, 'on-hold'); ?>><?php esc_html_e('Pending', 'golden-dashboard'); ?></option>
+            <option value="rejected" <?php selected($status, 'rejected'); ?>><?php esc_html_e('Rejected', 'golden-dashboard'); ?></option>
+            <option value="cancelled" <?php selected($status, 'cancelled'); ?>><?php esc_html_e('Cancelled', 'golden-dashboard'); ?></option>
+            <option value="refunded" <?php selected($status, 'refunded'); ?>><?php esc_html_e('Refunded', 'golden-dashboard'); ?></option>
+            <option value="failed" <?php selected($status, 'failed'); ?>><?php esc_html_e('Failed', 'golden-dashboard'); ?></option>
         </select>
 
-        <input type="text" class="date-picker" autocomplete="off" name="date_from" value="<?php echo esc_attr(gdb_display_admin_date_input($date_from)); ?>" placeholder="<?php esc_html_e('از تاریخ', 'golden-dashboard'); ?>">
-        <input type="text" class="date-picker" autocomplete="off" name="date_to" value="<?php echo esc_attr(gdb_display_admin_date_input($date_to)); ?>" placeholder="<?php esc_html_e('تا تاریخ', 'golden-dashboard'); ?>">
+        <input type="text" class="date-picker" autocomplete="off" name="date_from" value="<?php echo esc_attr(goldash_display_admin_date_input($goldash_date_from)); ?>" placeholder="<?php esc_html_e('From date', 'golden-dashboard'); ?>">
+        <input type="text" class="date-picker" autocomplete="off" name="date_to" value="<?php echo esc_attr(goldash_display_admin_date_input($goldash_date_to)); ?>" placeholder="<?php esc_html_e('To date', 'golden-dashboard'); ?>">
 
-        <input type="text" name="search" value="<?php echo esc_attr($search); ?>" placeholder="<?php esc_attr_e('جستجوی کاربر...', 'golden-dashboard'); ?>" style="min-width:150px;">
+        <input type="text" name="search" value="<?php echo esc_attr($search); ?>" placeholder="<?php esc_attr_e('Search user...', 'golden-dashboard'); ?>" style="min-width:150px;">
 
-        <button type="submit" class="button"><?php esc_html_e('فیلتر', 'golden-dashboard'); ?></button>
-        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-transactions-history')); ?>" class="button"><?php esc_html_e('بازنشانی', 'golden-dashboard'); ?></a>
+        <button type="submit" class="button"><?php esc_html_e('Filter', 'golden-dashboard'); ?></button>
+        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-transactions-history')); ?>" class="button"><?php esc_html_e('Reset', 'golden-dashboard'); ?></a>
     </form>
 
-    <?php if ($transactions) : ?>
+    <?php if ($goldash_transactions) : ?>
         <div style="overflow-x:auto;">
             <table class="wp-list-table widefat fixed striped" id="gdb-transactions-table">
                 <thead>
                     <tr>
-                        <th style="width:60px;"><?php esc_html_e('شناسه', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('کاربر', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('نوع', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('مبلغ', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('کارمزد', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('مبلغ خالص', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('وضعیت', 'golden-dashboard'); ?></th>
-                        <th style="min-width:120px; white-space:nowrap;"><?php esc_html_e('کد پیگیری', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('تاریخ', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('عملیات', 'golden-dashboard'); ?></th>
+                        <th style="width:60px;"><?php esc_html_e('ID', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('User', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Type', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Amount', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Fee', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Net amount', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Status', 'golden-dashboard'); ?></th>
+                        <th style="min-width:120px; white-space:nowrap;"><?php esc_html_e('Tracking code', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Date', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Actions', 'golden-dashboard'); ?></th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($transactions as $tx) :
-                        $user = get_userdata($tx->user_id);
-                        $status_class = isset($tx->status) ? $tx->status : 'completed';
-                        $status_text = isset($status_labels[$status_class]) ? $status_labels[$status_class] : $status_class;
-                        $status_badge_class = isset($status_classes[$status_class]) ? $status_classes[$status_class] : '';
-                        $fee_amount = isset($tx->fee_amount) ? $tx->fee_amount : 0;
-                        $net_amount = isset($tx->net_amount) ? $tx->net_amount : $tx->amount;
+                    <?php foreach ($goldash_transactions as $goldash_tx) :
+                        $goldash_user = get_userdata($goldash_tx->user_id);
+                        $goldash_status_class = isset($goldash_tx->status) ? $goldash_tx->status : 'completed';
+                        $goldash_status_text = isset($goldash_status_labels[$goldash_status_class]) ? $goldash_status_labels[$goldash_status_class] : $goldash_status_class;
+                        $goldash_status_badge_class = isset($goldash_status_classes[$goldash_status_class]) ? $goldash_status_classes[$goldash_status_class] : '';
+                        $goldash_fee_amount = isset($goldash_tx->fee_amount) ? $goldash_tx->fee_amount : 0;
+                        $goldash_net_amount = isset($goldash_tx->net_amount) ? $goldash_tx->net_amount : $goldash_tx->amount;
                     ?>
                         <tr>
-                            <td style="width:60px;"><?php echo absint($tx->id); ?></td>
-                            <td><?php echo $user ? esc_html($user->display_name) : esc_html__('نامشخص', 'golden-dashboard'); ?></td>
+                            <td style="width:60px;"><?php echo absint($goldash_tx->id); ?></td>
+                            <td><?php echo $goldash_user ? esc_html($goldash_user->display_name) : esc_html__('Unknown', 'golden-dashboard'); ?></td>
                             <td>
-                                <?php if ($tx->type === 'credit') : ?>
-                                    <span style="color:#16a34a;"><?php esc_html_e('واریز', 'golden-dashboard'); ?></span>
+                                <?php if ($goldash_tx->type === 'credit') : ?>
+                                    <span style="color:#16a34a;"><?php esc_html_e('Credit', 'golden-dashboard'); ?></span>
                                 <?php else : ?>
-                                    <span style="color:#dc2626;"><?php esc_html_e('برداشت', 'golden-dashboard'); ?></span>
+                                    <span style="color:#dc2626;"><?php esc_html_e('Withdrawal', 'golden-dashboard'); ?></span>
                                 <?php endif; ?>
                             </td>
-                            <td><?php echo wp_kses_post(gdb_price($tx->amount)); ?></td>
-                            <td><?php echo $fee_amount > 0 ? wp_kses_post(gdb_price($fee_amount)) : '-'; ?></td>
-                            <td><strong><?php echo wp_kses_post(gdb_price($net_amount)); ?></strong></td>
+                            <td><?php echo wp_kses_post(goldash_price($goldash_tx->amount)); ?></td>
+                            <td><?php echo $goldash_fee_amount > 0 ? wp_kses_post(goldash_price($goldash_fee_amount)) : '-'; ?></td>
+                            <td><strong><?php echo wp_kses_post(goldash_price($goldash_net_amount)); ?></strong></td>
                             <td>
-                                <span class="gdb-status-badge <?php echo esc_attr($status_badge_class); ?>">
-                                    <?php echo esc_html($status_text); ?>
+                                <span class="gdb-status-badge <?php echo esc_attr($goldash_status_badge_class); ?>">
+                                    <?php echo esc_html($goldash_status_text); ?>
                                 </span>
                             </td>
-                            <td style="white-space:nowrap;"><code><?php echo esc_html($tx->tracking_code); ?></code></td>
-                            <td><?php echo esc_html(gdb_date_jalali($tx->created_at, true)); ?></td>
+                            <td style="white-space:nowrap;"><code><?php echo esc_html($goldash_tx->tracking_code); ?></code></td>
+                            <td><?php echo esc_html(goldash_date_jalali($goldash_tx->created_at, true)); ?></td>
                             <td>
-                                <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-transaction-detail&id=' . $tx->id)); ?>" class="button button-secondary button-small">
-                                    <?php esc_html_e('جزئیات', 'golden-dashboard'); ?>
+                                <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-transaction-detail&id=' . $goldash_tx->id)); ?>" class="button button-secondary button-small">
+                                    <?php esc_html_e('Details', 'golden-dashboard'); ?>
                                 </a>
                             </td>
                         </tr>
@@ -206,9 +206,9 @@ $status_classes = [
         <div class="tablenav">
             <div class="tablenav-pages">
                 <?php
-                $base_url = admin_url('admin.php?page=gdb-transactions-history');
+                $goldash_base_url = admin_url('admin.php?page=gdb-transactions-history');
                 echo wp_kses_post(paginate_links([
-                    'base'    => add_query_arg('paged', '%#%', $base_url),
+                    'base'    => add_query_arg('paged', '%#%', $goldash_base_url),
                     'format'  => '',
                     'prev_text' => '&laquo;',
                     'next_text' => '&raquo;',
@@ -219,7 +219,7 @@ $status_classes = [
             </div>
         </div>
     <?php else : ?>
-        <p><?php esc_html_e('هیچ تراکنشی یافت نشد.', 'golden-dashboard'); ?></p>
+        <p><?php esc_html_e('No transactions found.', 'golden-dashboard'); ?></p>
     <?php endif; ?>
 </div>
 

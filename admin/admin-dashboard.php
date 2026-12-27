@@ -1,7 +1,7 @@
 <?php
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 // This file works directly with Golden Dashboard's own custom database tables
-// (gd_user_wallet, gd_wallet_transactions, etc.), which have no WordPress core
+// (goldash_user_wallet, goldash_wallet_transactions, etc.), which have no WordPress core
 // API equivalent, so direct $wpdb queries are required throughout. Every value
 // that varies by request is passed through $wpdb->prepare() with %d/%s/%f
 // placeholders (manually audited); object caching is intentionally not applied
@@ -12,207 +12,207 @@ if (!defined('ABSPATH')) {
 }
 
 global $wpdb;
-$table = $wpdb->prefix . 'gd_wallet_transactions';
-$table_wallet = $wpdb->prefix . 'gd_user_wallet';
+$goldash_table = $wpdb->prefix . 'goldash_wallet_transactions';
+$goldash_table_wallet = $wpdb->prefix . 'goldash_user_wallet';
 
-$pending_count = $wpdb->get_var("SELECT COUNT(*) FROM {$table} WHERE transaction_type = 'withdraw_request' AND status = 'pending'");
-$total_count = $wpdb->get_var("SELECT COUNT(*) FROM {$table}");
-$total_credit = $wpdb->get_var("SELECT SUM(amount) FROM {$table} WHERE type = 'credit' AND status = 'completed'");
-$total_debit = $wpdb->get_var("SELECT SUM(amount) FROM {$table} WHERE type = 'debit' AND status = 'completed'");
-$user_count = count_users();
+$goldash_pending_count = $wpdb->get_var("SELECT COUNT(*) FROM {$goldash_table} WHERE transaction_type = 'withdraw_request' AND status = 'pending'");
+$goldash_total_count = $wpdb->get_var("SELECT COUNT(*) FROM {$goldash_table}");
+$goldash_total_credit = $wpdb->get_var("SELECT SUM(amount) FROM {$goldash_table} WHERE type = 'credit' AND status = 'completed'");
+$goldash_total_debit = $wpdb->get_var("SELECT SUM(amount) FROM {$goldash_table} WHERE type = 'debit' AND status = 'completed'");
+$goldash_user_count = count_users();
 
-$total_liability = (float) $wpdb->get_var("SELECT COALESCE(SUM(balance),0) FROM {$table_wallet}");
-$total_fee_revenue = (float) $wpdb->get_var("SELECT COALESCE(SUM(fee_amount),0) FROM {$table}");
+$goldash_total_liability = (float) $wpdb->get_var("SELECT COALESCE(SUM(balance),0) FROM {$goldash_table_wallet}");
+$goldash_total_fee_revenue = (float) $wpdb->get_var("SELECT COALESCE(SUM(fee_amount),0) FROM {$goldash_table}");
 
-$pending_topup_orders = 0;
-$pending_gold_orders = 0;
+$goldash_pending_topup_orders = 0;
+$goldash_pending_gold_orders = 0;
 if (function_exists('wc_get_orders')) {
     // phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- WooCommerce order meta flag lookup; no indexed alternative available via wc_get_orders().
-    $pending_topup_orders = count(wc_get_orders([
+    $goldash_pending_topup_orders = count(wc_get_orders([
         'limit' => -1,
         'status' => ['pending', 'processing', 'on-hold'],
-        'meta_key' => '_gdb_is_topup',
+        'meta_key' => '_goldash_is_topup',
         'meta_value' => 'yes',
         'return' => 'ids',
     ]));
-    $pending_gold_orders = count(wc_get_orders([
+    $goldash_pending_gold_orders = count(wc_get_orders([
         'limit' => -1,
         'status' => ['pending', 'processing', 'on-hold'],
-        'meta_key' => '_gdb_is_gold_purchase',
+        'meta_key' => '_goldash_is_gold_purchase',
         'meta_value' => 'yes',
         'return' => 'ids',
     ]));
     // phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 }
 
-$gold_purchase_count = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table} WHERE transaction_type = 'gold_purchase' AND status = 'completed'");
-$gold_holdings = $wpdb->get_results(
+$goldash_gold_purchase_count = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$goldash_table} WHERE transaction_type = 'gold_purchase' AND status = 'completed'");
+$goldash_gold_holdings = $wpdb->get_results(
     "SELECT gt.name, gt.unit_label, COALESCE(SUM(umw.balance),0) as total_balance
-     FROM {$wpdb->prefix}gd_gold_wallet_types gt
-     LEFT JOIN {$wpdb->prefix}gd_user_metal_wallet umw ON umw.gold_type_id = gt.id
+     FROM {$wpdb->prefix}goldash_gold_wallet_types gt
+     LEFT JOIN {$wpdb->prefix}goldash_user_metal_wallet umw ON umw.gold_type_id = gt.id
      GROUP BY gt.id
      ORDER BY gt.id ASC"
 );
 
-$recent_transactions = $wpdb->get_results("SELECT * FROM {$table} ORDER BY id DESC LIMIT 10");
+$goldash_recent_transactions = $wpdb->get_results("SELECT * FROM {$goldash_table} ORDER BY id DESC LIMIT 10");
 
-$widget_id = 'gdb-dashboard-' . uniqid();
+$goldash_widget_id = 'gdb-dashboard-' . uniqid();
 
 ?>
 <div class="wrap">
-    <h1><?php esc_html_e('گلدن داشبورد', 'golden-dashboard'); ?></h1>
-    <p><?php esc_html_e('به پنل مدیریت گلدن داشبورد خوش آمدید.', 'golden-dashboard'); ?></p>
+    <h1><?php esc_html_e('Golden Dashboard', 'golden-dashboard'); ?></h1>
+    <p><?php esc_html_e('Welcome to the Golden Dashboard admin panel.', 'golden-dashboard'); ?></p>
 
-    <h2 class="gdb-section-title"><?php esc_html_e('نیازمند توجه', 'golden-dashboard'); ?></h2>
+    <h2 class="gdb-section-title"><?php esc_html_e('Needs Attention', 'golden-dashboard'); ?></h2>
     <div class="gdb-dashboard-grid">
         <div class="gdb-dashboard-card gdb-clickable" onclick="window.location.href='<?php echo esc_url(admin_url('admin.php?page=gdb-withdraw-requests&status=pending')); ?>'">
-            <h3><?php esc_html_e('درخواست‌های برداشت در انتظار', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-warning"><?php echo esc_html(number_format_i18n($pending_count)); ?></span>
+            <h3><?php esc_html_e('Pending withdrawal requests', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-warning"><?php echo esc_html(number_format_i18n($goldash_pending_count)); ?></span>
         </div>
-        <div class="gdb-dashboard-card gdb-clickable" onclick="window.location.href='<?php echo esc_url(gdb_get_wc_orders_admin_url('_gdb_is_topup', 'yes', ['wc-pending', 'wc-processing', 'wc-on-hold'])); ?>'">
-            <h3><?php esc_html_e('سفارشات شارژ کیف پول در انتظار', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-blue"><?php echo esc_html(number_format_i18n($pending_topup_orders)); ?></span>
-            <div class="gdb-stat-desc"><?php esc_html_e('سفارشات ووکامرس', 'golden-dashboard'); ?></div>
+        <div class="gdb-dashboard-card gdb-clickable" onclick="window.location.href='<?php echo esc_url(goldash_get_wc_orders_admin_url('_goldash_is_topup', 'yes', ['wc-pending', 'wc-processing', 'wc-on-hold'])); ?>'">
+            <h3><?php esc_html_e('Pending wallet top-up orders', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-blue"><?php echo esc_html(number_format_i18n($goldash_pending_topup_orders)); ?></span>
+            <div class="gdb-stat-desc"><?php esc_html_e('WooCommerce orders', 'golden-dashboard'); ?></div>
         </div>
-        <div class="gdb-dashboard-card gdb-clickable" onclick="window.location.href='<?php echo esc_url(gdb_get_wc_orders_admin_url('_gdb_is_gold_purchase', 'yes', ['wc-pending', 'wc-processing', 'wc-on-hold'])); ?>'">
-            <h3><?php esc_html_e('سفارشات خرید طلا در انتظار', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-blue"><?php echo esc_html(number_format_i18n($pending_gold_orders)); ?></span>
-            <div class="gdb-stat-desc"><?php esc_html_e('سفارشات ووکامرس', 'golden-dashboard'); ?></div>
+        <div class="gdb-dashboard-card gdb-clickable" onclick="window.location.href='<?php echo esc_url(goldash_get_wc_orders_admin_url('_goldash_is_gold_purchase', 'yes', ['wc-pending', 'wc-processing', 'wc-on-hold'])); ?>'">
+            <h3><?php esc_html_e('Pending gold purchase orders', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-blue"><?php echo esc_html(number_format_i18n($goldash_pending_gold_orders)); ?></span>
+            <div class="gdb-stat-desc"><?php esc_html_e('WooCommerce orders', 'golden-dashboard'); ?></div>
         </div>
     </div>
 
-    <h2 class="gdb-section-title"><?php esc_html_e('کیف پول نقدی', 'golden-dashboard'); ?></h2>
+    <h2 class="gdb-section-title"><?php esc_html_e('Cash Wallet', 'golden-dashboard'); ?></h2>
     <div class="gdb-dashboard-grid">
         <div class="gdb-dashboard-card">
-            <h3><?php esc_html_e('بدهیِ شما به کاربران', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-warning"><?php echo esc_html(gdb_price_localized($total_liability)); ?></span>
-            <div class="gdb-stat-desc"><?php esc_html_e('مجموع موجودیِ کل کیف‌پول‌ها - امانتِ کاربران', 'golden-dashboard'); ?></div>
+            <h3><?php esc_html_e('Your liability to users', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-warning"><?php echo esc_html(goldash_price_localized($goldash_total_liability)); ?></span>
+            <div class="gdb-stat-desc"><?php esc_html_e('Total of all wallet balances - held in trust for users', 'golden-dashboard'); ?></div>
         </div>
         <div class="gdb-dashboard-card gdb-clickable" onclick="window.location.href='<?php echo esc_url(admin_url('admin.php?page=gdb-fee-report')); ?>'">
-            <h3><?php esc_html_e('کارمزد جمع‌شده (درآمدِ واقعی شما)', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-green"><?php echo esc_html(gdb_price_localized($total_fee_revenue)); ?></span>
-            <div class="gdb-stat-desc"><?php esc_html_e('مشاهده‌ی گزارش کامل', 'golden-dashboard'); ?></div>
+            <h3><?php esc_html_e('Fees collected (your actual revenue)', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-green"><?php echo esc_html(goldash_price_localized($goldash_total_fee_revenue)); ?></span>
+            <div class="gdb-stat-desc"><?php esc_html_e('View full report', 'golden-dashboard'); ?></div>
         </div>
         <div class="gdb-dashboard-card">
-            <h3><?php esc_html_e('مجموع واریزها', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-green"><?php echo esc_html(gdb_price_localized($total_credit)); ?></span>
+            <h3><?php esc_html_e('Total credits', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-green"><?php echo esc_html(goldash_price_localized($goldash_total_credit)); ?></span>
         </div>
         <div class="gdb-dashboard-card">
-            <h3><?php esc_html_e('مجموع برداشت‌ها (ناخالص)', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-red"><?php echo esc_html(gdb_price_localized($total_debit)); ?></span>
+            <h3><?php esc_html_e('Total withdrawals (gross)', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-red"><?php echo esc_html(goldash_price_localized($goldash_total_debit)); ?></span>
         </div>
         <div class="gdb-dashboard-card gdb-clickable" onclick="window.location.href='<?php echo esc_url(admin_url('admin.php?page=gdb-transactions-history')); ?>'">
-            <h3><?php esc_html_e('کل تراکنش‌ها', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-blue"><?php echo esc_html(number_format_i18n($total_count)); ?></span>
+            <h3><?php esc_html_e('Total transactions', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-blue"><?php echo esc_html(number_format_i18n($goldash_total_count)); ?></span>
         </div>
     </div>
 
-    <h2 class="gdb-section-title"><?php esc_html_e('کیف پول طلا', 'golden-dashboard'); ?></h2>
+    <h2 class="gdb-section-title"><?php esc_html_e('Gold Wallet', 'golden-dashboard'); ?></h2>
     <div class="gdb-dashboard-grid">
         <div class="gdb-dashboard-card gdb-clickable" onclick="window.location.href='<?php echo esc_url(admin_url('admin.php?page=gdb-transactions-history&tx_type_filter=gold_purchase')); ?>'">
-            <h3><?php esc_html_e('تعداد خرید طلای تکمیل‌شده', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-blue"><?php echo esc_html(number_format_i18n($gold_purchase_count)); ?></span>
+            <h3><?php esc_html_e('Number of completed gold purchases', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-blue"><?php echo esc_html(number_format_i18n($goldash_gold_purchase_count)); ?></span>
         </div>
-        <?php foreach ($gold_holdings as $gh) : ?>
+        <?php foreach ($goldash_gold_holdings as $goldash_gh) : ?>
             <div class="gdb-dashboard-card">
-                <h3><?php echo esc_html($gh->name); ?></h3>
-                <span class="gdb-stat-number gdb-color-purple"><?php echo esc_html(gdb_format_quantity($gh->total_balance)); ?> <?php echo esc_html($gh->unit_label); ?></span>
-                <div class="gdb-stat-desc"><?php esc_html_e('مجموع موجودیِ کاربران از این نوع', 'golden-dashboard'); ?></div>
+                <h3><?php echo esc_html($goldash_gh->name); ?></h3>
+                <span class="gdb-stat-number gdb-color-purple"><?php echo esc_html(goldash_format_quantity($goldash_gh->total_balance)); ?> <?php echo esc_html($goldash_gh->unit_label); ?></span>
+                <div class="gdb-stat-desc"><?php esc_html_e('Total user balance of this type', 'golden-dashboard'); ?></div>
             </div>
         <?php endforeach; ?>
-        <?php if (empty($gold_holdings)) : ?>
+        <?php if (empty($goldash_gold_holdings)) : ?>
             <div class="gdb-dashboard-card">
-                <p class="description"><?php esc_html_e('هنوز هیچ نوع کیف‌پول طلایی تعریف نشده است.', 'golden-dashboard'); ?></p>
+                <p class="description"><?php esc_html_e('No gold wallet type has been defined yet.', 'golden-dashboard'); ?></p>
             </div>
         <?php endif; ?>
     </div>
 
-    <h2 class="gdb-section-title"><?php esc_html_e('کاربران', 'golden-dashboard'); ?></h2>
+    <h2 class="gdb-section-title"><?php esc_html_e('Users', 'golden-dashboard'); ?></h2>
     <div class="gdb-dashboard-grid">
         <div class="gdb-dashboard-card">
-            <h3><?php esc_html_e('تعداد کاربران سایت', 'golden-dashboard'); ?></h3>
-            <span class="gdb-stat-number gdb-color-purple"><?php echo esc_html(number_format_i18n($user_count['total_users'])); ?></span>
+            <h3><?php esc_html_e('Number of site users', 'golden-dashboard'); ?></h3>
+            <span class="gdb-stat-number gdb-color-purple"><?php echo esc_html(number_format_i18n($goldash_user_count['total_users'])); ?></span>
         </div>
     </div>
 
-    <h2 class="gdb-section-title"><?php esc_html_e('روند فعالیت', 'golden-dashboard'); ?></h2>
+    <h2 class="gdb-section-title"><?php esc_html_e('Activity Trend', 'golden-dashboard'); ?></h2>
     <div class="gdb-dashboard-chart-wrapper">
         <div class="gdb-chart-header">
-            <h2><?php esc_html_e('تعداد تراکنش‌های روزانه', 'golden-dashboard'); ?></h2>
+            <h2><?php esc_html_e('Daily transaction count', 'golden-dashboard'); ?></h2>
             <div class="gdb-chart-range-buttons">
-                <button class="button gdb-chart-range" data-range="today"><?php esc_html_e('امروز', 'golden-dashboard'); ?></button>
-                <button class="button gdb-chart-range active" data-range="7days"><?php esc_html_e('۷ روز', 'golden-dashboard'); ?></button>
-                <button class="button gdb-chart-range" data-range="30days"><?php esc_html_e('۳۰ روز', 'golden-dashboard'); ?></button>
-                <button class="button gdb-chart-range" data-range="90days"><?php esc_html_e('۹۰ روز', 'golden-dashboard'); ?></button>
-                <button class="button gdb-chart-range" data-range="all"><?php esc_html_e('همه', 'golden-dashboard'); ?></button>
+                <button class="button gdb-chart-range" data-range="today"><?php esc_html_e('Today', 'golden-dashboard'); ?></button>
+                <button class="button gdb-chart-range active" data-range="7days"><?php esc_html_e('7 days', 'golden-dashboard'); ?></button>
+                <button class="button gdb-chart-range" data-range="30days"><?php esc_html_e('30 days', 'golden-dashboard'); ?></button>
+                <button class="button gdb-chart-range" data-range="90days"><?php esc_html_e('90 days', 'golden-dashboard'); ?></button>
+                <button class="button gdb-chart-range" data-range="all"><?php esc_html_e('All', 'golden-dashboard'); ?></button>
             </div>
         </div>
         <div id="gdb-chart-container" style="background:#fff; padding:20px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
             <div id="gdb-chart-loading" style="text-align:center; padding:40px 0; display:none;">
-                <span class="spinner is-active" style="float:none;"></span> <?php esc_html_e('در حال بارگذاری...', 'golden-dashboard'); ?>
+                <span class="spinner is-active" style="float:none;"></span> <?php esc_html_e('Loading...', 'golden-dashboard'); ?>
             </div>
             <div id="gdb-chart-bars" style="display:flex; align-items:flex-end; gap:10px; height:150px; padding-top:10px; border-bottom:2px solid #ddd; overflow-x:auto; min-height:150px;">
             </div>
         </div>
     </div>
 
-    <h2 class="gdb-section-title"><?php esc_html_e('آخرین تراکنش‌ها', 'golden-dashboard'); ?></h2>
-    <?php if ($recent_transactions) :
-        $gdb_dash_status_labels = [
-            'pending'    => __('در انتظار', 'golden-dashboard'),
-            'processing' => __('در حال پردازش', 'golden-dashboard'),
-            'completed'  => __('تکمیل شده', 'golden-dashboard'),
-            'on-hold'    => __('در انتظار', 'golden-dashboard'),
-            'cancelled'  => __('لغو شده', 'golden-dashboard'),
-            'refunded'   => __('بازگشت وجه', 'golden-dashboard'),
-            'failed'     => __('ناموفق', 'golden-dashboard'),
-            'rejected'   => __('رد شده', 'golden-dashboard'),
+    <h2 class="gdb-section-title"><?php esc_html_e('Recent Transactions', 'golden-dashboard'); ?></h2>
+    <?php if ($goldash_recent_transactions) :
+        $goldash_dash_status_labels = [
+            'pending'    => __('Pending', 'golden-dashboard'),
+            'processing' => __('Processing', 'golden-dashboard'),
+            'completed'  => __('Completed', 'golden-dashboard'),
+            'on-hold'    => __('Pending', 'golden-dashboard'),
+            'cancelled'  => __('Cancelled', 'golden-dashboard'),
+            'refunded'   => __('Refunded', 'golden-dashboard'),
+            'failed'     => __('Failed', 'golden-dashboard'),
+            'rejected'   => __('Rejected', 'golden-dashboard'),
         ];
         ?>
         <div style="overflow-x:auto;">
             <table class="wp-list-table widefat fixed striped">
                 <thead>
                     <tr>
-                        <th><?php esc_html_e('تاریخ', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('کاربر', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('نوع', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('مبلغ', 'golden-dashboard'); ?></th>
-                        <th><?php esc_html_e('وضعیت', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Date', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('User', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Type', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Amount', 'golden-dashboard'); ?></th>
+                        <th><?php esc_html_e('Status', 'golden-dashboard'); ?></th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($recent_transactions as $rtx) :
-                        $ru = get_userdata($rtx->user_id);
+                    <?php foreach ($goldash_recent_transactions as $goldash_rtx) :
+                        $goldash_ru = get_userdata($goldash_rtx->user_id);
                         
                         
                         
                         
-                        if ($rtx->transaction_type === 'withdraw_request') {
-                            $row_link = admin_url('admin.php?page=gdb-withdraw-requests&user_id=' . $rtx->user_id);
+                        if ($goldash_rtx->transaction_type === 'withdraw_request') {
+                            $goldash_row_link = admin_url('admin.php?page=gdb-withdraw-requests&user_id=' . $goldash_rtx->user_id);
                         } else {
-                            $row_link = admin_url('admin.php?page=gdb-transaction-detail&id=' . $rtx->id);
+                            $goldash_row_link = admin_url('admin.php?page=gdb-transaction-detail&id=' . $goldash_rtx->id);
                         }
                     ?>
-                        <tr class="gdb-clickable-row" onclick="window.location.href='<?php echo esc_url($row_link); ?>'" style="cursor:pointer;">
-                            <td><?php echo esc_html(gdb_date_jalali($rtx->created_at, true)); ?></td>
-                            <td><?php echo $ru ? esc_html($ru->display_name) : '#' . absint($rtx->user_id); ?></td>
-                            <td><?php echo esc_html(gdb_transaction_label($rtx, $rtx->type === 'credit')); ?></td>
-                            <td style="color:<?php echo $rtx->type === 'credit' ? '#16a34a' : '#dc2626'; ?>;"><?php echo wp_kses_post(gdb_price($rtx->amount)); ?></td>
-                            <td><span class="gdb-status-badge gdb-status-<?php echo esc_attr($rtx->status); ?>"><?php echo esc_html(isset($gdb_dash_status_labels[$rtx->status]) ? $gdb_dash_status_labels[$rtx->status] : $rtx->status); ?></span></td>
+                        <tr class="gdb-clickable-row" onclick="window.location.href='<?php echo esc_url($goldash_row_link); ?>'" style="cursor:pointer;">
+                            <td><?php echo esc_html(goldash_date_jalali($goldash_rtx->created_at, true)); ?></td>
+                            <td><?php echo $goldash_ru ? esc_html($goldash_ru->display_name) : '#' . absint($goldash_rtx->user_id); ?></td>
+                            <td><?php echo esc_html(goldash_transaction_label($goldash_rtx, $goldash_rtx->type === 'credit')); ?></td>
+                            <td style="color:<?php echo $goldash_rtx->type === 'credit' ? '#16a34a' : '#dc2626'; ?>;"><?php echo wp_kses_post(goldash_price($goldash_rtx->amount)); ?></td>
+                            <td><span class="gdb-status-badge gdb-status-<?php echo esc_attr($goldash_rtx->status); ?>"><?php echo esc_html(isset($goldash_dash_status_labels[$goldash_rtx->status]) ? $goldash_dash_status_labels[$goldash_rtx->status] : $goldash_rtx->status); ?></span></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
     <?php else : ?>
-        <p><?php esc_html_e('هنوز هیچ تراکنشی ثبت نشده است.', 'golden-dashboard'); ?></p>
+        <p><?php esc_html_e('No transactions have been recorded yet.', 'golden-dashboard'); ?></p>
     <?php endif; ?>
 
     <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-withdraw-requests')); ?>" class="button button-primary"><?php esc_html_e('مدیریت برداشت‌ها', 'golden-dashboard'); ?></a>
-        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-transactions-history')); ?>" class="button"><?php esc_html_e('مشاهده تاریخچه تراکنش‌ها', 'golden-dashboard'); ?></a>
-        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-fee-report')); ?>" class="button"><?php esc_html_e('گزارش کارمزد و درآمد', 'golden-dashboard'); ?></a>
-        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-settings')); ?>" class="button"><?php esc_html_e('تنظیمات', 'golden-dashboard'); ?></a>
+        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-withdraw-requests')); ?>" class="button button-primary"><?php esc_html_e('Manage Withdrawals', 'golden-dashboard'); ?></a>
+        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-transactions-history')); ?>" class="button"><?php esc_html_e('View Transaction History', 'golden-dashboard'); ?></a>
+        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-fee-report')); ?>" class="button"><?php esc_html_e('Fee & Revenue Report', 'golden-dashboard'); ?></a>
+        <a href="<?php echo esc_url(admin_url('admin.php?page=gdb-settings')); ?>" class="button"><?php esc_html_e('Settings', 'golden-dashboard'); ?></a>
     </div>
 </div>
 
@@ -305,11 +305,11 @@ jQuery(document).ready(function($) {
         console.warn('gdbAdminVars not defined. Creating fallback.');
         window.gdbAdminVars = {
             ajaxUrl: '<?php echo esc_url(admin_url('admin-ajax.php')); ?>',
-            nonce: '<?php echo esc_js(wp_create_nonce('gdb_filter_nonce')); ?>'
+            nonce: '<?php echo esc_js(wp_create_nonce('goldash_filter_nonce')); ?>'
         };
     }
 
-    function gdb_gregorian_to_jalali(gy, gm, gd) {
+    function goldash_gregorian_to_jalali(gy, gm, gd) {
         var g_days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
         var j_days_in_month = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29];
         
@@ -356,7 +356,7 @@ jQuery(document).ready(function($) {
             method: 'POST',
             dataType: 'json',
             data: {
-                action: 'gdb_get_chart_data',
+                action: 'goldash_get_chart_data',
                 nonce: gdbAdminVars.nonce,
                 range: range
             },
@@ -374,7 +374,7 @@ jQuery(document).ready(function($) {
                         var dateLabel = item.date ? item.date : '';
                         if (dateLabel) {
                             var parts = dateLabel.split('-');
-                            var jalali = gdb_gregorian_to_jalali(parseInt(parts[0]), parseInt(parts[1]), parseInt(parts[2]));
+                            var jalali = goldash_gregorian_to_jalali(parseInt(parts[0]), parseInt(parts[1]), parseInt(parts[2]));
                             if (jalali) {
                                 dateLabel = jalali[0] + '/' + ('0' + jalali[1]).slice(-2) + '/' + ('0' + jalali[2]).slice(-2);
                             }
@@ -387,11 +387,11 @@ jQuery(document).ready(function($) {
                     });
                     chartContainer.html(html);
                 } else {
-                    chartContainer.html('<p style="text-align:center;width:100%;color:#6b7280;">' + (response.data.message || 'خطا در بارگذاری داده‌ها') + '</p>');
+                    chartContainer.html('<p style="text-align:center;width:100%;color:#6b7280;">' + (response.data.message || '<?php echo esc_js(__('Error loading data', 'golden-dashboard')); ?>') + '</p>');
                 }
             },
             error: function() {
-                chartContainer.html('<p style="text-align:center;width:100%;color:#dc2626;">خطا در ارتباط با سرور</p>');
+                chartContainer.html('<p style="text-align:center;width:100%;color:#dc2626;"><?php echo esc_js(__('Server connection error', 'golden-dashboard')); ?></p>');
             },
             complete: function() {
                 loading.hide();
