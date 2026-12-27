@@ -2,13 +2,31 @@
     'use strict';
     
     $(document).ready(function() {
+        var gdbAdminI18n = $.extend({
+            requestApproved: 'The request was approved successfully.',
+            requestRejected: 'The request was rejected successfully.',
+            settingsSaved: 'Settings saved successfully.',
+            infoUpdated: 'Information updated successfully.',
+            operationSuccess: 'Operation completed successfully.'
+        }, (typeof gdbAdminVars !== 'undefined' && gdbAdminVars.i18n) ? gdbAdminVars.i18n : {});
+
         console.log('GDB Admin loaded.');
 
         $(document).on('wheel', 'input[type="number"]', function () {
             $(this).blur();
         });
 
-        if (typeof gdbAdminVars !== 'undefined' && gdbAdminVars.parsidateActive) {
+        if (typeof gdbAdminVars !== 'undefined' && gdbAdminVars.parsidateActive && typeof jalaliDatepicker !== 'undefined') {
+            $('.date-picker').attr('data-jdp', '');
+            jalaliDatepicker.startWatch({
+                date: true,
+                time: false,
+                autoShow: true,
+                autoHide: true,
+                hideAfterChange: true,
+                useDropDownYears: true,
+                separatorChars: { date: '-' }
+            });
         } else if ($.fn.datepicker) {
             $('.date-picker').each(function() {
                 if (!$(this).hasClass('hasDatepicker')) {
@@ -23,13 +41,13 @@
 
         var urlParams = new URLSearchParams(window.location.search);
         var message = urlParams.get('message');
-        var gdbError = urlParams.get('gdb_error');
+        var gdbError = urlParams.get('goldash_error');
 
         if (gdbError) {
             var $errorNotice = $('<div class="notice notice-error is-dismissible"><p>' + $('<div>').text(gdbError).html() + '</p></div>');
             $('.wrap h1:first').after($errorNotice);
             if (window.history && window.history.replaceState) {
-                urlParams.delete('gdb_error');
+                urlParams.delete('goldash_error');
                 var newUrlErr = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
                 window.history.replaceState({}, '', newUrlErr);
             }
@@ -40,20 +58,20 @@
             var noticeText = '';
             switch(message) {
                 case 'approved':
-                    noticeText = 'درخواست با موفقیت تایید شد.';
+                    noticeText = gdbAdminI18n.requestApproved;
                     break;
                 case 'rejected':
-                    noticeText = 'درخواست با موفقیت رد شد.';
+                    noticeText = gdbAdminI18n.requestRejected;
                     break;
                 case 'saved':
-                    noticeText = 'تنظیمات با موفقیت ذخیره شد.';
+                    noticeText = gdbAdminI18n.settingsSaved;
                     break;
                 case 'updated':
-                    noticeText = 'اطلاعات با موفقیت به‌روزرسانی شد.';
+                    noticeText = gdbAdminI18n.infoUpdated;
                     break;
                 default:
                     noticeClass = 'notice-info';
-                    noticeText = 'عملیات با موفقیت انجام شد.';
+                    noticeText = gdbAdminI18n.operationSuccess;
             }
             if (noticeText) {
                 var $notice = $('<div class="notice ' + noticeClass + ' is-dismissible"><p>' + noticeText + '</p></div>');

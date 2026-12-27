@@ -76,7 +76,7 @@
                 }
             });
 
-            filteredData.push({ name: 'action', value: 'gdb_filter_transactions' });
+            filteredData.push({ name: 'action', value: 'goldash_filter_transactions' });
             filteredData.push({ name: 'nonce', value: gdb.nonce });
 
             if (extraData) {
@@ -176,12 +176,12 @@
 
         var gdbUrl = new URL(window.location.href);
 
-        if (gdbUrl.searchParams.get('gdb_topup_result') === '1') {
+        if (gdbUrl.searchParams.get('goldash_topup_result') === '1') {
             var gdbOrderId = gdbUrl.searchParams.get('order_id');
             var gdbOrderKey = gdbUrl.searchParams.get('key');
 
             if (window.history && window.history.replaceState) {
-                gdbUrl.searchParams.delete('gdb_topup_result');
+                gdbUrl.searchParams.delete('goldash_topup_result');
                 gdbUrl.searchParams.delete('order_id');
                 gdbUrl.searchParams.delete('key');
                 window.history.replaceState({}, document.title, gdbUrl.toString());
@@ -193,7 +193,7 @@
                     method: 'POST',
                     dataType: 'json',
                     data: {
-                        action: 'gdb_get_topup_order_summary',
+                        action: 'goldash_get_topup_order_summary',
                         nonce: gdb.nonce,
                         order_id: gdbOrderId,
                         key: gdbOrderKey
@@ -215,8 +215,8 @@
                 : '<div class="gdb-topup-popup-warning">!</div>';
 
             var title = isPaid
-                ? 'پرداخت با موفقیت انجام شد'
-                : 'وضعیت سفارش شما';
+                ? gdbL10n.paymentSuccess
+                : gdbL10n.yourOrderStatus;
 
             function esc(value) {
                 return $('<div>').text(value == null ? '' : value).html();
@@ -236,25 +236,25 @@
             var statusHtml = '<span class="gdb-history-badge ' + statusBadgeClass + '">' + esc(data.status) + '</span>';
 
             var rowsHtml = ''
-                + '<tr><td>شماره سفارش</td><td>' + esc(data.order_number) + '</td></tr>'
-                + '<tr><td>تاریخ</td><td>' + esc(data.date) + '</td></tr>'
-                + '<tr><td>مبلغ</td><td>' + esc(data.total) + '</td></tr>'
-                + '<tr><td>روش پرداخت</td><td>' + esc(data.payment_method || '-') + '</td></tr>'
-                + '<tr><td>وضعیت سفارش</td><td>' + statusHtml + '</td></tr>';
+                + '<tr><td>' + gdbL10n.orderNumber + '</td><td>' + esc(data.order_number) + '</td></tr>'
+                + '<tr><td>' + gdbL10n.date + '</td><td>' + esc(data.date) + '</td></tr>'
+                + '<tr><td>' + gdbL10n.amount + '</td><td>' + esc(data.total) + '</td></tr>'
+                + '<tr><td>' + gdbL10n.paymentMethod + '</td><td>' + esc(data.payment_method || '-') + '</td></tr>'
+                + '<tr><td>' + gdbL10n.orderStatus + '</td><td>' + statusHtml + '</td></tr>';
 
             if (trackingCode) {
-                rowsHtml += '<tr><td>کد پیگیری</td><td><strong style="direction:ltr;">' + esc(trackingCode) + '</strong></td></tr>';
+                rowsHtml += '<tr><td>' + gdbL10n.trackingCode + '</td><td><strong style="direction:ltr;">' + esc(trackingCode) + '</strong></td></tr>';
             }
 
             var popupHtml = ''
-                + '<div class="gdb-topup-popup-overlay" role="dialog" aria-modal="true">'
+                + '<div class="gdb-topup-popup-overlay" dir="' + gdbL10n.dir + '" role="dialog" aria-modal="true">'
                 +   '<div class="gdb-topup-popup-box">'
-                +     '<button type="button" class="gdb-topup-popup-close" aria-label="بستن">&times;</button>'
+                +     '<button type="button" class="gdb-topup-popup-close" aria-label="' + gdbL10n.close + '">&times;</button>'
                 +     '<div class="gdb-topup-popup-icon ' + (isPaid ? 'gdb-topup-popup-icon-success' : 'gdb-topup-popup-icon-pending') + '">' + iconHtml + '</div>'
                 +     '<h3 class="gdb-topup-popup-title">' + title + '</h3>'
-                +     (isPaid ? '<p class="gdb-topup-popup-subtitle">کیف پول شما با موفقیت شارژ شد.</p>' : '')
+                +     (isPaid ? '<p class="gdb-topup-popup-subtitle">' + gdbL10n.walletToppedUp + '</p>' : '')
                 +     '<table class="gdb-topup-popup-table">' + rowsHtml + '</table>'
-                +     '<button type="button" class="gdb-topup-popup-ok">متوجه شدم</button>'
+                +     '<button type="button" class="gdb-topup-popup-ok">' + gdbL10n.gotIt + '</button>'
                 +   '</div>'
                 + '</div>';
 
@@ -272,12 +272,12 @@
             });
         }
 
-if (gdbUrl.searchParams.get('gdb_gold_result') === '1') {
+if (gdbUrl.searchParams.get('goldash_gold_result') === '1') {
     var gdbGoldOrderId = gdbUrl.searchParams.get('order_id');
     var gdbGoldOrderKey = gdbUrl.searchParams.get('key');
 
     if (window.history && window.history.replaceState) {
-        gdbUrl.searchParams.delete('gdb_gold_result');
+        gdbUrl.searchParams.delete('goldash_gold_result');
         gdbUrl.searchParams.delete('order_id');
         gdbUrl.searchParams.delete('key');
         window.history.replaceState({}, document.title, gdbUrl.toString());
@@ -289,7 +289,7 @@ if (gdbUrl.searchParams.get('gdb_gold_result') === '1') {
             method: 'POST',
             dataType: 'json',
             data: {
-                action: 'gdb_get_gold_order_summary',
+                action: 'goldash_get_gold_order_summary',
                 nonce: gdb.nonce,
                 order_id: gdbGoldOrderId,
                 key: gdbGoldOrderKey
@@ -306,13 +306,13 @@ if (gdbUrl.searchParams.get('gdb_gold_result') === '1') {
                 }
             } else {
                 console.error('Error in response:', response);
-                var errorMsg = (response.data && response.data.message) ? response.data.message : 'خطا در دریافت اطلاعات سفارش.';
+                var errorMsg = (response.data && response.data.message) ? response.data.message : gdbL10n.errorFetchingOrder;
                 alert(errorMsg);
             }
         })
         .fail(function (jqXHR, textStatus, errorThrown) {
             console.error('AJAX fail:', textStatus, errorThrown);
-            alert('خطا در ارتباط با سرور. لطفاً صفحه را رفرش کنید.');
+            alert(gdbL10n.serverErrorRefresh);
         });
     } else {
         console.warn('Order ID or Key missing in URL.');
@@ -331,7 +331,7 @@ if (gdbUrl.searchParams.get('gdb_gold_result') === '1') {
                 ? '<svg viewBox="0 0 52 52" class="gdb-topup-popup-check"><circle class="gdb-topup-popup-check-circle" cx="26" cy="26" r="24" fill="none"/><path class="gdb-topup-popup-check-mark" fill="none" d="M14.5 27.5l6.8 6.8 15.7-16"/></svg>'
                 : '<div class="gdb-topup-popup-warning">!</div>';
 
-            var title = isPaid ? 'خرید طلا با موفقیت انجام شد' : 'وضعیت سفارش شما';
+            var title = isPaid ? gdbL10n.goldPurchaseSuccess : gdbL10n.yourOrderStatus;
 
             var statusBadgeClasses = {
                 'pending': 'gdb-status-pending', 'processing': 'gdb-status-processing',
@@ -341,31 +341,31 @@ if (gdbUrl.searchParams.get('gdb_gold_result') === '1') {
             var statusHtml = '<span class="gdb-history-badge ' + (statusBadgeClasses[data.status_key] || 'gdb-status-pending') + '">' + esc(data.status) + '</span>';
 
             var rowsHtml = ''
-                + '<tr><td>شماره سفارش</td><td>' + esc(data.order_number) + '</td></tr>'
-                + '<tr><td>مقدار خریداری‌شده</td><td>' + esc(data.quantity) + ' ' + esc(data.unit_label) + '</td></tr>';
+                + '<tr><td>' + gdbL10n.orderNumber + '</td><td>' + esc(data.order_number) + '</td></tr>'
+                + '<tr><td>' + gdbL10n.quantityPurchased + '</td><td>' + esc(data.quantity) + ' ' + esc(data.unit_label) + '</td></tr>';
 
             if (data.wallet_portion_formatted) {
-                rowsHtml += '<tr><td>پرداخت‌شده از کیف پول</td><td><strong>' + esc(data.wallet_portion_formatted) + '</strong></td></tr>';
-                rowsHtml += '<tr><td>پرداخت‌شده از درگاه</td><td><strong>' + data.gateway_portion_formatted + '</strong></td></tr>';
+                rowsHtml += '<tr><td>' + gdbL10n.paidFromWallet + '</td><td><strong>' + esc(data.wallet_portion_formatted) + '</strong></td></tr>';
+                rowsHtml += '<tr><td>' + gdbL10n.paidFromGateway + '</td><td><strong>' + data.gateway_portion_formatted + '</strong></td></tr>';
             } else {
-                rowsHtml += '<tr><td>مبلغ کل</td><td>' + data.gateway_portion_formatted + '</td></tr>';
+                rowsHtml += '<tr><td>' + gdbL10n.totalAmount + '</td><td>' + data.gateway_portion_formatted + '</td></tr>';
             }
 
-            rowsHtml += '<tr><td>تاریخ</td><td>' + esc(data.date) + '</td></tr>'
-                + '<tr><td>وضعیت سفارش</td><td>' + statusHtml + '</td></tr>';
+            rowsHtml += '<tr><td>' + gdbL10n.date + '</td><td>' + esc(data.date) + '</td></tr>'
+                + '<tr><td>' + gdbL10n.orderStatus + '</td><td>' + statusHtml + '</td></tr>';
 
             if (trackingCode) {
-                rowsHtml += '<tr><td>کد پیگیری</td><td><strong style="direction:ltr;">' + esc(trackingCode) + '</strong></td></tr>';
+                rowsHtml += '<tr><td>' + gdbL10n.trackingCode + '</td><td><strong style="direction:ltr;">' + esc(trackingCode) + '</strong></td></tr>';
             }
 
             var popupHtml = ''
-                + '<div class="gdb-topup-popup-overlay" role="dialog" aria-modal="true">'
+                + '<div class="gdb-topup-popup-overlay" dir="' + gdbL10n.dir + '" role="dialog" aria-modal="true">'
                 +   '<div class="gdb-topup-popup-box">'
-                +     '<button type="button" class="gdb-topup-popup-close" aria-label="بستن">&times;</button>'
+                +     '<button type="button" class="gdb-topup-popup-close" aria-label="' + gdbL10n.close + '">&times;</button>'
                 +     '<div class="gdb-topup-popup-icon ' + (isPaid ? 'gdb-topup-popup-icon-success' : 'gdb-topup-popup-icon-pending') + '">' + iconHtml + '</div>'
                 +     '<h3 class="gdb-topup-popup-title">' + title + '</h3>'
                 +     '<table class="gdb-topup-popup-table">' + rowsHtml + '</table>'
-                +     '<button type="button" class="gdb-topup-popup-ok">متوجه شدم</button>'
+                +     '<button type="button" class="gdb-topup-popup-ok">' + gdbL10n.gotIt + '</button>'
                 +   '</div>'
                 + '</div>';
 

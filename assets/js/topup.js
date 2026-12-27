@@ -28,14 +28,14 @@
 
             var amount = $form.find('.gdb-amount-input').val();
             if (!amount || parseFloat(amount) <= 0) {
-                GDBCommon.showMessage($message, 'لطفاً مبلغ معتبری وارد کنید.', 'error');
+                GDBCommon.showMessage($message, gdbL10n.enterValidAmount, 'error');
                 return;
             }
 
             if (!$submit.data('original-text')) {
                 $submit.data('original-text', $submit.text());
             }
-            $submit.prop('disabled', true).text('در حال پردازش...');
+            $submit.prop('disabled', true).text(gdbL10n.processing);
             $message.hide().removeClass('error success').text('');
 
             $.ajax({
@@ -48,12 +48,12 @@
                 if (response.success && response.data.redirect_url) {
                     window.location.href = response.data.redirect_url;
                 } else {
-                    GDBCommon.showMessage($message, (response.data && response.data.message) || 'خطا در پردازش درخواست.', 'error');
+                    GDBCommon.showMessage($message, (response.data && response.data.message) || gdbL10n.errorProcessingRequest, 'error');
                     $submit.prop('disabled', false).text($submit.data('original-text'));
                 }
             })
             .fail(function () {
-                GDBCommon.showMessage($message, 'خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.', 'error');
+                GDBCommon.showMessage($message, gdbL10n.serverErrorRetry, 'error');
                 $submit.prop('disabled', false).text($submit.data('original-text'));
             });
         });

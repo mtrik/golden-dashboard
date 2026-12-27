@@ -27,13 +27,9 @@
             if (!isNaN(rawVal) && maxVal !== null && rawVal > maxVal) {
                 $input.val(maxVal);
                 clamped = true;
-                warningText = gdb.i18n && gdb.i18n.maxQuantity
-                    ? gdb.i18n.maxQuantity.replace('%s', maxVal)
-                    : 'حداکثر مقدار مجاز ' + maxVal + ' است.';
+                warningText = gdbL10n.maxQuantityIs.replace('%s', maxVal);
             } else if (!isNaN(rawVal) && !isNaN(minVal) && rawVal < minVal && $input.val() !== '') {
-                warningText = gdb.i18n && gdb.i18n.minQuantity
-                    ? gdb.i18n.minQuantity.replace('%s', minVal)
-                    : 'حداقل مقدار مجاز ' + minVal + ' است.';
+                warningText = gdbL10n.minQuantityIs.replace('%s', minVal);
             }
 
             if (warningText) {
@@ -83,7 +79,7 @@
             var walletFormatted = walletDisplay.toLocaleString('fa-IR');
             var gatewayFormatted = gatewayDisplay.toLocaleString('fa-IR');
 
-            var text = 'از کیف پول: ' + walletFormatted + ' — از درگاه پرداخت: ' + gatewayFormatted;
+            var text = gdbL10n.fromWalletFromGateway.replace('%1$s', walletFormatted).replace('%2$s', gatewayFormatted);
             $splitInfo.text(text).show();
         }
 
@@ -91,7 +87,7 @@
             var typeId = $widget.data('type-id');
             var quantity = parseFloat($widget.find('.gdb-gold-wallet-quantity').val()) || 0;
             var $total = $widget.find('.gdb-gold-wallet-total-price');
-            var nonce = $widget.find('[name="gdb_gold_wallet_nonce"]').val();
+            var nonce = $widget.find('[name="goldash_gold_wallet_nonce"]').val();
 
             if (quantity <= 0) {
                 $total.text('-');
@@ -104,7 +100,7 @@
                 method: 'POST',
                 dataType: 'json',
                 data: {
-                    action: 'gdb_gold_wallet_get_price',
+                    action: 'goldash_gold_wallet_get_price',
                     type_id: typeId,
                     quantity: quantity,
                     nonce: nonce
@@ -140,21 +136,21 @@
 
             var quantity = $form.find('.gdb-gold-wallet-quantity').val();
             if (!quantity || parseFloat(quantity) <= 0) {
-                GDBCommon.showMessage($message, 'لطفاً مقدار معتبری وارد کنید.', 'error');
+                GDBCommon.showMessage($message, gdbL10n.enterValidQuantity, 'error');
                 return;
             }
 
             if (!$submit.data('original-text')) {
                 $submit.data('original-text', $submit.text());
             }
-            $submit.prop('disabled', true).text('در حال پردازش...');
+            $submit.prop('disabled', true).text(gdbL10n.processing);
             $message.hide().removeClass('error success').text('');
 
             $.ajax({
                 url: gdb.ajaxurl,
                 method: 'POST',
                 dataType: 'json',
-                data: $form.serialize() + '&action=gdb_process_gold_purchase'
+                data: $form.serialize() + '&action=goldash_process_gold_purchase'
             })
             .done(function (response) {
                 if (response.success) {
@@ -165,12 +161,12 @@
 
                     GDBCommon.showResultPopup({
                         success: true,
-                        title: 'خرید با موفقیت انجام شد',
-                        message: 'خرید شما از کیف پول با موفقیت ثبت و تکمیل شد.',
+                        title: gdbL10n.purchaseSuccess,
+                        message: gdbL10n.walletPurchaseCompleted,
                         tracking_code: response.data.tracking_code,
                         rows: [
-                            { label: 'مقدار خریداری‌شده', value: response.data.quantity + ' ' + response.data.unit_label },
-                            { label: 'مبلغ پرداختی', value: response.data.rial_amount_formatted || response.data.rial_amount }
+                            { label: gdbL10n.quantityPurchased, value: response.data.quantity + ' ' + response.data.unit_label },
+                            { label: gdbL10n.amountPaid, value: response.data.rial_amount_formatted || response.data.rial_amount }
                         ]
                     });
 
@@ -185,12 +181,12 @@
                         GDBCommon.updateAllBalances(response.data.cash_balance_formatted, response.data.cash_balance_display);
                     }
                 } else {
-                    GDBCommon.showMessage($message, (response.data && response.data.message) || 'خطا در ثبت خرید.', 'error');
+                    GDBCommon.showMessage($message, (response.data && response.data.message) || gdbL10n.errorRecordingPurchase, 'error');
                     $submit.prop('disabled', false).text($submit.data('original-text'));
                 }
             })
             .fail(function () {
-                GDBCommon.showMessage($message, 'خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.', 'error');
+                GDBCommon.showMessage($message, gdbL10n.serverErrorRetry, 'error');
                 $submit.prop('disabled', false).text($submit.data('original-text'));
             });
         });
